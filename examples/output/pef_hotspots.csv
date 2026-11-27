@@ -1,0 +1,18 @@
+category,contributor,share_abs_pct,cumulative_pct
+Climate change,"Diesel, burned in machinery",37.89473684210527,37.89473684210527
+Climate change,"Refrigerant, fugitive emission",18.947368421052634,56.842105263157904
+Climate change,"Hazardous waste, incineration",12.631578947368421,69.47368421052633
+Climate change,"Commuting, passenger car",10.526315789473683,80.00000000000001
+Climate change,"Electricity, medium voltage",8.421052631578947,88.42105263157896
+"Resource use, fossils","Diesel, burned in machinery",59.10165484633569,59.10165484633569
+"Resource use, fossils","Commuting, passenger car",16.548463356973993,75.65011820330969
+"Resource use, fossils","Electricity, medium voltage",10.638297872340425,86.28841607565012
+Particulate matter,"Diesel, burned in machinery",54.794520547945204,54.794520547945204
+Particulate matter,"Commuting, passenger car",21.917808219178085,76.7123287671233
+Particulate matter,"Electricity, medium voltage",10.958904109589042,87.67123287671234
+Water use,"Electricity, medium voltage",39.024390243902445,39.024390243902445
+Water use,"Diesel, burned in machinery",19.512195121951223,58.53658536585367
+Water use,"Hazardous waste, incineration",14.634146341463417,73.17073170731709
+Water use,Protective equipment,14.634146341463417,87.80487804878051
+"Ecotoxicity, freshwater","Hazardous waste, incineration",68.80733944954129,68.80733944954129
+"Ecotoxicity, freshwater","Diesel, burned in machinery",13.761467889908257,82.56880733944955

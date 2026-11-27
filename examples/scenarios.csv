@@ -1,0 +1,4 @@
+scenario,contributor,change_pct
+Less diesel,"Diesel, burned in machinery",-30
+Electric machinery,"Diesel, burned in machinery",-60
+Electric machinery,"Electricity, medium voltage",40

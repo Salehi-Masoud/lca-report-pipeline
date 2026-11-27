@@ -1,0 +1,25 @@
+category,rank,contributor,share,share_abs
+Climate change,1,"Diesel, burned in machinery",0.43373493975903615,0.37894736842105264
+Climate change,2,"Refrigerant, fugitive emission",0.21686746987951808,0.18947368421052632
+Climate change,3,"Hazardous waste, incineration",0.14457831325301204,0.12631578947368421
+Acidification,1,"Diesel, burned in machinery",0.6465517241379309,0.5952380952380952
+Acidification,2,"Commuting, passenger car",0.17241379310344826,0.15873015873015872
+Acidification,3,"Electricity, medium voltage",0.1293103448275862,0.11904761904761904
+"Ecotoxicity, freshwater",1,"Hazardous waste, incineration",0.7575757575757576,0.6880733944954128
+"Ecotoxicity, freshwater",2,"Diesel, burned in machinery",0.15151515151515152,0.13761467889908258
+"Ecotoxicity, freshwater",3,"Commuting, passenger car",0.10101010101010101,0.09174311926605505
+"Human toxicity, cancer",1,"Hazardous waste, incineration",0.6818181818181818,0.625
+"Human toxicity, cancer",2,"Diesel, burned in machinery",0.17045454545454544,0.15625
+"Human toxicity, cancer",3,"Commuting, passenger car",0.11363636363636365,0.10416666666666667
+Particulate matter,1,"Diesel, burned in machinery",0.5797101449275363,0.547945205479452
+Particulate matter,2,"Commuting, passenger car",0.2318840579710145,0.21917808219178084
+Particulate matter,3,"Electricity, medium voltage",0.11594202898550725,0.10958904109589042
+Land use,1,"Commuting, passenger car",0.4166666666666667,0.4166666666666667
+Land use,2,"Diesel, burned in machinery",0.23809523809523808,0.23809523809523808
+Land use,3,"Electricity, medium voltage",0.17857142857142858,0.17857142857142858
+Water use,1,"Electricity, medium voltage",0.4102564102564103,0.39024390243902446
+Water use,2,"Diesel, burned in machinery",0.20512820512820515,0.19512195121951223
+Water use,3,"Hazardous waste, incineration",0.15384615384615385,0.14634146341463417
+"Resource use, fossils",1,"Diesel, burned in machinery",0.6361323155216285,0.5910165484633569
+"Resource use, fossils",2,"Commuting, passenger car",0.178117048346056,0.16548463356973994
+"Resource use, fossils",3,"Electricity, medium voltage",0.11450381679389313,0.10638297872340426

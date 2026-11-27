@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lca-report-pipeline"
+version = "0.2.0"
+description = "Contribution, PEF hotspot and scenario analysis from LCA software exports, with a report in which every number can be traced back to the results."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Masoud Salehi" }]
+requires-python = ">=3.11"
+dependencies = ["pandas>=2.0", "numpy>=1.24", "scipy>=1.10", "openpyxl>=3.1"]
+keywords = ["life cycle assessment", "LCA", "Product Environmental Footprint", "PEF",
+            "hotspot analysis", "data quality", "carbon footprint"]
+
+[project.scripts]
+lcareport = "lcareport.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/Salehi-Masoud/lca-report-pipeline"
+
+[tool.setuptools]
+packages = ["lcareport"]

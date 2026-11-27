@@ -1,0 +1,44 @@
+kind,mistake,sentence
+correct,,Diesel gives 43.4% of climate change.
+correct,,"Diesel is the main contributor to climate change, acidification and particulate matter."
+correct,,"In Ecotoxicity, freshwater, hazardous waste incineration gives 75.8%."
+correct,,"Electricity is the largest contributor to water use, with 41.0%."
+correct,,Less diesel lowers climate change by 13.0%.
+correct,,Electric machinery increases water use by 4.1%.
+correct,,"Climate change is the most relevant category, with 30.1% of the single score."
+correct,,Water use is a most relevant category.
+correct,,"Diesel gives more than half of resource use, fossils."
+correct,,Commuting is the second largest contributor to particulate matter.
+correct,,Hazardous waste is one of the main contributors to water use.
+correct,,The most relevant categories give 83.5% of the single score.
+correct,,Electricity is a most relevant process for water use.
+correct,,"With a 10% increase of diesel, climate change rises by 4.34%."
+correct,,"In the other method, hazardous waste gives 23.0% of freshwater ecotoxicity."
+correct,,Operation gives 74.7% of climate change.
+correct,,The DQR of the study is 2.28.
+correct,,Refrigerant has a DQR of 3.5.
+correct,,"Climate change - Biogenic is 6.1% of climate change, so it is reported separately."
+correct,,It gives 58.0% of particulate matter.
+error,invented number,Diesel gives 47.2% of climate change.
+error,invented number,Less diesel lowers acidification by 25.0%.
+error,invented date,The data were collected on 2025-03-14.
+error,number of another category,Diesel gives 64.7% of climate change.
+error,number of another category,"Hazardous waste gives 68.2% of ecotoxicity, freshwater."
+error,number of another process,Refrigerant gives 43.4% of climate change.
+error,number of another scenario or category,Less diesel lowers particulate matter by 13.0%.
+error,number of another scenario or category,Electric machinery lowers acidification by 19.4%.
+error,number of another process,Diesel has a DQR of 2.75.
+error,number of another stage,Workforce gives 74.7% of climate change.
+error,wrong rounding,Diesel gives 44% of climate change.
+error,wrong rank,Commuting is the main contributor to water use.
+error,wrong rank,"Diesel is the largest contributor to ecotoxicity, freshwater."
+error,wrong rank,Electricity is the second largest contributor to acidification.
+error,wrong share word,Diesel gives more than half of climate change.
+error,wrong share word,"Hazardous waste gives less than half of human toxicity, cancer."
+error,wrong direction,Electric machinery reduces water use.
+error,wrong direction,Less diesel increases land use.
+error,wrong most relevant category,Acidification is a most relevant category.
+error,wrong most relevant category,"Resource use, fossils is the most relevant category."
+error,wrong most relevant process,Refrigerant is a most relevant process for water use.
+error,vague word (not checked),Diesel gives only a small part of particulate matter.
+error,process not named (not checked),It is the main contributor to land use.

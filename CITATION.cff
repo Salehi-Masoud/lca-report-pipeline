@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "lca-report-pipeline: contribution, PEF hotspot and scenario analysis with checked reporting from LCA software exports"
+authors:
+  - family-names: Salehi
+    given-names: Masoud
+    orcid: "https://orcid.org/0009-0001-8921-8094"
+version: 0.2.0
+license: MIT
+repository-code: "https://github.com/Salehi-Masoud/lca-report-pipeline"
+keywords:
+  - life cycle assessment
+  - LCA
+  - contribution analysis
+  - Product Environmental Footprint
+  - hotspot analysis
+  - scenario analysis
+  - sensitivity analysis
+  - clustering
+  - data quality
+  - carbon footprint
+  - large language models
+  - reproducibility

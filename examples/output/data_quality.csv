@@ -1,0 +1,7 @@
+contributor,weight_pct,TeR,GeR,TiR,P,DQR,level
+"Diesel, burned in machinery",42.50268021085674,2.0,2.0,1.0,2.0,1.75,very good
+"Hazardous waste, incineration",19.612192906690957,3.0,3.0,2.0,3.0,2.75,good
+"Commuting, passenger car",15.397208027869327,3.0,2.0,2.0,3.0,2.5,good
+"Electricity, medium voltage",12.198213056777368,3.0,1.0,2.0,2.0,2.0,very good
+"Refrigerant, fugitive emission",6.238992861071681,4.0,3.0,3.0,4.0,3.5,fair
+Protective equipment,4.0507129367339285,4.0,4.0,3.0,4.0,3.75,fair

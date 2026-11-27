@@ -1,0 +1,11 @@
+category,run,stage,share_pct,cumulative_pct
+Climate change,all stages,Operation,74.6987951807229,74.6987951807229
+Climate change,all stages,Workforce,18.072289156626507,92.77108433734941
+"Resource use, fossils",all stages,Operation,75.06361323155217,75.06361323155217
+"Resource use, fossils",all stages,Workforce,18.575063613231553,93.63867684478372
+Particulate matter,all stages,Operation,69.56521739130434,69.56521739130434
+Particulate matter,all stages,Workforce,24.63768115942029,94.20289855072463
+Water use,all stages,Operation,61.53846153846155,61.53846153846155
+Water use,all stages,Workforce,25.641025641025642,87.17948717948718
+"Ecotoxicity, freshwater",all stages,Residues,75.75757575757575,75.75757575757575
+"Ecotoxicity, freshwater",all stages,Operation,17.67676767676768,93.43434343434343
