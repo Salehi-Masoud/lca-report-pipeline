@@ -42,3 +42,10 @@ error,wrong most relevant category,"Resource use, fossils is the most relevant c
 error,wrong most relevant process,Refrigerant is a most relevant process for water use.
 error,vague word (not checked),Diesel gives only a small part of particulate matter.
 error,process not named (not checked),It is the main contributor to land use.
+error,share written as an amount,Diesel gives 43.4 kg CO2 eq of climate change.
+error,share written as an amount,"Ecotoxicity, freshwater is 75.8 CTUe."
+error,wrong unit,Climate change is 41.5 MJ.
+error,wrong unit,"Resource use, fossils is 393 kg CO2 eq."
+correct,,"Climate change is 41.5 kg CO2 eq, of which diesel gives 18 kg."
+correct,,"Resource use, fossils is 393 MJ."
+correct,,"Human toxicity, cancer is 8.8 × 10⁻⁸ CTUh."

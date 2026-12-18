@@ -1,4 +1,5 @@
 scenario,contributor,change_pct
-Less diesel,"Diesel, burned in machinery",-30
-Electric machinery,"Diesel, burned in machinery",-60
-Electric machinery,"Electricity, medium voltage",40
+Own solar power,"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",-70
+Less varnish,"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",-30
+Both changes,"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",-70
+Both changes,"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",-30

@@ -46,6 +46,17 @@ def read_scenarios(path: str, exp: Export) -> dict:
     return out
 
 
+def check_scenarios(scenarios: dict, exp: Export) -> dict:
+    """The same for scenarios given as {scenario: {contributor: change in %}}."""
+    out = {}
+    for name, changes in scenarios.items():
+        unknown = [c for c in changes if c not in exp.contrib.columns]
+        if unknown:
+            raise ValueError(f"Scenario '{name}': these are not contributors: {unknown}")
+        out[str(name).strip()] = {c: float(v) / 100 for c, v in changes.items()}
+    return out
+
+
 def scenario_results(exp: Export, scenarios: dict) -> pd.DataFrame:
     rows = []
     for name, changes in scenarios.items():

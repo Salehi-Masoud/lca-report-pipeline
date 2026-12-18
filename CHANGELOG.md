@@ -1,5 +1,45 @@
 # Changes
 
+## 0.3.0
+
+New:
+
+- A web page: choose the export, click, and save the report as PDF, Word or HTML. It runs the same
+  Python code inside the browser, so the files stay on the computer of the user.
+- A finished report with charts in `report.pdf`, `report.docx` and `report.html`: a summary with the
+  main findings in sentences, goal and scope, climate change by process, contributions in all impact
+  categories, PEF hotspots, groups, scenarios, the comparison of methods, and an annex. The charts in
+  the Word file can be edited in Word. The tool writes the PDF itself, with ReportLab, so it looks the
+  same on every computer and no browser is needed.
+- One export is enough for the PEF hotspots. For EF 3.1, the tool applies the normalisation factors
+  of JRC130796 (2023) and the weighting factors of Sala et al. (2018). A weighting export is used
+  when it is given.
+- Product comparisons, from a "Compare" export or with `--products`.
+- Several exports are added together as the parts of one system, and each file becomes a group.
+- Results with their units, not only shares, in the tables, in `facts.json` and in the report.
+- Short process names in the charts and sentences, with the full names in the annex.
+- Goal, functional unit, system boundary, data sources, and assumptions and limits: one optional
+  field for each on the web page, and `--scope` on the command line. Also `--title` and `--author`.
+- `--mapping` and `--contributor` are optional: the tool knows the pairs of EF 3.1 and ReCiPe 2016
+  midpoint, and it chooses the process that differs most.
+
+Changed:
+
+- The run stops when the contributions of an export do not add up to its totals. In 0.2.0 this was
+  only a warning. `--force` writes the report with the warning inside. The same holds for files to add
+  that are results of the same product, which would count it twice.
+- The checks of a text compare the unit too: "43.4 kg" is no longer accepted because 43.4% is in the
+  results. Numbers such as 5.6 × 10⁻⁹ are read.
+- scipy is no longer needed. ReportLab is new.
+- `examples/` has a new example, a wooden chair. The old example is now the data of the evaluation.
+
+Fixed:
+
+- A "Compare" export was read as a contribution analysis, with the first product as the total.
+- When the total of a category was negative, the shares and the effect of a change had the wrong
+  sign. A process that adds impact now always has a positive share.
+- The order of processes with the same count depended on the version of pandas.
+
 ## 0.2.0
 
 New:

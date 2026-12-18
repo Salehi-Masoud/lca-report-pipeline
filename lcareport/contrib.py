@@ -8,9 +8,9 @@ from .reader import Export
 
 
 def shares(exp: Export) -> pd.DataFrame:
-    """Share of the category total from each contributor (0.6 = 60%).
-    Negative contributions (credits) give negative shares."""
-    return exp.contrib.div(exp.total.replace(0, np.nan), axis=0)
+    """Share of the category total from each contributor (0.6 = 60%). Negative contributions
+    (credits) give negative shares, also when the total itself is negative."""
+    return exp.contrib.div(exp.total.abs().replace(0, np.nan), axis=0)
 
 
 def abs_shares(exp: Export) -> pd.DataFrame:
@@ -26,10 +26,11 @@ def top_contributors(sh: pd.DataFrame, n: int = 3, sh_abs: pd.DataFrame | None =
     Ties keep the order of the export's columns."""
     rows = []
     for category, row in sh.iterrows():
-        ranked = row.sort_values(key=lambda s: s.abs(), ascending=False, kind="stable").head(n)
-        for rank, (contributor, value) in enumerate(ranked.items(), start=1):
+        order = row if sh_abs is None else sh_abs.loc[category]      # also ranks when the total is zero
+        ranked = order.sort_values(key=lambda s: s.abs(), ascending=False, kind="stable").head(n)
+        for rank, contributor in enumerate(ranked.index, start=1):
             item = {"category": category, "rank": rank, "contributor": contributor,
-                    "share": float(value)}
+                    "share": float(row[contributor])}
             if sh_abs is not None:
                 item["share_abs"] = float(sh_abs.loc[category, contributor])
             rows.append(item)
@@ -41,4 +42,4 @@ def group_shares(exp: Export, groups: dict) -> pd.DataFrame:
     process vs workforce. Contributors not listed fall into 'other'."""
     labels = [groups.get(c, "other") for c in exp.contrib.columns]
     summed = exp.contrib.T.groupby(labels).sum().T
-    return summed.div(exp.total.replace(0, np.nan), axis=0)
+    return summed.div(exp.total.abs().replace(0, np.nan), axis=0)

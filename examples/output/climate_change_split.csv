@@ -1,4 +1,4 @@
 category,unit,total,subindicator,result,share_pct,share_abs_pct,report_separately
-Climate change,kg CO2 eq,41.5,Climate change - Fossil,38.7,93.25301204819279,93.25301204819279,True
-Climate change,kg CO2 eq,41.5,Climate change - Biogenic,2.55,6.144578313253011,6.144578313253011,True
-Climate change,kg CO2 eq,41.5,Climate change - Land use and LU change,0.25,0.6024096385542169,0.6024096385542169,False
+Climate change,kg CO2 eq,4.7291,Climate change - Biogenic,0.0857,1.812184136516462,1.812184136516462,False
+Climate change,kg CO2 eq,4.7291,Climate change - Fossil,4.59,97.0586369499482,97.0586369499482,True
+Climate change,kg CO2 eq,4.7291,Climate change - Land use and LU change,0.0534,1.129178913535345,1.129178913535345,False

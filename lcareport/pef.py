@@ -144,7 +144,7 @@ def climate_change_split(full: Export, threshold: float = SUBINDICATOR_THRESHOLD
         share_abs = 100 * abs(float(values[s])) / abs_sum if abs_sum else float("nan")
         rows.append({"category": parent, "unit": full.unit[parent], "total": total,
                      "subindicator": s, "result": float(values[s]),
-                     "share_pct": 100 * float(values[s]) / total if total else float("nan"),
+                     "share_pct": 100 * float(values[s]) / abs(total) if total else float("nan"),
                      "share_abs_pct": share_abs,
                      "report_separately": bool(share_abs > threshold + EPS)})
     return pd.DataFrame(rows)

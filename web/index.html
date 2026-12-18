@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Files chosen by the user stay in the browser: the policy below allows the page to load
+     its program from this site and from the Pyodide CDN, and to send nothing elsewhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src blob:; connect-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<title>LCA report from a SimaPro export</title>
+<meta name="description" content="Choose the Excel file exported from SimaPro and get a finished LCA results report with charts, as a PDF and as a Word file. The file stays on your computer.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>LCA report from a SimaPro export</h1>
+  <p>Choose the Excel file that you exported from SimaPro. You get a report with charts, hotspots and tables, as a PDF and as a Word file.</p>
+</header>
+
+<main>
+<section aria-labelledby="h-choose">
+  <h2 id="h-choose">1. Choose the export</h2>
+  <div id="drop" class="drop">
+    <ul id="files" class="files" aria-label="Chosen files"></ul>
+    <div class="choose">
+      <input type="file" id="file" multiple accept=".xlsx,.xlsm" class="hidden-input">
+      <label for="file" id="choose" class="button primary">Choose Excel files</label>
+      <span id="drop-hint">or drop them here</span>
+      <button type="button" id="example" class="link">Try it with an example</button>
+    </div>
+  </div>
+  <fieldset id="mode" hidden>
+    <legend>These files are</legend>
+    <label><input type="radio" name="mode" value="add"> parts of one system (add them)</label>
+    <label><input type="radio" name="mode" value="products"> alternatives (compare them)</label>
+  </fieldset>
+  <p class="privacy"><strong>Your files stay on this computer.</strong> They are read inside your browser and are not uploaded.</p>
+  <p id="engine" class="status" role="status">Preparing the program…</p>
+
+  <details>
+    <summary>How do I export from SimaPro?</summary>
+    <ol>
+      <li>Select your process or product stage and calculate with <b>Analyze</b>.</li>
+      <li>Open the impact assessment results and show <b>Characterisation</b> as a table, with one column for each process. Each column becomes one bar of the report.</li>
+      <li>Export the table to Excel and save it as <b>.xlsx</b>. Do not change the file.</li>
+    </ol>
+    <p>With the method Environmental Footprint 3.1, this one file is enough for the PEF hotspots too. With another method, the report has everything except the PEF hotspots.</p>
+  </details>
+  <details>
+    <summary>Can I use more than one file?</summary>
+    <ul>
+      <li><b>Parts of one system</b>, such as production and transport: the results are added, and the report shows the share of each file.</li>
+      <li><b>Alternatives</b>, such as two designs: the report compares them. One export made with <b>Compare</b> works too.</li>
+      <li><b>The same model with another method</b>, such as ReCiPe: the report shows where the main contributors depend on the method.</li>
+    </ul>
+  </details>
+</section>
+
+<section id="setup" aria-labelledby="h-setup" hidden>
+  <h2 id="h-setup">2. Add details and create the report</h2>
+  <p>Every field is optional. The export holds only the results, so what you write here goes into the report. Empty fields are left out.</p>
+  <div class="fields">
+    <label>Title of the report <input type="text" id="title" placeholder="LCA results report"></label>
+    <label>Author <input type="text" id="author" autocomplete="name"></label>
+  </div>
+  <div class="fields" id="scope">
+    <label>Goal <textarea rows="2" data-label="Goal" placeholder="For example: find the main sources of impact of the product"></textarea></label>
+    <label>Functional unit <textarea rows="2" data-label="Functional unit" placeholder="For example: 1 chair, used for 10 years"></textarea></label>
+    <label>System boundary <textarea rows="2" data-label="System boundary" placeholder="For example: cradle to gate, without the buildings"></textarea></label>
+    <label>Data sources <textarea rows="2" data-label="Data sources" placeholder="For example: measured at the plant in 2025; background data from ecoinvent 3.10"></textarea></label>
+    <label>Assumptions and limits <textarea rows="2" data-label="Assumptions and limits" placeholder="For example: transport distances are estimated"></textarea></label>
+  </div>
+
+  <details id="groups-box">
+    <summary>Put the processes into groups <span class="hint">(optional, for example Energy, Transport, Packaging)</span></summary>
+    <p>Write the same name next to each process of a group. Processes without a name become “other”.</p>
+    <datalist id="group-names"></datalist>
+    <table class="grid"><thead><tr><th scope="col">Process</th><th scope="col" class="n" id="share-head">Share</th><th scope="col">Group</th></tr></thead><tbody id="groups"></tbody></table>
+  </details>
+  <details id="scenarios-box">
+    <summary>Test scenarios <span class="hint">(optional, for example 30% less diesel)</span></summary>
+    <p>Each scenario changes one or more processes by a percentage. The report shows the new results.</p>
+    <div id="scenarios"></div>
+    <button type="button" id="add-scenario" class="button">Add a scenario</button>
+  </details>
+
+  <div id="error" class="error" role="alert" hidden></div>
+  <label id="force-box" hidden><input type="checkbox" id="force"> Write the report anyway</label>
+  <p><button type="button" id="create" class="button primary">Create the report</button></p>
+</section>
+
+<section id="result" aria-labelledby="h-result" hidden>
+  <h2 id="h-result" tabindex="-1">3. Your report</h2>
+  <ul id="notes" class="notes"></ul>
+  <div class="toolbar">
+    <button type="button" id="pdf" class="button primary">Save as PDF</button>
+    <button type="button" id="word" class="button primary">Save as Word</button>
+    <button type="button" id="html" class="button">Web page (HTML)</button>
+    <button type="button" id="zip" class="button">Tables and data (ZIP)</button>
+  </div>
+  <p id="saved" class="status" role="status"></p>
+  <iframe id="report" title="Report" sandbox="allow-same-origin"></iframe>
+
+  <h3>Check a text against these results</h3>
+  <p>Paste a text about these results, written by you or by an AI tool. The check finds numbers that are not in the results, numbers given to the wrong process or category, and words such as “main contributor” that the results do not support. It reads English only, and it does not replace your own reading.</p>
+  <label class="wide">Text to check <textarea id="text" rows="6"></textarea></label>
+  <p><button type="button" id="check" class="button">Check the text</button></p>
+  <div id="checked" aria-live="polite"></div>
+</section>
+
+<noscript><p class="error">This page needs JavaScript.</p></noscript>
+</main>
+
+<footer>
+  <p>lca-report-pipeline <span id="version"></span>, open source, MIT licence: <a href="https://github.com/Salehi-Masoud/lca-report-pipeline">code, guide and contact on GitHub</a>. All sentences in the report come from fixed rules, not from a language model. Not affiliated with SimaPro.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+Goal: To find which parts of making a wooden chair matter most. The chair is invented.
+Functional unit: One chair for one person, at the gate of the plant.
+System boundary: From raw materials to the packed chair, without use and end of life.
+Data sources: All numbers are invented.

@@ -1,6 +1,6 @@
 # Evaluation of the checks
 
-Sentences about the invented example data (`examples/output/facts.json`), each with one planted mistake, or correct. Written to test the checks, so the table shows what each check can and cannot find; it is not a measure of how often a language model makes these mistakes. Run `python evaluation/evaluate.py` to repeat it.
+Sentences about the invented example data (`evaluation/data/facts.json`), each with one planted mistake, or correct. Written to test the checks, so the table shows what each check can and cannot find; it is not a measure of how often a language model makes these mistakes. Run `python evaluation/evaluate.py` to repeat it.
 
 | Planted mistake | Sentences | Found by `check` | Found by `check --claims` |
 |---|---|---|---|
@@ -18,9 +18,11 @@ Sentences about the invented example data (`examples/output/facts.json`), each w
 | wrong most relevant process | 1 | 0 | 1 |
 | vague word (not checked) | 1 | 0 | 0 |
 | process not named (not checked) | 1 | 0 | 0 |
-| **all mistakes** | 23 | 4 | 21 |
+| share written as an amount | 2 | 2 | 2 |
+| wrong unit | 2 | 2 | 2 |
+| **all mistakes** | 27 | 8 | 25 |
 
-Correct sentences: 20. Listed by `check`: 0. Listed by `check --claims`: 1.
+Correct sentences: 23. Listed by `check`: 0. Listed by `check --claims`: 1.
 
 Correct sentences that were listed:
 

@@ -1,7 +1,10 @@
 contributor,weight_pct,TeR,GeR,TiR,P,DQR,level
-"Diesel, burned in machinery",42.50268021085674,2.0,2.0,1.0,2.0,1.75,very good
-"Hazardous waste, incineration",19.612192906690957,3.0,3.0,2.0,3.0,2.75,good
-"Commuting, passenger car",15.397208027869327,3.0,2.0,2.0,3.0,2.5,good
-"Electricity, medium voltage",12.198213056777368,3.0,1.0,2.0,2.0,2.0,very good
-"Refrigerant, fugitive emission",6.238992861071681,4.0,3.0,3.0,4.0,3.5,fair
-Protective equipment,4.0507129367339285,4.0,4.0,3.0,4.0,3.75,fair
+"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",16.710386518617103,1.0,1.0,2.0,1.0,1.25,excellent
+"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",16.677632272597716,2.0,2.0,3.0,2.0,2.25,good
+"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",16.152374624644654,4.0,2.0,4.0,3.0,3.25,fair
+"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",12.986449173498677,3.0,3.0,3.0,2.0,2.75,good
+"Corrugated board box {RER}| market for corrugated board box | Cut-off, U",11.719404750437159,3.0,2.0,3.0,3.0,2.75,good
+"Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U",8.07569720485147,3.0,2.0,3.0,3.0,2.75,good
+"Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U",7.992042389111477,2.0,2.0,2.0,2.0,2.0,very good
+"Transport, freight, lorry 16-32 metric ton {RER}| market for transport | Cut-off, U",6.352623316461576,2.0,2.0,3.0,3.0,2.5,good
+"Wooden chair, at plant",3.333389749780163,2.0,1.0,2.0,3.0,2.0,very good

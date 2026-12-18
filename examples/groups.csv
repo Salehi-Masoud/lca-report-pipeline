@@ -1,8 +1,10 @@
 contributor,group
-"Diesel, burned in machinery",process
-"Electricity, medium voltage",process
-"Hazardous waste, incineration",process
-"Refrigerant, fugitive emission",process
-"Commuting, passenger car",workforce
-Protective equipment,workforce
-"Metal recovery, credit",process
+"Wooden chair, at plant",Energy and finishing
+"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",Materials
+"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",Materials
+"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",Energy and finishing
+"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",Energy and finishing
+"Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U",Energy and finishing
+"Transport, freight, lorry 16-32 metric ton {RER}| market for transport | Cut-off, U",Transport
+"Corrugated board box {RER}| market for corrugated board box | Cut-off, U",Packaging
+"Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U",Materials

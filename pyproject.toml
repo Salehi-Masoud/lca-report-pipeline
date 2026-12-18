@@ -4,22 +4,26 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lca-report-pipeline"
-version = "0.2.0"
-description = "Contribution, PEF hotspot and scenario analysis from LCA software exports, with a report in which every number can be traced back to the results."
+version = "0.3.0"
+description = "From a SimaPro export to a finished LCA results report: charts, PEF hotspots, scenarios and comparisons, in HTML, PDF and Word."
 readme = "README.md"
-license = "MIT"
-license-files = ["LICENSE"]
+license = "MIT AND OFL-1.1"
+license-files = ["LICENSE", "lcareport/fonts/OFL.txt"]
 authors = [{ name = "Masoud Salehi" }]
 requires-python = ">=3.11"
-dependencies = ["pandas>=2.0", "numpy>=1.24", "scipy>=1.10", "openpyxl>=3.1"]
+dependencies = ["pandas>=2.0", "numpy>=1.24", "openpyxl>=3.1", "reportlab>=4.2"]
 keywords = ["life cycle assessment", "LCA", "Product Environmental Footprint", "PEF",
-            "hotspot analysis", "data quality", "carbon footprint"]
+            "hotspot analysis", "data quality", "carbon footprint", "SimaPro", "report"]
 
 [project.scripts]
 lcareport = "lcareport.__main__:main"
 
 [project.urls]
 Repository = "https://github.com/Salehi-Masoud/lca-report-pipeline"
+Homepage = "https://salehi-masoud.github.io/lca-report-pipeline/"
 
 [tool.setuptools]
 packages = ["lcareport"]
+
+[tool.setuptools.package-data]
+lcareport = ["fonts/*"]

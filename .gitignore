@@ -3,3 +3,22 @@ __pycache__/
 .venv/
 build/
 *.egg-info/
+site/
+
+# Exports and reports of real studies must not get into this public repository.
+# Only the invented examples are kept.
+*.xls
+*.xlsx
+*.xlsm
+*.XLSX
+*.pdf
+*.docx
+*.html
+!web/index.html
+!evaluation/data/example_method_*.xlsx
+!examples/chair.xlsx
+!examples/chair_*.xlsx
+!examples/chairs_compared.xlsx
+!examples/output/report.pdf
+!examples/output/report.docx
+!examples/output/report.html

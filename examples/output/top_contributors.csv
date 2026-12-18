@@ -1,25 +1,49 @@
 category,rank,contributor,share,share_abs
-Climate change,1,"Diesel, burned in machinery",0.43373493975903615,0.37894736842105264
-Climate change,2,"Refrigerant, fugitive emission",0.21686746987951808,0.18947368421052632
-Climate change,3,"Hazardous waste, incineration",0.14457831325301204,0.12631578947368421
-Acidification,1,"Diesel, burned in machinery",0.6465517241379309,0.5952380952380952
-Acidification,2,"Commuting, passenger car",0.17241379310344826,0.15873015873015872
-Acidification,3,"Electricity, medium voltage",0.1293103448275862,0.11904761904761904
-"Ecotoxicity, freshwater",1,"Hazardous waste, incineration",0.7575757575757576,0.6880733944954128
-"Ecotoxicity, freshwater",2,"Diesel, burned in machinery",0.15151515151515152,0.13761467889908258
-"Ecotoxicity, freshwater",3,"Commuting, passenger car",0.10101010101010101,0.09174311926605505
-"Human toxicity, cancer",1,"Hazardous waste, incineration",0.6818181818181818,0.625
-"Human toxicity, cancer",2,"Diesel, burned in machinery",0.17045454545454544,0.15625
-"Human toxicity, cancer",3,"Commuting, passenger car",0.11363636363636365,0.10416666666666667
-Particulate matter,1,"Diesel, burned in machinery",0.5797101449275363,0.547945205479452
-Particulate matter,2,"Commuting, passenger car",0.2318840579710145,0.21917808219178084
-Particulate matter,3,"Electricity, medium voltage",0.11594202898550725,0.10958904109589042
-Land use,1,"Commuting, passenger car",0.4166666666666667,0.4166666666666667
-Land use,2,"Diesel, burned in machinery",0.23809523809523808,0.23809523809523808
-Land use,3,"Electricity, medium voltage",0.17857142857142858,0.17857142857142858
-Water use,1,"Electricity, medium voltage",0.4102564102564103,0.39024390243902446
-Water use,2,"Diesel, burned in machinery",0.20512820512820515,0.19512195121951223
-Water use,3,"Hazardous waste, incineration",0.15384615384615385,0.14634146341463417
-"Resource use, fossils",1,"Diesel, burned in machinery",0.6361323155216285,0.5910165484633569
-"Resource use, fossils",2,"Commuting, passenger car",0.178117048346056,0.16548463356973994
-"Resource use, fossils",3,"Electricity, medium voltage",0.11450381679389313,0.10638297872340426
+Acidification,1,"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",0.2594594594594595,0.21145374449339205
+Acidification,2,"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",0.227027027027027,0.18502202643171803
+Acidification,3,"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",0.1891891891891892,0.15418502202643172
+Climate change,1,"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",0.24846165232285214,0.2113651490349157
+Climate change,2,"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",0.18735065868769957,0.1593783166339875
+Climate change,3,"Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U",0.16508426550506441,0.14043640157579462
+"Ecotoxicity, freshwater",1,"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",0.3099730458221024,0.27710843373493976
+"Ecotoxicity, freshwater",2,"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",0.2641509433962264,0.23614457831325303
+"Ecotoxicity, freshwater",3,"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",0.16711590296495957,0.1493975903614458
+Particulate matter,1,"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",0.37656903765690375,0.297029702970297
+Particulate matter,2,"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",0.18410041841004182,0.1452145214521452
+Particulate matter,3,"Corrugated board box {RER}| market for corrugated board box | Cut-off, U",0.15062761506276148,0.1188118811881188
+"Eutrophication, marine",1,"Corrugated board box {RER}| market for corrugated board box | Cut-off, U",0.26666666666666666,0.21818181818181817
+"Eutrophication, marine",2,"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",0.24444444444444446,0.2
+"Eutrophication, marine",3,"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",0.1777777777777778,0.14545454545454548
+"Eutrophication, freshwater",1,"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",0.29807692307692313,0.27678571428571425
+"Eutrophication, freshwater",2,"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",0.21153846153846156,0.19642857142857142
+"Eutrophication, freshwater",3,"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",0.20192307692307696,0.1875
+"Eutrophication, terrestrial",1,"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",0.30120481927710846,0.2319109461966605
+"Eutrophication, terrestrial",2,"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",0.20481927710843373,0.15769944341372916
+"Eutrophication, terrestrial",3,"Corrugated board box {RER}| market for corrugated board box | Cut-off, U",0.18072289156626503,0.1391465677179963
+"Human toxicity, cancer",1,"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",0.5829596412556054,0.5485232067510548
+"Human toxicity, cancer",2,"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",0.13452914798206278,0.12658227848101264
+"Human toxicity, cancer",3,"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",0.09192825112107623,0.08649789029535863
+"Human toxicity, non-cancer",1,"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",0.2301255230125523,0.20072992700729925
+"Human toxicity, non-cancer",2,"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",0.18828451882845187,0.16423357664233576
+"Human toxicity, non-cancer",3,"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",0.18619246861924688,0.1624087591240876
+Ionising radiation,1,"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",0.4633204633204633,0.4301075268817204
+Ionising radiation,2,"Corrugated board box {RER}| market for corrugated board box | Cut-off, U",0.19305019305019305,0.17921146953405018
+Ionising radiation,3,"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",0.15444015444015444,0.14336917562724014
+Land use,1,"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",1.0989010989010988,0.6566405422579963
+Land use,2,"Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U",-0.336760014179369,0.20122855327261174
+Land use,3,"Corrugated board box {RER}| market for corrugated board box | Cut-off, U",0.15951790145338532,0.09531878839228977
+Ozone depletion,1,"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",0.3063063063063063,0.28099173553719003
+Ozone depletion,2,"Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U",0.2072072072072072,0.19008264462809915
+Ozone depletion,3,"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",0.18918918918918917,0.17355371900826444
+Photochemical ozone formation,1,"Wooden chair, at plant",0.4166666666666667,0.3529411764705883
+Photochemical ozone formation,2,"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",0.18055555555555555,0.15294117647058825
+Photochemical ozone formation,3,"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",0.125,0.10588235294117648
+"Resource use, fossils",1,"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",0.2624113475177305,0.23096129837702872
+"Resource use, fossils",2,"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",0.23262411347517728,0.20474406991260924
+"Resource use, fossils",3,"Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U",0.16879432624113475,0.14856429463171036
+"Resource use, minerals and metals",1,"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",0.3177257525083612,0.29968454258675076
+"Resource use, minerals and metals",2,"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",0.29431438127090304,0.277602523659306
+"Resource use, minerals and metals",3,"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",0.2040133779264214,0.1924290220820189
+Water use,1,"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",0.38888888888888884,0.3559322033898305
+Water use,2,"Corrugated board box {RER}| market for corrugated board box | Cut-off, U",0.23148148148148145,0.21186440677966104
+Water use,3,"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",0.19444444444444442,0.17796610169491525

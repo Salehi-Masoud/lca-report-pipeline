@@ -1,57 +1,145 @@
 contributor,category,share_pct,result_change_pct
-"Hazardous waste, incineration","Ecotoxicity, freshwater",75.75757575757575,7.575757575757575
-"Hazardous waste, incineration","Human toxicity, cancer",68.18181818181817,6.8181818181818175
-"Diesel, burned in machinery",Acidification,64.6551724137931,6.46551724137931
-"Diesel, burned in machinery","Resource use, fossils",63.61323155216285,6.361323155216286
-"Diesel, burned in machinery",Particulate matter,57.971014492753625,5.797101449275363
-"Diesel, burned in machinery",Climate change,43.373493975903614,4.337349397590361
-"Commuting, passenger car",Land use,41.66666666666667,4.166666666666667
-"Electricity, medium voltage",Water use,41.02564102564103,4.102564102564103
-"Diesel, burned in machinery",Land use,23.809523809523807,2.380952380952381
-"Commuting, passenger car",Particulate matter,23.18840579710145,2.318840579710145
-"Refrigerant, fugitive emission",Climate change,21.686746987951807,2.1686746987951806
-"Diesel, burned in machinery",Water use,20.512820512820515,2.0512820512820515
-"Electricity, medium voltage",Land use,17.857142857142858,1.7857142857142858
-"Commuting, passenger car","Resource use, fossils",17.8117048346056,1.78117048346056
-"Commuting, passenger car",Acidification,17.241379310344826,1.7241379310344827
-"Diesel, burned in machinery","Human toxicity, cancer",17.045454545454543,1.7045454545454544
-"Hazardous waste, incineration",Water use,15.384615384615385,1.5384615384615385
-Protective equipment,Water use,15.384615384615385,1.5384615384615385
-"Diesel, burned in machinery","Ecotoxicity, freshwater",15.151515151515152,1.5151515151515154
-"Hazardous waste, incineration",Climate change,14.457831325301203,1.4457831325301205
-"Electricity, medium voltage",Acidification,12.93103448275862,1.293103448275862
-"Commuting, passenger car",Climate change,12.048192771084338,1.2048192771084338
-"Electricity, medium voltage",Particulate matter,11.594202898550725,1.1594202898550725
-"Electricity, medium voltage","Resource use, fossils",11.450381679389313,1.1450381679389314
-"Commuting, passenger car","Human toxicity, cancer",11.363636363636365,1.1363636363636365
-"Commuting, passenger car",Water use,10.256410256410257,1.0256410256410258
-"Hazardous waste, incineration","Resource use, fossils",10.178117048346055,1.0178117048346056
-"Commuting, passenger car","Ecotoxicity, freshwater",10.1010101010101,1.0101010101010102
-"Electricity, medium voltage",Climate change,9.63855421686747,0.9638554216867471
-Protective equipment,Land use,9.523809523809524,0.9523809523809524
-"Hazardous waste, incineration",Particulate matter,8.695652173913043,0.8695652173913043
-"Hazardous waste, incineration",Acidification,8.620689655172413,0.8620689655172413
-"Metal recovery, credit",Climate change,-7.228915662650602,-0.7228915662650602
-"Hazardous waste, incineration",Land use,7.142857142857142,0.7142857142857143
-Protective equipment,Climate change,6.024096385542169,0.6024096385542169
-"Electricity, medium voltage","Human toxicity, cancer",5.6818181818181825,0.5681818181818182
-"Metal recovery, credit","Ecotoxicity, freshwater",-5.05050505050505,-0.5050505050505051
-"Metal recovery, credit","Human toxicity, cancer",-4.545454545454546,-0.4545454545454546
-"Metal recovery, credit",Acidification,-4.310344827586206,-0.43103448275862066
-"Metal recovery, credit","Resource use, fossils",-3.816793893129771,-0.3816793893129771
-"Metal recovery, credit",Particulate matter,-2.898550724637681,-0.2898550724637681
-"Metal recovery, credit",Water use,-2.5641025641025643,-0.25641025641025644
-"Electricity, medium voltage","Ecotoxicity, freshwater",2.525252525252525,0.25252525252525254
-Protective equipment,"Human toxicity, cancer",2.272727272727273,0.2272727272727273
-Protective equipment,"Ecotoxicity, freshwater",1.5151515151515151,0.15151515151515152
-Protective equipment,Particulate matter,1.4492753623188406,0.14492753623188406
-Protective equipment,Acidification,0.8620689655172413,0.08620689655172414
-Protective equipment,"Resource use, fossils",0.7633587786259541,0.07633587786259542
-"Refrigerant, fugitive emission",Acidification,0.0,0.0
-"Refrigerant, fugitive emission","Ecotoxicity, freshwater",0.0,0.0
-"Refrigerant, fugitive emission","Human toxicity, cancer",0.0,0.0
-"Refrigerant, fugitive emission",Particulate matter,0.0,0.0
-"Refrigerant, fugitive emission",Land use,0.0,0.0
-"Refrigerant, fugitive emission",Water use,0.0,0.0
-"Refrigerant, fugitive emission","Resource use, fossils",0.0,0.0
-"Metal recovery, credit",Land use,0.0,0.0
+"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",Land use,109.89010989010988,10.989010989010989
+"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U","Human toxicity, cancer",58.29596412556054,5.829596412556054
+"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",Ionising radiation,46.33204633204633,4.633204633204634
+"Wooden chair, at plant",Photochemical ozone formation,41.66666666666667,4.166666666666667
+"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",Water use,38.888888888888886,3.888888888888889
+"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",Particulate matter,37.65690376569037,3.7656903765690375
+"Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U",Land use,-33.6760014179369,-3.3676001417936905
+"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U","Resource use, minerals and metals",31.77257525083612,3.177257525083612
+"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U","Ecotoxicity, freshwater",30.99730458221024,3.0997304582210243
+"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",Ozone depletion,30.630630630630627,3.063063063063063
+"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U","Eutrophication, terrestrial",30.120481927710845,3.0120481927710845
+"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U","Eutrophication, freshwater",29.807692307692314,2.9807692307692317
+"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U","Resource use, minerals and metals",29.431438127090303,2.9431438127090304
+"Corrugated board box {RER}| market for corrugated board box | Cut-off, U","Eutrophication, marine",26.666666666666668,2.666666666666667
+"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U","Ecotoxicity, freshwater",26.41509433962264,2.6415094339622645
+"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U","Resource use, fossils",26.24113475177305,2.624113475177305
+"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",Acidification,25.945945945945947,2.5945945945945947
+"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",Climate change,24.846165232285212,2.4846165232285213
+"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U","Eutrophication, marine",24.444444444444446,2.4444444444444446
+"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U","Resource use, fossils",23.262411347517727,2.326241134751773
+"Corrugated board box {RER}| market for corrugated board box | Cut-off, U",Water use,23.148148148148145,2.3148148148148144
+"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U","Human toxicity, non-cancer",23.01255230125523,2.301255230125523
+"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",Acidification,22.7027027027027,2.27027027027027
+"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U","Eutrophication, freshwater",21.153846153846157,2.115384615384616
+"Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U",Ozone depletion,20.72072072072072,2.0720720720720722
+"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U","Eutrophication, terrestrial",20.481927710843372,2.0481927710843375
+"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U","Resource use, minerals and metals",20.401337792642142,2.0401337792642145
+"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U","Eutrophication, freshwater",20.192307692307697,2.0192307692307696
+"Corrugated board box {RER}| market for corrugated board box | Cut-off, U","Eutrophication, freshwater",20.192307692307697,2.0192307692307696
+"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",Water use,19.444444444444443,1.9444444444444444
+"Corrugated board box {RER}| market for corrugated board box | Cut-off, U",Ionising radiation,19.305019305019304,1.9305019305019304
+"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",Acidification,18.91891891891892,1.891891891891892
+"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",Ozone depletion,18.918918918918916,1.8918918918918917
+"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U","Human toxicity, non-cancer",18.828451882845187,1.8828451882845187
+"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",Climate change,18.735065868769958,1.8735065868769958
+"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U","Human toxicity, non-cancer",18.619246861924687,1.8619246861924688
+"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",Particulate matter,18.410041841004183,1.8410041841004183
+"Corrugated board box {RER}| market for corrugated board box | Cut-off, U","Eutrophication, terrestrial",18.072289156626503,1.8072289156626504
+"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",Photochemical ozone formation,18.055555555555554,1.8055555555555554
+"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U","Human toxicity, non-cancer",17.78242677824268,1.7782426778242681
+"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U","Eutrophication, marine",17.777777777777782,1.7777777777777783
+"Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U","Resource use, fossils",16.879432624113473,1.6879432624113475
+"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",Acidification,16.756756756756758,1.6756756756756759
+"Corrugated board box {RER}| market for corrugated board box | Cut-off, U","Human toxicity, non-cancer",16.73640167364017,1.673640167364017
+"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U","Ecotoxicity, freshwater",16.711590296495956,1.6711590296495957
+"Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U",Climate change,16.508426550506442,1.6508426550506443
+"Corrugated board box {RER}| market for corrugated board box | Cut-off, U",Land use,15.951790145338531,1.5951790145338531
+"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U","Eutrophication, terrestrial",15.903614457831324,1.5903614457831325
+"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U","Eutrophication, marine",15.555555555555555,1.5555555555555556
+"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",Ionising radiation,15.444015444015443,1.5444015444015444
+"Corrugated board box {RER}| market for corrugated board box | Cut-off, U",Particulate matter,15.062761506276148,1.506276150627615
+"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U","Eutrophication, terrestrial",14.939759036144576,1.4939759036144578
+"Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U","Eutrophication, terrestrial",-14.939759036144576,-1.4939759036144578
+"Corrugated board box {RER}| market for corrugated board box | Cut-off, U",Acidification,14.594594594594595,1.4594594594594597
+"Corrugated board box {RER}| market for corrugated board box | Cut-off, U","Ecotoxicity, freshwater",14.555256064690028,1.4555256064690028
+"Corrugated board box {RER}| market for corrugated board box | Cut-off, U",Climate change,14.379057325918252,1.4379057325918252
+"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",Climate change,13.99843522023218,1.3998435220232182
+"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U","Human toxicity, cancer",13.452914798206278,1.345291479820628
+"Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U",Particulate matter,-13.389121338912135,-1.3389121338912136
+"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U","Eutrophication, marine",13.333333333333334,1.3333333333333335
+"Corrugated board box {RER}| market for corrugated board box | Cut-off, U","Resource use, fossils",13.049645390070921,1.3049645390070923
+"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",Particulate matter,12.97071129707113,1.2970711297071131
+"Transport, freight, lorry 16-32 metric ton {RER}| market for transport | Cut-off, U",Particulate matter,12.552301255230125,1.2552301255230125
+"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",Photochemical ozone formation,12.5,1.25
+"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",Ionising radiation,11.583011583011583,1.1583011583011584
+"Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U",Acidification,-11.35135135135135,-1.135135135135135
+"Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U","Eutrophication, marine",-11.111111111111112,-1.1111111111111114
+"Transport, freight, lorry 16-32 metric ton {RER}| market for transport | Cut-off, U","Eutrophication, terrestrial",10.843373493975902,1.0843373493975903
+"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",Climate change,10.572836269057538,1.0572836269057537
+"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U","Resource use, fossils",10.212765957446809,1.021276595744681
+"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",Water use,10.185185185185185,1.0185185185185186
+"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",Ozone depletion,9.909909909909908,0.9909909909909909
+"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",Photochemical ozone formation,9.375000000000002,0.9375000000000002
+"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U","Human toxicity, cancer",9.192825112107624,0.9192825112107624
+"Corrugated board box {RER}| market for corrugated board box | Cut-off, U","Resource use, minerals and metals",9.03010033444816,0.9030100334448161
+"Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U",Photochemical ozone formation,-9.027777777777777,-0.9027777777777777
+"Corrugated board box {RER}| market for corrugated board box | Cut-off, U",Ozone depletion,9.00900900900901,0.900900900900901
+"Transport, freight, lorry 16-32 metric ton {RER}| market for transport | Cut-off, U","Human toxicity, non-cancer",8.99581589958159,0.8995815899581591
+"Transport, freight, lorry 16-32 metric ton {RER}| market for transport | Cut-off, U","Eutrophication, marine",8.888888888888891,0.8888888888888892
+"Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U",Climate change,-8.775454103317756,-0.8775454103317757
+"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",Photochemical ozone formation,8.680555555555557,0.8680555555555558
+"Transport, freight, lorry 16-32 metric ton {RER}| market for transport | Cut-off, U",Climate change,8.678184009642427,0.8678184009642428
+"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U","Eutrophication, freshwater",8.653846153846155,0.8653846153846155
+"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U","Resource use, fossils",8.652482269503546,0.8652482269503546
+"Transport, freight, lorry 16-32 metric ton {RER}| market for transport | Cut-off, U","Resource use, fossils",8.51063829787234,0.851063829787234
+"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",Particulate matter,8.368200836820083,0.8368200836820083
+"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U","Ecotoxicity, freshwater",8.355795148247978,0.8355795148247979
+"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",Water use,8.333333333333332,0.8333333333333333
+"Transport, freight, lorry 16-32 metric ton {RER}| market for transport | Cut-off, U",Ozone depletion,8.108108108108107,0.8108108108108107
+"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",Ionising radiation,7.722007722007722,0.7722007722007722
+"Corrugated board box {RER}| market for corrugated board box | Cut-off, U",Photochemical ozone formation,7.638888888888889,0.763888888888889
+"Transport, freight, lorry 16-32 metric ton {RER}| market for transport | Cut-off, U",Acidification,7.567567567567568,0.7567567567567569
+"Corrugated board box {RER}| market for corrugated board box | Cut-off, U","Human toxicity, cancer",7.399103139013453,0.7399103139013454
+"Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U","Human toxicity, non-cancer",-7.322175732217573,-0.7322175732217574
+"Transport, freight, lorry 16-32 metric ton {RER}| market for transport | Cut-off, U",Photochemical ozone formation,7.291666666666666,0.7291666666666666
+"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",Ozone depletion,7.207207207207207,0.7207207207207208
+"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U","Human toxicity, cancer",7.174887892376682,0.7174887892376682
+"Transport, freight, lorry 16-32 metric ton {RER}| market for transport | Cut-off, U","Ecotoxicity, freshwater",7.008086253369273,0.7008086253369273
+"Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U","Resource use, fossils",-6.808510638297872,-0.6808510638297873
+"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U","Resource use, minerals and metals",6.354515050167224,0.6354515050167224
+"Wooden chair, at plant",Particulate matter,6.2761506276150625,0.6276150627615062
+"Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U","Ecotoxicity, freshwater",-5.929919137466308,-0.5929919137466307
+"Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U",Acidification,4.864864864864865,0.4864864864864865
+"Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U",Water use,-4.62962962962963,-0.462962962962963
+"Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U","Eutrophication, terrestrial",4.578313253012048,0.45783132530120485
+"Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U",Ozone depletion,-4.504504504504505,-0.4504504504504505
+"Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U","Eutrophication, marine",4.4444444444444455,0.4444444444444446
+"Transport, freight, lorry 16-32 metric ton {RER}| market for transport | Cut-off, U","Resource use, minerals and metals",4.347826086956522,0.4347826086956523
+"Transport, freight, lorry 16-32 metric ton {RER}| market for transport | Cut-off, U","Human toxicity, cancer",4.260089686098654,0.4260089686098654
+"Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U",Ionising radiation,-3.861003861003861,-0.3861003861003861
+"Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U","Eutrophication, freshwater",-3.846153846153847,-0.38461538461538475
+"Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U",Photochemical ozone formation,3.8194444444444446,0.3819444444444445
+"Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U","Human toxicity, cancer",3.3632286995515694,0.336322869955157
+"Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U","Human toxicity, non-cancer",3.3472803347280338,0.3347280334728034
+"Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U","Human toxicity, cancer",-3.1390134529147984,-0.31390134529147984
+"Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U","Resource use, minerals and metals",-3.0100334448160537,-0.3010033444816054
+"Transport, freight, lorry 16-32 metric ton {RER}| market for transport | Cut-off, U","Eutrophication, freshwater",2.8846153846153846,0.2884615384615385
+"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",Land use,2.8358738036157387,0.2835873803615739
+"Transport, freight, lorry 16-32 metric ton {RER}| market for transport | Cut-off, U",Water use,2.7777777777777777,0.2777777777777778
+"Transport, freight, lorry 16-32 metric ton {RER}| market for transport | Cut-off, U",Ionising radiation,2.3166023166023164,0.23166023166023164
+"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",Land use,2.1269053527118045,0.21269053527118045
+"Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U",Particulate matter,2.092050209205021,0.20920502092050208
+"Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U","Ecotoxicity, freshwater",1.8867924528301887,0.18867924528301888
+"Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U",Water use,1.8518518518518516,0.18518518518518517
+"Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U","Resource use, minerals and metals",1.6722408026755853,0.16722408026755853
+"Transport, freight, lorry 16-32 metric ton {RER}| market for transport | Cut-off, U",Land use,1.488833746898263,0.14888337468982632
+"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",Land use,1.2406947890818858,0.12406947890818859
+"Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U",Ionising radiation,1.1583011583011582,0.11583011583011582
+"Wooden chair, at plant",Climate change,1.057283626905754,0.1057283626905754
+"Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U","Eutrophication, freshwater",0.9615384615384618,0.09615384615384619
+"Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U",Land use,0.14179369018078697,0.014179369018078697
+"Wooden chair, at plant",Acidification,0.0,0.0
+"Wooden chair, at plant","Ecotoxicity, freshwater",0.0,0.0
+"Wooden chair, at plant","Eutrophication, marine",0.0,0.0
+"Wooden chair, at plant","Eutrophication, freshwater",0.0,0.0
+"Wooden chair, at plant","Eutrophication, terrestrial",0.0,0.0
+"Wooden chair, at plant","Human toxicity, cancer",0.0,0.0
+"Wooden chair, at plant","Human toxicity, non-cancer",0.0,0.0
+"Wooden chair, at plant",Ionising radiation,0.0,0.0
+"Wooden chair, at plant",Land use,0.0,0.0
+"Wooden chair, at plant",Ozone depletion,0.0,0.0
+"Wooden chair, at plant","Resource use, fossils",0.0,0.0
+"Wooden chair, at plant","Resource use, minerals and metals",0.0,0.0
+"Wooden chair, at plant",Water use,0.0,0.0

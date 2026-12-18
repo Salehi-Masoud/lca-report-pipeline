@@ -1,17 +1,49 @@
 scenario,category,unit,baseline,result,change_pct
-Less diesel,Climate change,kg CO2 eq,41.5,36.1,-13.012048192771081
-Less diesel,Acidification,mol H+ eq,0.232,0.187,-19.396551724137932
-Less diesel,"Ecotoxicity, freshwater",CTUe,396.0,378.0,-4.545454545454546
-Less diesel,"Human toxicity, cancer",CTUh,8.8e-08,8.35e-08,-5.113636363636357
-Less diesel,Particulate matter,disease inc.,3.45e-06,2.85e-06,-17.391304347826093
-Less diesel,Land use,Pt,84.0,78.0,-7.142857142857143
-Less diesel,Water use,m3 depriv.,1.95,1.83,-6.153846153846149
-Less diesel,"Resource use, fossils",MJ,393.0,318.0,-19.083969465648856
-Electric machinery,Climate change,kg CO2 eq,41.5,32.3,-22.168674698795186
-Electric machinery,Acidification,mol H+ eq,0.232,0.15400000000000003,-33.620689655172406
-Electric machinery,"Ecotoxicity, freshwater",CTUe,396.0,364.0,-8.080808080808081
-Electric machinery,"Human toxicity, cancer",CTUh,8.8e-08,8.1e-08,-7.9545454545454515
-Electric machinery,Particulate matter,disease inc.,3.45e-06,2.41e-06,-30.14492753623189
-Electric machinery,Land use,Pt,84.0,78.0,-7.142857142857143
-Electric machinery,Water use,m3 depriv.,1.95,2.0300000000000002,4.102564102564117
-Electric machinery,"Resource use, fossils",MJ,393.0,261.0,-33.587786259541986
+Own solar power,Acidification,mol H+ eq,0.0185,0.015139999999999999,-18.162162162162165
+Own solar power,Climate change,kg CO2 eq,4.7291,3.9066,-17.392315662599643
+Own solar power,"Ecotoxicity, freshwater",CTUe,37.1,34.93,-5.849056603773589
+Own solar power,Particulate matter,disease inc.,2.39e-07,2.2500000000000002e-07,-5.857740585774056
+Own solar power,"Eutrophication, marine",kg N eq,0.0045,0.00394,-12.44444444444444
+Own solar power,"Eutrophication, freshwater",kg P eq,0.00104,0.0008929999999999999,-14.134615384615385
+Own solar power,"Eutrophication, terrestrial",mol N eq,0.0415,0.03555,-14.337349397590371
+Own solar power,"Human toxicity, cancer",CTUh,4.46e-09,4.236e-09,-5.022421524663678
+Own solar power,"Human toxicity, non-cancer",CTUh,4.78e-08,4.1569999999999994e-08,-13.033472803347287
+Own solar power,Ionising radiation,kBq U-235 eq,0.259,0.17500000000000002,-32.43243243243243
+Own solar power,Land use,Pt,282.1,277.90000000000003,-1.4888337468982589
+Own solar power,Ozone depletion,kg CFC11 eq,1.11e-07,9.630000000000001e-08,-13.243243243243237
+Own solar power,Photochemical ozone formation,kg NMVOC eq,0.0288,0.02691,-6.562499999999998
+Own solar power,"Resource use, fossils",MJ,70.5,59.02,-16.283687943262407
+Own solar power,"Resource use, minerals and metals",kg Sb eq,2.99e-05,2.374e-05,-20.602006688963208
+Own solar power,Water use,m3 depriv.,1.08,0.933,-13.611111111111112
+Less varnish,Acidification,mol H+ eq,0.0185,0.01724,-6.810810810810814
+Less varnish,Climate change,kg CO2 eq,4.7291,4.4633,-5.6205197606309785
+Less varnish,"Ecotoxicity, freshwater",CTUe,37.1,33.65,-9.29919137466308
+Less varnish,Particulate matter,disease inc.,2.39e-07,2.297e-07,-3.891213389121343
+Less varnish,"Eutrophication, marine",kg N eq,0.0045,0.0042899999999999995,-4.66666666666667
+Less varnish,"Eutrophication, freshwater",kg P eq,0.00104,0.0009739999999999999,-6.346153846153845
+Less varnish,"Eutrophication, terrestrial",mol N eq,0.0415,0.03952,-4.771084337349404
+Less varnish,"Human toxicity, cancer",CTUh,4.46e-09,4.28e-09,-4.035874439461879
+Less varnish,"Human toxicity, non-cancer",CTUh,4.78e-08,4.525e-08,-5.334728033472803
+Less varnish,Ionising radiation,kBq U-235 eq,0.259,0.247,-4.633204633204637
+Less varnish,Land use,Pt,282.1,279.70000000000005,-0.8507621410847136
+Less varnish,Ozone depletion,kg CFC11 eq,1.11e-07,1.008e-07,-9.18918918918919
+Less varnish,Photochemical ozone formation,kg NMVOC eq,0.0288,0.027719999999999998,-3.750000000000004
+Less varnish,"Resource use, fossils",MJ,70.5,64.95,-7.872340425531911
+Less varnish,"Resource use, minerals and metals",kg Sb eq,2.99e-05,2.8069999999999997e-05,-6.1204013377926465
+Less varnish,Water use,m3 depriv.,1.08,0.9540000000000001,-11.666666666666666
+Both changes,Acidification,mol H+ eq,0.0185,0.01388,-24.97297297297297
+Both changes,Climate change,kg CO2 eq,4.7291,3.6407999999999996,-23.01283542323064
+Both changes,"Ecotoxicity, freshwater",CTUe,37.1,31.480000000000004,-15.14824797843665
+Both changes,Particulate matter,disease inc.,2.39e-07,2.157e-07,-9.7489539748954
+Both changes,"Eutrophication, marine",kg N eq,0.0045,0.00373,-17.11111111111111
+Both changes,"Eutrophication, freshwater",kg P eq,0.00104,0.0008269999999999999,-20.48076923076923
+Both changes,"Eutrophication, terrestrial",mol N eq,0.0415,0.03357,-19.108433734939755
+Both changes,"Human toxicity, cancer",CTUh,4.46e-09,4.056e-09,-9.058295964125557
+Both changes,"Human toxicity, non-cancer",CTUh,4.78e-08,3.902e-08,-18.368200836820076
+Both changes,Ionising radiation,kBq U-235 eq,0.259,0.16300000000000003,-37.065637065637056
+Both changes,Land use,Pt,282.1,275.5,-2.3395958879829926
+Both changes,Ozone depletion,kg CFC11 eq,1.11e-07,8.610000000000001e-08,-22.432432432432424
+Both changes,Photochemical ozone formation,kg NMVOC eq,0.0288,0.02583,-10.312500000000002
+Both changes,"Resource use, fossils",MJ,70.5,53.47,-24.156028368794328
+Both changes,"Resource use, minerals and metals",kg Sb eq,2.99e-05,2.191e-05,-26.722408026755854
+Both changes,Water use,m3 depriv.,1.08,0.807,-25.277777777777775

@@ -1,8 +1,10 @@
 contributor,stage
-"Diesel, burned in machinery",Operation
-"Electricity, medium voltage",Operation
-"Hazardous waste, incineration",Residues
-"Refrigerant, fugitive emission",Operation
-"Commuting, passenger car",Workforce
-Protective equipment,Workforce
-"Metal recovery, credit",Recovered metals
+"Wooden chair, at plant",Manufacturing
+"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",Raw materials
+"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",Raw materials
+"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",Raw materials
+"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",Manufacturing
+"Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U",Manufacturing
+"Transport, freight, lorry 16-32 metric ton {RER}| market for transport | Cut-off, U",Distribution
+"Corrugated board box {RER}| market for corrugated board box | Cut-off, U",Raw materials
+"Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U",End of life

@@ -1,0 +1,1659 @@
+{
+  "kind": "contributions",
+  "report": {
+    "created": "2026-12-18"
+  },
+  "software": "Example LCA software export",
+  "project": "",
+  "export_date": "2026-11-27",
+  "method": "Example method A",
+  "indicator": "Characterization",
+  "product": "1 t of waste treated (invented example)",
+  "product_name": "of waste treated (invented example)",
+  "amount_analysed": "1 t",
+  "settings": {},
+  "categories": 8,
+  "subindicators": [
+    "Climate change - Fossil",
+    "Climate change - Biogenic",
+    "Climate change - Land use and LU change"
+  ],
+  "subindicators_count": 3,
+  "contributors": 7,
+  "credits": true,
+  "warnings": [],
+  "notes": [],
+  "labels": {
+    "Diesel, burned in machinery": "Diesel",
+    "Electricity, medium voltage": "Electricity",
+    "Hazardous waste, incineration": "Hazardous waste",
+    "Refrigerant, fugitive emission": "Refrigerant",
+    "Commuting, passenger car": "Commuting",
+    "Protective equipment": "Protective equipment",
+    "Metal recovery, credit": "Metal recovery"
+  },
+  "results": [
+    {
+      "category": "Climate change",
+      "unit": "kg CO2 eq",
+      "total": "41.5",
+      "total_value": 41.5
+    },
+    {
+      "category": "Acidification",
+      "unit": "mol H+ eq",
+      "total": "0.232",
+      "total_value": 0.232
+    },
+    {
+      "category": "Ecotoxicity, freshwater",
+      "unit": "CTUe",
+      "total": "396",
+      "total_value": 396.0
+    },
+    {
+      "category": "Human toxicity, cancer",
+      "unit": "CTUh",
+      "total": "8.8 × 10⁻⁸",
+      "total_value": 8.8e-08
+    },
+    {
+      "category": "Particulate matter",
+      "unit": "disease inc.",
+      "total": "3.45 × 10⁻⁶",
+      "total_value": 3.45e-06
+    },
+    {
+      "category": "Land use",
+      "unit": "Pt",
+      "total": "84",
+      "total_value": 84.0
+    },
+    {
+      "category": "Water use",
+      "unit": "m3 depriv.",
+      "total": "1.95",
+      "total_value": 1.95
+    },
+    {
+      "category": "Resource use, fossils",
+      "unit": "MJ",
+      "total": "393",
+      "total_value": 393.0
+    }
+  ],
+  "leaders": [
+    {
+      "contributor": "Diesel, burned in machinery",
+      "categories_led": 4
+    },
+    {
+      "contributor": "Hazardous waste, incineration",
+      "categories_led": 2
+    },
+    {
+      "contributor": "Commuting, passenger car",
+      "categories_led": 1
+    },
+    {
+      "contributor": "Electricity, medium voltage",
+      "categories_led": 1
+    }
+  ],
+  "top": [
+    {
+      "category": "Climate change",
+      "unit": "kg CO2 eq",
+      "rank": 1,
+      "contributor": "Diesel, burned in machinery",
+      "amount": "18",
+      "amount_value": 18.0,
+      "share_pct": 43.4,
+      "share_abs_pct": 37.9,
+      "effect_pct": 4.34
+    },
+    {
+      "category": "Climate change",
+      "unit": "kg CO2 eq",
+      "rank": 2,
+      "contributor": "Refrigerant, fugitive emission",
+      "amount": "9",
+      "amount_value": 9.0,
+      "share_pct": 21.7,
+      "share_abs_pct": 18.9,
+      "effect_pct": 2.17
+    },
+    {
+      "category": "Climate change",
+      "unit": "kg CO2 eq",
+      "rank": 3,
+      "contributor": "Hazardous waste, incineration",
+      "amount": "6",
+      "amount_value": 6.0,
+      "share_pct": 14.5,
+      "share_abs_pct": 12.6,
+      "effect_pct": 1.45
+    },
+    {
+      "category": "Acidification",
+      "unit": "mol H+ eq",
+      "rank": 1,
+      "contributor": "Diesel, burned in machinery",
+      "amount": "0.15",
+      "amount_value": 0.15,
+      "share_pct": 64.7,
+      "share_abs_pct": 59.5,
+      "effect_pct": 6.47
+    },
+    {
+      "category": "Acidification",
+      "unit": "mol H+ eq",
+      "rank": 2,
+      "contributor": "Commuting, passenger car",
+      "amount": "0.04",
+      "amount_value": 0.04,
+      "share_pct": 17.2,
+      "share_abs_pct": 15.9,
+      "effect_pct": 1.72
+    },
+    {
+      "category": "Acidification",
+      "unit": "mol H+ eq",
+      "rank": 3,
+      "contributor": "Electricity, medium voltage",
+      "amount": "0.03",
+      "amount_value": 0.03,
+      "share_pct": 12.9,
+      "share_abs_pct": 11.9,
+      "effect_pct": 1.29
+    },
+    {
+      "category": "Ecotoxicity, freshwater",
+      "unit": "CTUe",
+      "rank": 1,
+      "contributor": "Hazardous waste, incineration",
+      "amount": "300",
+      "amount_value": 300.0,
+      "share_pct": 75.8,
+      "share_abs_pct": 68.8,
+      "effect_pct": 7.58
+    },
+    {
+      "category": "Ecotoxicity, freshwater",
+      "unit": "CTUe",
+      "rank": 2,
+      "contributor": "Diesel, burned in machinery",
+      "amount": "60",
+      "amount_value": 60.0,
+      "share_pct": 15.2,
+      "share_abs_pct": 13.8,
+      "effect_pct": 1.52
+    },
+    {
+      "category": "Ecotoxicity, freshwater",
+      "unit": "CTUe",
+      "rank": 3,
+      "contributor": "Commuting, passenger car",
+      "amount": "40",
+      "amount_value": 40.0,
+      "share_pct": 10.1,
+      "share_abs_pct": 9.2,
+      "effect_pct": 1.01
+    },
+    {
+      "category": "Human toxicity, cancer",
+      "unit": "CTUh",
+      "rank": 1,
+      "contributor": "Hazardous waste, incineration",
+      "amount": "6 × 10⁻⁸",
+      "amount_value": 6e-08,
+      "share_pct": 68.2,
+      "share_abs_pct": 62.5,
+      "effect_pct": 6.82
+    },
+    {
+      "category": "Human toxicity, cancer",
+      "unit": "CTUh",
+      "rank": 2,
+      "contributor": "Diesel, burned in machinery",
+      "amount": "1.5 × 10⁻⁸",
+      "amount_value": 1.5e-08,
+      "share_pct": 17.0,
+      "share_abs_pct": 15.6,
+      "effect_pct": 1.7
+    },
+    {
+      "category": "Human toxicity, cancer",
+      "unit": "CTUh",
+      "rank": 3,
+      "contributor": "Commuting, passenger car",
+      "amount": "1 × 10⁻⁸",
+      "amount_value": 1e-08,
+      "share_pct": 11.4,
+      "share_abs_pct": 10.4,
+      "effect_pct": 1.14
+    },
+    {
+      "category": "Particulate matter",
+      "unit": "disease inc.",
+      "rank": 1,
+      "contributor": "Diesel, burned in machinery",
+      "amount": "2 × 10⁻⁶",
+      "amount_value": 2e-06,
+      "share_pct": 58.0,
+      "share_abs_pct": 54.8,
+      "effect_pct": 5.8
+    },
+    {
+      "category": "Particulate matter",
+      "unit": "disease inc.",
+      "rank": 2,
+      "contributor": "Commuting, passenger car",
+      "amount": "8 × 10⁻⁷",
+      "amount_value": 8e-07,
+      "share_pct": 23.2,
+      "share_abs_pct": 21.9,
+      "effect_pct": 2.32
+    },
+    {
+      "category": "Particulate matter",
+      "unit": "disease inc.",
+      "rank": 3,
+      "contributor": "Electricity, medium voltage",
+      "amount": "4 × 10⁻⁷",
+      "amount_value": 4e-07,
+      "share_pct": 11.6,
+      "share_abs_pct": 11.0,
+      "effect_pct": 1.16
+    },
+    {
+      "category": "Land use",
+      "unit": "Pt",
+      "rank": 1,
+      "contributor": "Commuting, passenger car",
+      "amount": "35",
+      "amount_value": 35.0,
+      "share_pct": 41.7,
+      "share_abs_pct": 41.7,
+      "effect_pct": 4.17
+    },
+    {
+      "category": "Land use",
+      "unit": "Pt",
+      "rank": 2,
+      "contributor": "Diesel, burned in machinery",
+      "amount": "20",
+      "amount_value": 20.0,
+      "share_pct": 23.8,
+      "share_abs_pct": 23.8,
+      "effect_pct": 2.38
+    },
+    {
+      "category": "Land use",
+      "unit": "Pt",
+      "rank": 3,
+      "contributor": "Electricity, medium voltage",
+      "amount": "15",
+      "amount_value": 15.0,
+      "share_pct": 17.9,
+      "share_abs_pct": 17.9,
+      "effect_pct": 1.79
+    },
+    {
+      "category": "Water use",
+      "unit": "m3 depriv.",
+      "rank": 1,
+      "contributor": "Electricity, medium voltage",
+      "amount": "0.8",
+      "amount_value": 0.8,
+      "share_pct": 41.0,
+      "share_abs_pct": 39.0,
+      "effect_pct": 4.1
+    },
+    {
+      "category": "Water use",
+      "unit": "m3 depriv.",
+      "rank": 2,
+      "contributor": "Diesel, burned in machinery",
+      "amount": "0.4",
+      "amount_value": 0.4,
+      "share_pct": 20.5,
+      "share_abs_pct": 19.5,
+      "effect_pct": 2.05
+    },
+    {
+      "category": "Water use",
+      "unit": "m3 depriv.",
+      "rank": 3,
+      "contributor": "Hazardous waste, incineration",
+      "amount": "0.3",
+      "amount_value": 0.3,
+      "share_pct": 15.4,
+      "share_abs_pct": 14.6,
+      "effect_pct": 1.54
+    },
+    {
+      "category": "Resource use, fossils",
+      "unit": "MJ",
+      "rank": 1,
+      "contributor": "Diesel, burned in machinery",
+      "amount": "250",
+      "amount_value": 250.0,
+      "share_pct": 63.6,
+      "share_abs_pct": 59.1,
+      "effect_pct": 6.36
+    },
+    {
+      "category": "Resource use, fossils",
+      "unit": "MJ",
+      "rank": 2,
+      "contributor": "Commuting, passenger car",
+      "amount": "70",
+      "amount_value": 70.0,
+      "share_pct": 17.8,
+      "share_abs_pct": 16.5,
+      "effect_pct": 1.78
+    },
+    {
+      "category": "Resource use, fossils",
+      "unit": "MJ",
+      "rank": 3,
+      "contributor": "Electricity, medium voltage",
+      "amount": "45",
+      "amount_value": 45.0,
+      "share_pct": 11.5,
+      "share_abs_pct": 10.6,
+      "effect_pct": 1.15
+    }
+  ],
+  "contributions": [
+    {
+      "category": "Climate change",
+      "contributor": "Diesel, burned in machinery",
+      "unit": "kg CO2 eq",
+      "amount": "18",
+      "amount_value": 18.0,
+      "share_pct": 43.4,
+      "share_abs_pct": 37.9
+    },
+    {
+      "category": "Climate change",
+      "contributor": "Electricity, medium voltage",
+      "unit": "kg CO2 eq",
+      "amount": "4",
+      "amount_value": 4.0,
+      "share_pct": 9.6,
+      "share_abs_pct": 8.4
+    },
+    {
+      "category": "Climate change",
+      "contributor": "Hazardous waste, incineration",
+      "unit": "kg CO2 eq",
+      "amount": "6",
+      "amount_value": 6.0,
+      "share_pct": 14.5,
+      "share_abs_pct": 12.6
+    },
+    {
+      "category": "Climate change",
+      "contributor": "Refrigerant, fugitive emission",
+      "unit": "kg CO2 eq",
+      "amount": "9",
+      "amount_value": 9.0,
+      "share_pct": 21.7,
+      "share_abs_pct": 18.9
+    },
+    {
+      "category": "Climate change",
+      "contributor": "Commuting, passenger car",
+      "unit": "kg CO2 eq",
+      "amount": "5",
+      "amount_value": 5.0,
+      "share_pct": 12.0,
+      "share_abs_pct": 10.5
+    },
+    {
+      "category": "Climate change",
+      "contributor": "Protective equipment",
+      "unit": "kg CO2 eq",
+      "amount": "2.5",
+      "amount_value": 2.5,
+      "share_pct": 6.0,
+      "share_abs_pct": 5.3
+    },
+    {
+      "category": "Climate change",
+      "contributor": "Metal recovery, credit",
+      "unit": "kg CO2 eq",
+      "amount": "-3",
+      "amount_value": -3.0,
+      "share_pct": -7.2,
+      "share_abs_pct": 6.3
+    },
+    {
+      "category": "Acidification",
+      "contributor": "Diesel, burned in machinery",
+      "unit": "mol H+ eq",
+      "amount": "0.15",
+      "amount_value": 0.15,
+      "share_pct": 64.7,
+      "share_abs_pct": 59.5
+    },
+    {
+      "category": "Acidification",
+      "contributor": "Electricity, medium voltage",
+      "unit": "mol H+ eq",
+      "amount": "0.03",
+      "amount_value": 0.03,
+      "share_pct": 12.9,
+      "share_abs_pct": 11.9
+    },
+    {
+      "category": "Acidification",
+      "contributor": "Hazardous waste, incineration",
+      "unit": "mol H+ eq",
+      "amount": "0.02",
+      "amount_value": 0.02,
+      "share_pct": 8.6,
+      "share_abs_pct": 7.9
+    },
+    {
+      "category": "Acidification",
+      "contributor": "Commuting, passenger car",
+      "unit": "mol H+ eq",
+      "amount": "0.04",
+      "amount_value": 0.04,
+      "share_pct": 17.2,
+      "share_abs_pct": 15.9
+    },
+    {
+      "category": "Acidification",
+      "contributor": "Protective equipment",
+      "unit": "mol H+ eq",
+      "amount": "0.002",
+      "amount_value": 0.002,
+      "share_pct": 0.9,
+      "share_abs_pct": 0.8
+    },
+    {
+      "category": "Acidification",
+      "contributor": "Metal recovery, credit",
+      "unit": "mol H+ eq",
+      "amount": "-0.01",
+      "amount_value": -0.01,
+      "share_pct": -4.3,
+      "share_abs_pct": 4.0
+    },
+    {
+      "category": "Ecotoxicity, freshwater",
+      "contributor": "Diesel, burned in machinery",
+      "unit": "CTUe",
+      "amount": "60",
+      "amount_value": 60.0,
+      "share_pct": 15.2,
+      "share_abs_pct": 13.8
+    },
+    {
+      "category": "Ecotoxicity, freshwater",
+      "contributor": "Electricity, medium voltage",
+      "unit": "CTUe",
+      "amount": "10",
+      "amount_value": 10.0,
+      "share_pct": 2.5,
+      "share_abs_pct": 2.3
+    },
+    {
+      "category": "Ecotoxicity, freshwater",
+      "contributor": "Hazardous waste, incineration",
+      "unit": "CTUe",
+      "amount": "300",
+      "amount_value": 300.0,
+      "share_pct": 75.8,
+      "share_abs_pct": 68.8
+    },
+    {
+      "category": "Ecotoxicity, freshwater",
+      "contributor": "Commuting, passenger car",
+      "unit": "CTUe",
+      "amount": "40",
+      "amount_value": 40.0,
+      "share_pct": 10.1,
+      "share_abs_pct": 9.2
+    },
+    {
+      "category": "Ecotoxicity, freshwater",
+      "contributor": "Protective equipment",
+      "unit": "CTUe",
+      "amount": "6",
+      "amount_value": 6.0,
+      "share_pct": 1.5,
+      "share_abs_pct": 1.4
+    },
+    {
+      "category": "Ecotoxicity, freshwater",
+      "contributor": "Metal recovery, credit",
+      "unit": "CTUe",
+      "amount": "-20",
+      "amount_value": -20.0,
+      "share_pct": -5.1,
+      "share_abs_pct": 4.6
+    },
+    {
+      "category": "Human toxicity, cancer",
+      "contributor": "Diesel, burned in machinery",
+      "unit": "CTUh",
+      "amount": "1.5 × 10⁻⁸",
+      "amount_value": 1.5e-08,
+      "share_pct": 17.0,
+      "share_abs_pct": 15.6
+    },
+    {
+      "category": "Human toxicity, cancer",
+      "contributor": "Electricity, medium voltage",
+      "unit": "CTUh",
+      "amount": "5 × 10⁻⁹",
+      "amount_value": 5e-09,
+      "share_pct": 5.7,
+      "share_abs_pct": 5.2
+    },
+    {
+      "category": "Human toxicity, cancer",
+      "contributor": "Hazardous waste, incineration",
+      "unit": "CTUh",
+      "amount": "6 × 10⁻⁸",
+      "amount_value": 6e-08,
+      "share_pct": 68.2,
+      "share_abs_pct": 62.5
+    },
+    {
+      "category": "Human toxicity, cancer",
+      "contributor": "Commuting, passenger car",
+      "unit": "CTUh",
+      "amount": "1 × 10⁻⁸",
+      "amount_value": 1e-08,
+      "share_pct": 11.4,
+      "share_abs_pct": 10.4
+    },
+    {
+      "category": "Human toxicity, cancer",
+      "contributor": "Protective equipment",
+      "unit": "CTUh",
+      "amount": "2 × 10⁻⁹",
+      "amount_value": 2e-09,
+      "share_pct": 2.3,
+      "share_abs_pct": 2.1
+    },
+    {
+      "category": "Human toxicity, cancer",
+      "contributor": "Metal recovery, credit",
+      "unit": "CTUh",
+      "amount": "-4 × 10⁻⁹",
+      "amount_value": -4e-09,
+      "share_pct": -4.5,
+      "share_abs_pct": 4.2
+    },
+    {
+      "category": "Particulate matter",
+      "contributor": "Diesel, burned in machinery",
+      "unit": "disease inc.",
+      "amount": "2 × 10⁻⁶",
+      "amount_value": 2e-06,
+      "share_pct": 58.0,
+      "share_abs_pct": 54.8
+    },
+    {
+      "category": "Particulate matter",
+      "contributor": "Electricity, medium voltage",
+      "unit": "disease inc.",
+      "amount": "4 × 10⁻⁷",
+      "amount_value": 4e-07,
+      "share_pct": 11.6,
+      "share_abs_pct": 11.0
+    },
+    {
+      "category": "Particulate matter",
+      "contributor": "Hazardous waste, incineration",
+      "unit": "disease inc.",
+      "amount": "3 × 10⁻⁷",
+      "amount_value": 3e-07,
+      "share_pct": 8.7,
+      "share_abs_pct": 8.2
+    },
+    {
+      "category": "Particulate matter",
+      "contributor": "Commuting, passenger car",
+      "unit": "disease inc.",
+      "amount": "8 × 10⁻⁷",
+      "amount_value": 8e-07,
+      "share_pct": 23.2,
+      "share_abs_pct": 21.9
+    },
+    {
+      "category": "Particulate matter",
+      "contributor": "Protective equipment",
+      "unit": "disease inc.",
+      "amount": "5 × 10⁻⁸",
+      "amount_value": 5e-08,
+      "share_pct": 1.4,
+      "share_abs_pct": 1.4
+    },
+    {
+      "category": "Particulate matter",
+      "contributor": "Metal recovery, credit",
+      "unit": "disease inc.",
+      "amount": "-1 × 10⁻⁷",
+      "amount_value": -1e-07,
+      "share_pct": -2.9,
+      "share_abs_pct": 2.7
+    },
+    {
+      "category": "Land use",
+      "contributor": "Diesel, burned in machinery",
+      "unit": "Pt",
+      "amount": "20",
+      "amount_value": 20.0,
+      "share_pct": 23.8,
+      "share_abs_pct": 23.8
+    },
+    {
+      "category": "Land use",
+      "contributor": "Electricity, medium voltage",
+      "unit": "Pt",
+      "amount": "15",
+      "amount_value": 15.0,
+      "share_pct": 17.9,
+      "share_abs_pct": 17.9
+    },
+    {
+      "category": "Land use",
+      "contributor": "Hazardous waste, incineration",
+      "unit": "Pt",
+      "amount": "6",
+      "amount_value": 6.0,
+      "share_pct": 7.1,
+      "share_abs_pct": 7.1
+    },
+    {
+      "category": "Land use",
+      "contributor": "Commuting, passenger car",
+      "unit": "Pt",
+      "amount": "35",
+      "amount_value": 35.0,
+      "share_pct": 41.7,
+      "share_abs_pct": 41.7
+    },
+    {
+      "category": "Land use",
+      "contributor": "Protective equipment",
+      "unit": "Pt",
+      "amount": "8",
+      "amount_value": 8.0,
+      "share_pct": 9.5,
+      "share_abs_pct": 9.5
+    },
+    {
+      "category": "Water use",
+      "contributor": "Diesel, burned in machinery",
+      "unit": "m3 depriv.",
+      "amount": "0.4",
+      "amount_value": 0.4,
+      "share_pct": 20.5,
+      "share_abs_pct": 19.5
+    },
+    {
+      "category": "Water use",
+      "contributor": "Electricity, medium voltage",
+      "unit": "m3 depriv.",
+      "amount": "0.8",
+      "amount_value": 0.8,
+      "share_pct": 41.0,
+      "share_abs_pct": 39.0
+    },
+    {
+      "category": "Water use",
+      "contributor": "Hazardous waste, incineration",
+      "unit": "m3 depriv.",
+      "amount": "0.3",
+      "amount_value": 0.3,
+      "share_pct": 15.4,
+      "share_abs_pct": 14.6
+    },
+    {
+      "category": "Water use",
+      "contributor": "Commuting, passenger car",
+      "unit": "m3 depriv.",
+      "amount": "0.2",
+      "amount_value": 0.2,
+      "share_pct": 10.3,
+      "share_abs_pct": 9.8
+    },
+    {
+      "category": "Water use",
+      "contributor": "Protective equipment",
+      "unit": "m3 depriv.",
+      "amount": "0.3",
+      "amount_value": 0.3,
+      "share_pct": 15.4,
+      "share_abs_pct": 14.6
+    },
+    {
+      "category": "Water use",
+      "contributor": "Metal recovery, credit",
+      "unit": "m3 depriv.",
+      "amount": "-0.05",
+      "amount_value": -0.05,
+      "share_pct": -2.6,
+      "share_abs_pct": 2.4
+    },
+    {
+      "category": "Resource use, fossils",
+      "contributor": "Diesel, burned in machinery",
+      "unit": "MJ",
+      "amount": "250",
+      "amount_value": 250.0,
+      "share_pct": 63.6,
+      "share_abs_pct": 59.1
+    },
+    {
+      "category": "Resource use, fossils",
+      "contributor": "Electricity, medium voltage",
+      "unit": "MJ",
+      "amount": "45",
+      "amount_value": 45.0,
+      "share_pct": 11.5,
+      "share_abs_pct": 10.6
+    },
+    {
+      "category": "Resource use, fossils",
+      "contributor": "Hazardous waste, incineration",
+      "unit": "MJ",
+      "amount": "40",
+      "amount_value": 40.0,
+      "share_pct": 10.2,
+      "share_abs_pct": 9.5
+    },
+    {
+      "category": "Resource use, fossils",
+      "contributor": "Commuting, passenger car",
+      "unit": "MJ",
+      "amount": "70",
+      "amount_value": 70.0,
+      "share_pct": 17.8,
+      "share_abs_pct": 16.5
+    },
+    {
+      "category": "Resource use, fossils",
+      "contributor": "Protective equipment",
+      "unit": "MJ",
+      "amount": "3",
+      "amount_value": 3.0,
+      "share_pct": 0.8,
+      "share_abs_pct": 0.7
+    },
+    {
+      "category": "Resource use, fossils",
+      "contributor": "Metal recovery, credit",
+      "unit": "MJ",
+      "amount": "-15",
+      "amount_value": -15.0,
+      "share_pct": -3.8,
+      "share_abs_pct": 3.5
+    }
+  ],
+  "sensitivity": {
+    "change_pct": 10.0
+  },
+  "clusters": {
+    "silhouette": 0.71,
+    "groups_chosen": 2,
+    "tolerance": 0.02,
+    "scores": [
+      {
+        "groups": 2,
+        "silhouette": 0.71
+      },
+      {
+        "groups": 3,
+        "silhouette": 0.61
+      },
+      {
+        "groups": 4,
+        "silhouette": 0.65
+      },
+      {
+        "groups": 5,
+        "silhouette": 0.61
+      },
+      {
+        "groups": 6,
+        "silhouette": 0.48
+      },
+      {
+        "groups": 7,
+        "silhouette": 0.23
+      }
+    ],
+    "close": [],
+    "groups": [
+      {
+        "group": 1,
+        "categories": [
+          "Climate change",
+          "Acidification",
+          "Particulate matter",
+          "Land use",
+          "Water use",
+          "Resource use, fossils"
+        ],
+        "drivers": [
+          "Diesel, burned in machinery",
+          "Commuting, passenger car"
+        ]
+      },
+      {
+        "group": 2,
+        "categories": [
+          "Ecotoxicity, freshwater",
+          "Human toxicity, cancer"
+        ],
+        "drivers": [
+          "Hazardous waste, incineration",
+          "Diesel, burned in machinery"
+        ]
+      }
+    ]
+  },
+  "pef": {
+    "source": "Commission Recommendation (EU) 2021/2279, Annex I, section 6.3",
+    "weighting_source": "the weighting export",
+    "single_score": "0.103",
+    "single_score_value": 0.103,
+    "unit": "Pt",
+    "category_threshold_pct": 80,
+    "minimum_categories": 3,
+    "process_threshold_pct": 80,
+    "categories": [
+      {
+        "category": "Climate change",
+        "weighted": "0.031",
+        "weighted_value": 0.031,
+        "share_pct": 30.1,
+        "cumulative_pct": 30.1,
+        "most_relevant": true
+      },
+      {
+        "category": "Resource use, fossils",
+        "weighted": "0.022",
+        "weighted_value": 0.022,
+        "share_pct": 21.4,
+        "cumulative_pct": 51.5,
+        "most_relevant": true
+      },
+      {
+        "category": "Particulate matter",
+        "weighted": "0.016",
+        "weighted_value": 0.016,
+        "share_pct": 15.5,
+        "cumulative_pct": 67.0,
+        "most_relevant": true
+      },
+      {
+        "category": "Water use",
+        "weighted": "0.009",
+        "weighted_value": 0.009,
+        "share_pct": 8.7,
+        "cumulative_pct": 75.7,
+        "most_relevant": true
+      },
+      {
+        "category": "Ecotoxicity, freshwater",
+        "weighted": "0.008",
+        "weighted_value": 0.008,
+        "share_pct": 7.8,
+        "cumulative_pct": 83.5,
+        "most_relevant": true
+      },
+      {
+        "category": "Human toxicity, cancer",
+        "weighted": "0.007",
+        "weighted_value": 0.007,
+        "share_pct": 6.8,
+        "cumulative_pct": 90.3,
+        "most_relevant": false
+      },
+      {
+        "category": "Acidification",
+        "weighted": "0.006",
+        "weighted_value": 0.006,
+        "share_pct": 5.8,
+        "cumulative_pct": 96.1,
+        "most_relevant": false
+      },
+      {
+        "category": "Land use",
+        "weighted": "0.004",
+        "weighted_value": 0.004,
+        "share_pct": 3.9,
+        "cumulative_pct": 100.0,
+        "most_relevant": false
+      }
+    ],
+    "most_relevant_categories": [
+      "Climate change",
+      "Resource use, fossils",
+      "Particulate matter",
+      "Water use",
+      "Ecotoxicity, freshwater"
+    ],
+    "relevant_total_pct": 83.5,
+    "relevant_count": 5,
+    "process_counts": [
+      {
+        "contributor": "Diesel, burned in machinery",
+        "categories_count": 5
+      },
+      {
+        "contributor": "Electricity, medium voltage",
+        "categories_count": 4
+      },
+      {
+        "contributor": "Hazardous waste, incineration",
+        "categories_count": 3
+      },
+      {
+        "contributor": "Commuting, passenger car",
+        "categories_count": 3
+      },
+      {
+        "contributor": "Refrigerant, fugitive emission",
+        "categories_count": 1
+      },
+      {
+        "contributor": "Protective equipment",
+        "categories_count": 1
+      }
+    ],
+    "processes": [
+      {
+        "category": "Climate change",
+        "contributor": "Diesel, burned in machinery",
+        "share_abs_pct": 37.9,
+        "cumulative_pct": 37.9,
+        "group": "process"
+      },
+      {
+        "category": "Climate change",
+        "contributor": "Refrigerant, fugitive emission",
+        "share_abs_pct": 18.9,
+        "cumulative_pct": 56.8,
+        "group": "process"
+      },
+      {
+        "category": "Climate change",
+        "contributor": "Hazardous waste, incineration",
+        "share_abs_pct": 12.6,
+        "cumulative_pct": 69.5,
+        "group": "process"
+      },
+      {
+        "category": "Climate change",
+        "contributor": "Commuting, passenger car",
+        "share_abs_pct": 10.5,
+        "cumulative_pct": 80.0,
+        "group": "workforce"
+      },
+      {
+        "category": "Climate change",
+        "contributor": "Electricity, medium voltage",
+        "share_abs_pct": 8.4,
+        "cumulative_pct": 88.4,
+        "group": "process"
+      },
+      {
+        "category": "Resource use, fossils",
+        "contributor": "Diesel, burned in machinery",
+        "share_abs_pct": 59.1,
+        "cumulative_pct": 59.1,
+        "group": "process"
+      },
+      {
+        "category": "Resource use, fossils",
+        "contributor": "Commuting, passenger car",
+        "share_abs_pct": 16.5,
+        "cumulative_pct": 75.7,
+        "group": "workforce"
+      },
+      {
+        "category": "Resource use, fossils",
+        "contributor": "Electricity, medium voltage",
+        "share_abs_pct": 10.6,
+        "cumulative_pct": 86.3,
+        "group": "process"
+      },
+      {
+        "category": "Particulate matter",
+        "contributor": "Diesel, burned in machinery",
+        "share_abs_pct": 54.8,
+        "cumulative_pct": 54.8,
+        "group": "process"
+      },
+      {
+        "category": "Particulate matter",
+        "contributor": "Commuting, passenger car",
+        "share_abs_pct": 21.9,
+        "cumulative_pct": 76.7,
+        "group": "workforce"
+      },
+      {
+        "category": "Particulate matter",
+        "contributor": "Electricity, medium voltage",
+        "share_abs_pct": 11.0,
+        "cumulative_pct": 87.7,
+        "group": "process"
+      },
+      {
+        "category": "Water use",
+        "contributor": "Electricity, medium voltage",
+        "share_abs_pct": 39.0,
+        "cumulative_pct": 39.0,
+        "group": "process"
+      },
+      {
+        "category": "Water use",
+        "contributor": "Diesel, burned in machinery",
+        "share_abs_pct": 19.5,
+        "cumulative_pct": 58.5,
+        "group": "process"
+      },
+      {
+        "category": "Water use",
+        "contributor": "Hazardous waste, incineration",
+        "share_abs_pct": 14.6,
+        "cumulative_pct": 73.2,
+        "group": "process"
+      },
+      {
+        "category": "Water use",
+        "contributor": "Protective equipment",
+        "share_abs_pct": 14.6,
+        "cumulative_pct": 87.8,
+        "group": "workforce"
+      },
+      {
+        "category": "Ecotoxicity, freshwater",
+        "contributor": "Hazardous waste, incineration",
+        "share_abs_pct": 68.8,
+        "cumulative_pct": 68.8,
+        "group": "process"
+      },
+      {
+        "category": "Ecotoxicity, freshwater",
+        "contributor": "Diesel, burned in machinery",
+        "share_abs_pct": 13.8,
+        "cumulative_pct": 82.6,
+        "group": "process"
+      }
+    ],
+    "warnings": [],
+    "stage_source": "Annex I, Table 27 and section 6.3.5",
+    "stage_threshold_pct": 80,
+    "use_stage_limit_pct": 50,
+    "stages": [
+      {
+        "category": "Climate change",
+        "run": "all stages",
+        "stage": "Operation",
+        "share_pct": 74.7,
+        "cumulative_pct": 74.7
+      },
+      {
+        "category": "Climate change",
+        "run": "all stages",
+        "stage": "Workforce",
+        "share_pct": 18.1,
+        "cumulative_pct": 92.8
+      },
+      {
+        "category": "Resource use, fossils",
+        "run": "all stages",
+        "stage": "Operation",
+        "share_pct": 75.1,
+        "cumulative_pct": 75.1
+      },
+      {
+        "category": "Resource use, fossils",
+        "run": "all stages",
+        "stage": "Workforce",
+        "share_pct": 18.6,
+        "cumulative_pct": 93.6
+      },
+      {
+        "category": "Particulate matter",
+        "run": "all stages",
+        "stage": "Operation",
+        "share_pct": 69.6,
+        "cumulative_pct": 69.6
+      },
+      {
+        "category": "Particulate matter",
+        "run": "all stages",
+        "stage": "Workforce",
+        "share_pct": 24.6,
+        "cumulative_pct": 94.2
+      },
+      {
+        "category": "Water use",
+        "run": "all stages",
+        "stage": "Operation",
+        "share_pct": 61.5,
+        "cumulative_pct": 61.5
+      },
+      {
+        "category": "Water use",
+        "run": "all stages",
+        "stage": "Workforce",
+        "share_pct": 25.6,
+        "cumulative_pct": 87.2
+      },
+      {
+        "category": "Ecotoxicity, freshwater",
+        "run": "all stages",
+        "stage": "Residues",
+        "share_pct": 75.8,
+        "cumulative_pct": 75.8
+      },
+      {
+        "category": "Ecotoxicity, freshwater",
+        "run": "all stages",
+        "stage": "Operation",
+        "share_pct": 17.7,
+        "cumulative_pct": 93.4
+      }
+    ],
+    "data_quality": {
+      "source": "Annex I, sections 4.6.5.1 and 4.6.5.8",
+      "formula": "DQR = (TeR + GeR + TiR + P) / 4",
+      "scale": "from 1 (excellent) to 5 (poor)",
+      "processes": [
+        {
+          "contributor": "Diesel, burned in machinery",
+          "weight_pct": 42.5,
+          "TeR": 2.0,
+          "GeR": 2.0,
+          "TiR": 1.0,
+          "P": 2.0,
+          "dqr": 1.75,
+          "level": "very good"
+        },
+        {
+          "contributor": "Hazardous waste, incineration",
+          "weight_pct": 19.6,
+          "TeR": 3.0,
+          "GeR": 3.0,
+          "TiR": 2.0,
+          "P": 3.0,
+          "dqr": 2.75,
+          "level": "good"
+        },
+        {
+          "contributor": "Commuting, passenger car",
+          "weight_pct": 15.4,
+          "TeR": 3.0,
+          "GeR": 2.0,
+          "TiR": 2.0,
+          "P": 3.0,
+          "dqr": 2.5,
+          "level": "good"
+        },
+        {
+          "contributor": "Electricity, medium voltage",
+          "weight_pct": 12.2,
+          "TeR": 3.0,
+          "GeR": 1.0,
+          "TiR": 2.0,
+          "P": 2.0,
+          "dqr": 2.0,
+          "level": "very good"
+        },
+        {
+          "contributor": "Refrigerant, fugitive emission",
+          "weight_pct": 6.2,
+          "TeR": 4.0,
+          "GeR": 3.0,
+          "TiR": 3.0,
+          "P": 4.0,
+          "dqr": 3.5,
+          "level": "fair"
+        },
+        {
+          "contributor": "Protective equipment",
+          "weight_pct": 4.1,
+          "TeR": 4.0,
+          "GeR": 4.0,
+          "TiR": 3.0,
+          "P": 4.0,
+          "dqr": 3.75,
+          "level": "fair"
+        }
+      ],
+      "not_rated": [],
+      "study": {
+        "TeR": 2.68,
+        "GeR": 2.22,
+        "TiR": 1.68,
+        "P": 2.56,
+        "dqr": 2.28,
+        "level": "good"
+      }
+    }
+  },
+  "climate_split": {
+    "source": "Commission Recommendation (EU) 2021/2279, Annex I, section 4.4.10",
+    "iso_source": "ISO 14067:2018, clause 7.2",
+    "category": "Climate change",
+    "unit": "kg CO2 eq",
+    "total": "41.5",
+    "threshold_pct": 5,
+    "total_value": 41.5,
+    "parts": [
+      {
+        "subindicator": "Climate change - Fossil",
+        "result": "38.7",
+        "result_value": 38.7,
+        "share_pct": 93.3,
+        "share_abs_pct": 93.3,
+        "report_separately": true
+      },
+      {
+        "subindicator": "Climate change - Biogenic",
+        "result": "2.55",
+        "result_value": 2.55,
+        "share_pct": 6.1,
+        "share_abs_pct": 6.1,
+        "report_separately": true
+      },
+      {
+        "subindicator": "Climate change - Land use and LU change",
+        "result": "0.25",
+        "result_value": 0.25,
+        "share_pct": 0.6,
+        "share_abs_pct": 0.6,
+        "report_separately": false
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "scenario": "Less diesel",
+      "changes": [
+        {
+          "contributor": "Diesel, burned in machinery",
+          "change_pct": -30.0
+        }
+      ],
+      "results": [
+        {
+          "category": "Climate change",
+          "unit": "kg CO2 eq",
+          "result": "36.1",
+          "result_value": 36.1,
+          "change_pct": -13.0
+        },
+        {
+          "category": "Acidification",
+          "unit": "mol H+ eq",
+          "result": "0.187",
+          "result_value": 0.187,
+          "change_pct": -19.4
+        },
+        {
+          "category": "Ecotoxicity, freshwater",
+          "unit": "CTUe",
+          "result": "378",
+          "result_value": 378.0,
+          "change_pct": -4.5
+        },
+        {
+          "category": "Human toxicity, cancer",
+          "unit": "CTUh",
+          "result": "8.35 × 10⁻⁸",
+          "result_value": 8.35e-08,
+          "change_pct": -5.1
+        },
+        {
+          "category": "Particulate matter",
+          "unit": "disease inc.",
+          "result": "2.85 × 10⁻⁶",
+          "result_value": 2.85e-06,
+          "change_pct": -17.4
+        },
+        {
+          "category": "Land use",
+          "unit": "Pt",
+          "result": "78",
+          "result_value": 78.0,
+          "change_pct": -7.1
+        },
+        {
+          "category": "Water use",
+          "unit": "m3 depriv.",
+          "result": "1.83",
+          "result_value": 1.83,
+          "change_pct": -6.2
+        },
+        {
+          "category": "Resource use, fossils",
+          "unit": "MJ",
+          "result": "318",
+          "result_value": 318.0,
+          "change_pct": -19.1
+        }
+      ]
+    },
+    {
+      "scenario": "Electric machinery",
+      "changes": [
+        {
+          "contributor": "Diesel, burned in machinery",
+          "change_pct": -60.0
+        },
+        {
+          "contributor": "Electricity, medium voltage",
+          "change_pct": 40.0
+        }
+      ],
+      "results": [
+        {
+          "category": "Climate change",
+          "unit": "kg CO2 eq",
+          "result": "32.3",
+          "result_value": 32.3,
+          "change_pct": -22.2
+        },
+        {
+          "category": "Acidification",
+          "unit": "mol H+ eq",
+          "result": "0.154",
+          "result_value": 0.154,
+          "change_pct": -33.6
+        },
+        {
+          "category": "Ecotoxicity, freshwater",
+          "unit": "CTUe",
+          "result": "364",
+          "result_value": 364.0,
+          "change_pct": -8.1
+        },
+        {
+          "category": "Human toxicity, cancer",
+          "unit": "CTUh",
+          "result": "8.1 × 10⁻⁸",
+          "result_value": 8.1e-08,
+          "change_pct": -8.0
+        },
+        {
+          "category": "Particulate matter",
+          "unit": "disease inc.",
+          "result": "2.41 × 10⁻⁶",
+          "result_value": 2.41e-06,
+          "change_pct": -30.1
+        },
+        {
+          "category": "Land use",
+          "unit": "Pt",
+          "result": "78",
+          "result_value": 78.0,
+          "change_pct": -7.1
+        },
+        {
+          "category": "Water use",
+          "unit": "m3 depriv.",
+          "result": "2.03",
+          "result_value": 2.03,
+          "change_pct": 4.1
+        },
+        {
+          "category": "Resource use, fossils",
+          "unit": "MJ",
+          "result": "261",
+          "result_value": 261.0,
+          "change_pct": -33.6
+        }
+      ]
+    }
+  ],
+  "comparison_contributor": "Hazardous waste, incineration",
+  "comparison_method": "Example method B",
+  "comparison": [
+    {
+      "category_a": "Climate change",
+      "category_b": "Global warming",
+      "share_a_pct": 14.5,
+      "share_b_pct": 14.2,
+      "difference_pp": -0.3
+    },
+    {
+      "category_a": "Ecotoxicity, freshwater",
+      "category_b": "Freshwater ecotoxicity",
+      "share_a_pct": 75.8,
+      "share_b_pct": 23.0,
+      "difference_pp": -52.7
+    },
+    {
+      "category_a": "Human toxicity, cancer",
+      "category_b": "Human carcinogenic toxicity",
+      "share_a_pct": 68.2,
+      "share_b_pct": 28.8,
+      "difference_pp": -39.3
+    }
+  ],
+  "groups": {
+    "Climate change": {
+      "process": 81.9,
+      "workforce": 18.1
+    },
+    "Acidification": {
+      "process": 81.9,
+      "workforce": 18.1
+    },
+    "Ecotoxicity, freshwater": {
+      "process": 88.4,
+      "workforce": 11.6
+    },
+    "Human toxicity, cancer": {
+      "process": 86.4,
+      "workforce": 13.6
+    },
+    "Particulate matter": {
+      "process": 75.4,
+      "workforce": 24.6
+    },
+    "Land use": {
+      "process": 48.8,
+      "workforce": 51.2
+    },
+    "Water use": {
+      "process": 74.4,
+      "workforce": 25.6
+    },
+    "Resource use, fossils": {
+      "process": 81.4,
+      "workforce": 18.6
+    }
+  },
+  "group_results": [
+    {
+      "category": "Climate change",
+      "group": "process",
+      "unit": "kg CO2 eq",
+      "amount": "34",
+      "amount_value": 34.0,
+      "share_pct": 81.9
+    },
+    {
+      "category": "Climate change",
+      "group": "workforce",
+      "unit": "kg CO2 eq",
+      "amount": "7.5",
+      "amount_value": 7.5,
+      "share_pct": 18.1
+    },
+    {
+      "category": "Acidification",
+      "group": "process",
+      "unit": "mol H+ eq",
+      "amount": "0.19",
+      "amount_value": 0.19,
+      "share_pct": 81.9
+    },
+    {
+      "category": "Acidification",
+      "group": "workforce",
+      "unit": "mol H+ eq",
+      "amount": "0.042",
+      "amount_value": 0.042,
+      "share_pct": 18.1
+    },
+    {
+      "category": "Ecotoxicity, freshwater",
+      "group": "process",
+      "unit": "CTUe",
+      "amount": "350",
+      "amount_value": 350.0,
+      "share_pct": 88.4
+    },
+    {
+      "category": "Ecotoxicity, freshwater",
+      "group": "workforce",
+      "unit": "CTUe",
+      "amount": "46",
+      "amount_value": 46.0,
+      "share_pct": 11.6
+    },
+    {
+      "category": "Human toxicity, cancer",
+      "group": "process",
+      "unit": "CTUh",
+      "amount": "7.6 × 10⁻⁸",
+      "amount_value": 7.6e-08,
+      "share_pct": 86.4
+    },
+    {
+      "category": "Human toxicity, cancer",
+      "group": "workforce",
+      "unit": "CTUh",
+      "amount": "1.2 × 10⁻⁸",
+      "amount_value": 1.2e-08,
+      "share_pct": 13.6
+    },
+    {
+      "category": "Particulate matter",
+      "group": "process",
+      "unit": "disease inc.",
+      "amount": "2.6 × 10⁻⁶",
+      "amount_value": 2.6e-06,
+      "share_pct": 75.4
+    },
+    {
+      "category": "Particulate matter",
+      "group": "workforce",
+      "unit": "disease inc.",
+      "amount": "8.5 × 10⁻⁷",
+      "amount_value": 8.5e-07,
+      "share_pct": 24.6
+    },
+    {
+      "category": "Land use",
+      "group": "process",
+      "unit": "Pt",
+      "amount": "41",
+      "amount_value": 41.0,
+      "share_pct": 48.8
+    },
+    {
+      "category": "Land use",
+      "group": "workforce",
+      "unit": "Pt",
+      "amount": "43",
+      "amount_value": 43.0,
+      "share_pct": 51.2
+    },
+    {
+      "category": "Water use",
+      "group": "process",
+      "unit": "m3 depriv.",
+      "amount": "1.45",
+      "amount_value": 1.45,
+      "share_pct": 74.4
+    },
+    {
+      "category": "Water use",
+      "group": "workforce",
+      "unit": "m3 depriv.",
+      "amount": "0.5",
+      "amount_value": 0.5,
+      "share_pct": 25.6
+    },
+    {
+      "category": "Resource use, fossils",
+      "group": "process",
+      "unit": "MJ",
+      "amount": "320",
+      "amount_value": 320.0,
+      "share_pct": 81.4
+    },
+    {
+      "category": "Resource use, fossils",
+      "group": "workforce",
+      "unit": "MJ",
+      "amount": "73",
+      "amount_value": 73.0,
+      "share_pct": 18.6
+    }
+  ],
+  "provenance": {
+    "lcareport_version": "0.3.0",
+    "files": [
+      {
+        "use": "Results file",
+        "name": "example_method_A.xlsx",
+        "sha256": "92a1beac7a9744c4dedf0c4104774f7f488c055f899c96ac192ccfd1d2e6267c"
+      },
+      {
+        "use": "Groups",
+        "name": "groups.csv",
+        "sha256": "5192aa2bf12815587b6c5653e35f7cbdd7e0f06f5d0f103d981180259971cfec"
+      },
+      {
+        "use": "File of the other method",
+        "name": "example_method_B.xlsx",
+        "sha256": "1b626e680d0e64ab7e3271d7c5bb7880495e061aaf0ffa4a53335cf342409a53"
+      },
+      {
+        "use": "Category pairs",
+        "name": "mapping_A_to_B.csv",
+        "sha256": "b576ae4a643a6be6ab95875f7055795fe627090ffc0c294b355f6fcb72fbee63"
+      },
+      {
+        "use": "Weighted results",
+        "name": "example_method_A_weighting.xlsx",
+        "sha256": "eaccdea99c86c04701ef943ae63177df9436c7ce13b7256ac0c89931c3d30611"
+      },
+      {
+        "use": "Life cycle stages",
+        "name": "stages.csv",
+        "sha256": "dde76005d9619dfc5d7524b0cb8b3d02c6916dadc6ab7c6097bc0fa570d39137"
+      },
+      {
+        "use": "Data quality scores",
+        "name": "data_quality.csv",
+        "sha256": "b048a5fe6f086d5b00fac35dd950b20bfc3a672e9e89797225624ff306616846"
+      },
+      {
+        "use": "Scenarios",
+        "name": "scenarios.csv",
+        "sha256": "167f4d1ebdc37b5e52137a7cf66e73e6b99db24ff28c82535226c8eaf7c1e37d"
+      }
+    ]
+  }
+}

@@ -1,11 +1,13 @@
 category,run,stage,share_pct,cumulative_pct
-Climate change,all stages,Operation,74.6987951807229,74.6987951807229
-Climate change,all stages,Workforce,18.072289156626507,92.77108433734941
-"Resource use, fossils",all stages,Operation,75.06361323155217,75.06361323155217
-"Resource use, fossils",all stages,Workforce,18.575063613231553,93.63867684478372
-Particulate matter,all stages,Operation,69.56521739130434,69.56521739130434
-Particulate matter,all stages,Workforce,24.63768115942029,94.20289855072463
-Water use,all stages,Operation,61.53846153846155,61.53846153846155
-Water use,all stages,Workforce,25.641025641025642,87.17948717948718
-"Ecotoxicity, freshwater",all stages,Residues,75.75757575757575,75.75757575757575
-"Ecotoxicity, freshwater",all stages,Operation,17.67676767676768,93.43434343434343
+Climate change,all stages,Raw materials,57.68539468397792,57.68539468397792
+Climate change,all stages,Manufacturing,42.411875409697394,100.09727009367532
+"Resource use, fossils",all stages,Raw materials,58.156028368794324,58.156028368794324
+"Resource use, fossils",all stages,Manufacturing,40.1418439716312,98.29787234042553
+Particulate matter,all stages,Raw materials,84.10041841004184,84.10041841004184
+"Resource use, minerals and metals",all stages,Raw materials,67.55852842809367,67.55852842809367
+"Resource use, minerals and metals",all stages,Manufacturing,31.103678929765895,98.66220735785956
+Photochemical ozone formation,all stages,Manufacturing,54.861111111111114,54.861111111111114
+Photochemical ozone formation,all stages,Raw materials,46.87500000000001,101.73611111111111
+Land use,all stages,Raw materials,129.91846862814606,129.91846862814606
+Acidification,all stages,Raw materials,72.972972972973,72.972972972973
+Acidification,all stages,Manufacturing,30.810810810810814,103.7837837837838

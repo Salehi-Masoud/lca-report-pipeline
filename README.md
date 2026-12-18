@@ -1,204 +1,158 @@
 # lca-report-pipeline
 
-Contribution analysis, PEF hotspot analysis, scenario analysis and checked
-reporting from the exports of LCA software, in Python.
+**From a SimaPro export to a finished LCA results report: charts, hotspots, scenarios and tables,
+as a PDF and as a Word file.**
 
-In my LCA work I repeated the same steps by hand for every model and method:
-read the contribution table, find the hotspots, test how much each process
-matters, compare impact assessment methods, and write it up. This tool does
-those steps from the Excel export in one run, and it writes a report in which
-every number can be traced back.
+- **Web page, nothing to install: https://salehi-masoud.github.io/lca-report-pipeline/**
+  Choose the Excel file, click, and save the report. The file stays on your computer.
+- **Python command** for advanced users: `lcareport run export.xlsx`
 
-It also supports a language-model workflow. It writes a brief with the verified
-numbers for a model to draft the text, and then checks the draft. The basic
-check lists every number that is not in the fact sheet. The claim check goes
-further: each number must belong to the impact category and process named in
-its own sentence, and words such as "main contributor", "more than half" or
-"increases" must match the results.
+New here? Read the [two-page guide](docs/guide.md).
 
-## What it does
+![Three pages of the example report](docs/report_example.png)
 
-1. It reads the contribution table of an export ("Impact category" or "Damage
-   category" rows, one column per process) and checks that the contributions
-   add up to each total. Sub-indicators, such as "Climate change - Fossil" next
-   to "Climate change" in EF 3.1, are kept apart, so each impact counts once.
-2. It ranks the main contributors of every category with their share of the
-   total. When there are credits, it also gives the share with absolute values,
-   as the PEF method asks. For each contributor it gives the effect of a +10%
-   change on the result.
-3. With a second export of normalised and weighted results, it finds the PEF
-   hotspots, following Commission Recommendation (EU) 2021/2279, Annex I,
-   section 6.3. The most relevant impact categories are those that together
-   reach at least 80% of the single score (at least three). For each of them,
-   the most relevant processes are those that together contribute more than
-   80%, with credits counted by their absolute value. With a stage file, it
-   also finds the most relevant life cycle stages (more than 80%). Stages keep
-   their sign, and the rule is run again without the use stage when that stage
-   is above 50%.
-4. With data quality scores for the processes (TeR, GeR, TiR and P, from 1 to
-   5), it gives the data quality rating (DQR) of each most relevant process and
-   of the study, as in Annex I, sections 4.6.5.1 and 4.6.5.8. The DQR of the
-   study is weighted by the share of each process in the single score, so the
-   table shows where better primary data would improve the rating most.
-5. It splits climate change into its fossil, biogenic and land use
-   sub-indicators and says which ones must be reported separately (more than
-   5% each, Annex I, section 4.4.10). ISO 14067 also asks for these parts to be
-   given separately.
-6. With a scenario file, it changes several contributors at the same time (for
-   example 30% less diesel) and gives the new result of every category.
-7. It groups impact categories that are driven by the same processes, using
-   hierarchical clustering of their contribution profiles (cosine distance,
-   average linkage). It gives the silhouette score for every number of groups,
-   uses the smallest number within 0.02 of the best score, and says when the
-   grouping is not clear-cut.
-8. With an export of the same model in another method, it compares the share of
-   one process in paired categories, to show where a hotspot depends on the
-   impact assessment method.
-9. With a list of contributor groups (for example process and workforce), it
-   reports the share of each group in every category.
-10. It writes `facts.json`, `report.md` built only from it, and `llm_brief.md`.
+*The example: an invented wooden chair. Open [the report](examples/output/report.md) or make it
+yourself from [chair.xlsx](examples/chair.xlsx).*
 
-## Install and run
+## Why
 
-Python 3.11 or newer. In the folder of the repository, `pip install .` installs
-the tool with pandas, numpy, scipy and openpyxl, and adds the command
-`lcareport` (the same as `python -m lcareport`).
+In my LCA work I repeated the same steps by hand for every model and method: read the contribution
+table in Excel, find the hotspots, make the charts, test how much each process matters, compare
+methods, and write it up. This tool does those steps from the export in one run. Every number in
+the report can be traced back to the export.
+
+## What the report contains
+
+1. **Summary:** total climate change, the single score, and the main findings in sentences. Fixed
+   rules write the sentences from the results; no language model is used.
+2. **Goal and scope:** the goal, functional unit, system boundary and data sources that you write.
+3. **Climate change by process:** the amount of each process, with credits apart, and the fossil,
+   biogenic and land use parts.
+4. **Contributions in all impact categories:** one bar for each category, divided by process, with
+   the total result.
+5. **PEF hotspots:** the most relevant impact categories and processes, following Commission
+   Recommendation (EU) 2021/2279, Annex I, section 6.3. For the method EF 3.1 one export is enough,
+   because the tool applies the published normalisation and weighting factors itself.
+6. **Groups, scenarios, a second method**, when you give them.
+7. **Annex:** all results with units, the main contributors, the full process names, the method
+   notes, the limits, and the SHA256 of the input files.
+
+It also compares alternatives (a "Compare" export, or one file for each product), and adds several
+exports as the parts of one system.
+
+## The Python command
+
+Python 3.11 or newer. In the folder of the repository:
 
 ```
 pip install .
-python examples/make_example.py
-lcareport run examples/example_method_A.xlsx --out examples/output --weighting examples/example_method_A_weighting.xlsx --stages examples/stages.csv --quality examples/data_quality.csv --scenarios examples/scenarios.csv --compare examples/example_method_B.xlsx --mapping examples/mapping_A_to_B.csv --contributor "Hazardous waste, incineration" --groups examples/groups.csv
+lcareport run examples/chair.xlsx --out my_report
 ```
 
-Only the first file and `--out` are needed. Every other option adds a part of
-the analysis, and the options for stages and data quality need `--weighting`.
-Use `--change 0.20` for the change in the effect column, `--top 5` for five
-contributors per category, and `--sheet` for another worksheet.
+More examples:
+
+```
+lcareport run examples/chair.xlsx examples/chair_delivery.xlsx
+lcareport run examples/chairs_compared.xlsx
+lcareport run examples/chair.xlsx --groups examples/groups.csv --scenarios examples/scenarios.csv --compare examples/chair_ReCiPe2016.xlsx --stages examples/stages.csv --quality examples/data_quality.csv --scope examples/goal_and_scope.txt --title "A wooden chair"
+```
+
+| Option | Effect |
+|---|---|
+| `--out` | folder for the results (default: `output`) |
+| `--products` | the files are alternatives: compare them, do not add them |
+| `--title`, `--author`, `--scope` | texts for the report; `--scope` is a text file with lines such as `Goal: ...` and `Functional unit: ...` ([example](examples/goal_and_scope.txt)) |
+| `--groups` | CSV `contributor,group` |
+| `--scenarios` | CSV `scenario,contributor,change_pct`, one row per change |
+| `--compare` | export of the same model with another method |
+| `--mapping`, `--contributor` | pairs of categories (`category_a,category_b`) and the process to compare; needed only for methods other than EF 3.1 and ReCiPe 2016 midpoint, or for another choice |
+| `--weighting` | export with weighted results, for the PEF hotspots of a method other than EF 3.1 |
+| `--stages` | CSV `contributor,stage`: the most relevant life cycle stages |
+| `--quality` | CSV `contributor,TeR,GeR,TiR,P`: the data quality rating (DQR) |
+| `--change`, `--top` | the change in the effect column (0.10), and the contributors listed per category (3) |
+| `--sheet`, `--force` | another worksheet; write the report although the totals do not add up, or although the same product is added twice |
 
 | Output | Content |
 |---|---|
-| `shares.csv` | share of every contributor in every category and sub-indicator |
-| `top_contributors.csv` | main contributors per category, with the absolute-value share |
-| `sensitivity.csv` | effect of the change of every contributor on every category |
-| `pef_categories.csv` | weighted results, shares and the most relevant categories (with `--weighting`) |
-| `pef_hotspots.csv` | most relevant processes per most relevant category (with `--weighting`) |
-| `pef_stages.csv` | most relevant life cycle stages per most relevant category (with `--stages`) |
-| `data_quality.csv` | weight, scores and DQR of the most relevant processes (with `--quality`) |
-| `climate_change_split.csv` | fossil, biogenic and land use parts of climate change, when the export has them |
-| `scenarios.csv` | baseline and new result per scenario and category (with `--scenarios`) |
-| `clusters.csv` | group of every category |
-| `comparison.csv` | method comparison (with `--compare`) |
-| `group_shares.csv` | shares of contributor groups (with `--groups`) |
-| `facts.json` | every number of the run, with SHA256 of the inputs |
-| `report.md` | readable report built only from `facts.json` |
-| `llm_brief.md` | instructions and facts for a language-model interpretation |
+| `report.pdf`, `report.docx`, `report.html`, `report.md` | the same report as PDF, Word, web page and plain text |
+| `facts.json` | every number of the report, with units |
+| `shares.csv`, `top_contributors.csv`, `sensitivity.csv`, `clusters.csv` | contributions, effect of a change, similar categories |
+| `pef_*.csv`, `data_quality.csv`, `climate_change_split.csv`, `group_shares.csv`, `scenarios.csv`, `comparison.csv`, `products.csv` | the tables of the optional parts |
+| `llm_brief.md` | instructions and facts, if you want a language model to draft a text |
 
-## Check a text against the facts
+Names of processes in the CSV files are the names in the export, as they appear in `shares.csv`.
+When the same process is in two columns, the second one is named `<name> (2)`.
+
+## Check a text against the results
 
 ```
-python -m lcareport check draft.md examples/output/facts.json
-python -m lcareport check draft.md examples/output/facts.json --strict
-python -m lcareport check draft.md examples/output/facts.json --claims
+lcareport check draft.md my_report/facts.json
+lcareport check draft.md my_report/facts.json --claims
 ```
 
-The first check lists every number or date that is not in the facts. Rounding
-is accepted (43.9 supports "44"), and numbers inside names, such as "lorry
-16-32 t" or "kBq U-235 eq", never count as support. With `--strict`, a number
-must be written exactly as in the facts.
+The first command lists every number that is not in the results. The unit counts: "43.4 kg" is listed
+when only 43.4% is a result. Rounding is accepted (43.9 supports "44"), and `--strict` turns it off.
 
-With `--claims`, a number must also belong to what its sentence names. "Diesel
-gives 42.4% of acidification" is listed if 42.4% is the diesel share of climate
-change. Names can be written in full or as the part before the first comma, so
-"Diesel" stands for "Diesel, burned in building machine {GLO}| market for ...".
-Counts, thresholds and clustering scores are numbers about the whole run and
-are accepted in any sentence. The generated report passes this check.
+With `--claims`, a number must also belong to the process and category named in its sentence, and
+words such as "main contributor", "more than half", "increases" or "most relevant" must match the
+results. It reads English only. It follows names inside one sentence, so a sentence with "it" instead
+of a name is listed for a person to check.
 
-The claim check also reads some words. "Diesel is the main contributor to water
-use" is listed when another process is the largest. The same goes for "second
-largest", "one of the main contributors", "more than half" and "less than
-half", for the direction of a scenario result ("reduces", "increases"), and for
-"most relevant" categories and processes. When the largest contribution is a
-credit, "main contributor" can mean either the credit or the largest positive
-contribution, and both are accepted. Sentences with "not" or "no" are not
-checked, and the word rules are for English only.
+## How it is calculated
 
-## Input files
-
-- **Export:** the Excel export of a contribution analysis, as produced by LCA
-  software such as SimaPro ("Analyze", impact assessment). A few setting lines
-  (`Method:`, `Indicator:`, `Product:`), then a header row
-  `Impact category | Unit | Total | process 1 | process 2 | ...`. The processes in
-  the columns are the ones that get ranked, so export at the level of detail
-  you want to study.
-- **Weighting export:** the same model and method, exported with the indicator
-  "Weighting" (normalised and weighted results). The tool warns if the method
-  or the indicator does not match.
-- **Scenario file:** a CSV with the columns `scenario,contributor,change_pct`,
-  one row per change. A scenario can have several rows.
-- **Stage file:** a CSV with the columns `contributor,stage`. Every process
-  needs a stage. A stage named "Use", "Use stage" or "Use phase" is treated as
-  the use stage.
-- **Data quality file:** a CSV with the columns `contributor,TeR,GeR,TiR,P`,
-  each score from 1 (excellent) to 5 (poor). The scores are your own judgment
-  of the data, as the PEF method asks; the tool only combines them. The DQR of
-  the study is given only when every most relevant process is rated.
-- **Process names** are kept as exported. When the same process is a column
-  twice (because it is used at two places in the model), the second one is
-  named `<name> (2)`. Use the names as they appear in `shares.csv`.
-- **Mapping and groups:** two-column CSV files (see `examples/`).
+- **Reading:** the tool needs the header `Impact category | Unit | Total | process 1 | ...`. The
+  contributions must add up to each total (1%), or the run stops. Sub-indicators, such as "Climate
+  change - Fossil", are kept apart, so each impact counts once.
+- **Shares:** contribution divided by the size of the total. With credits, the share with absolute
+  values is also given, as the PEF method asks.
+- **EF 3.1 single score:** normalisation factors of JRC130796 (2023, Table 10) and weighting factors
+  of Sala et al. (2018, Table 31). They are used only if the method, the 16 categories and their
+  units are those of EF 3.1.
+- **PEF hotspots:** the most relevant categories together reach at least 80% of the single score, and
+  there are at least three. The most relevant processes together contribute more than 80% of each of
+  these categories, and so do the most relevant life cycle stages (Annex I, Table 27 and 6.3.5; the
+  use stage is taken out when it is above 50%).
+- **Data quality rating:** Annex I, sections 4.6.5.1 and 4.6.5.8, weighted by the share of each process
+  in the single score. The scores are your own judgment.
+- **Scenarios and effect of a change:** results scale linearly with each process.
+- **Similar categories:** hierarchical clustering of the contribution profiles (cosine distance, average
+  linkage). The smallest number of groups within 0.02 of the best silhouette score is used.
 
 ## Validation
 
-The tests (89) use expected values worked out by hand. They include the PEF
-rules at their limits: exactly 80%, fewer than three categories, credits, and a
-use stage above 50%. They also use the examples given in the Recommendation
-itself: the weights of 37.5% and 62.5% in 4.6.5.2, and the 7% and 3% of
-footnote 42.
-
-The checks were also tested on a fixed set of 43 sentences about the example
-data, 23 of them with one planted mistake (see `evaluation/`). The basic check
-found 4 of the 23 mistakes, those with invented numbers or dates. The claim
-check found 21. The two it missed are of kinds it does not check: a vague word,
-and a sentence that does not name the process. It listed one of the 20 correct
-sentences, which gives a number without naming its process. The sentences were
-written to test the checks, so this shows what they can find, not how often a
-language model makes each mistake.
-
-I also ran the tool on nine exports of a real model of mine (EF 3.1, not
-included). In version 0.1.0, the process shares in the toxicity and climate
-change categories matched an independent spreadsheet calculation to one decimal
-place. Version 0.2.0 gives the same shares on the same files, and its scenario
-results matched a separate calculation.
-
-For the PEF step I also exported the same model with the indicator "Weighting".
-The single score is equal to the total row of the export, and the most relevant
-categories and processes matched a separate calculation from the raw file. The
-process shares in the weighted export and in the characterised export differ by
-less than 0.001 percentage points, as they should, because weighting scales a
-whole category. The life cycle stage and data quality steps are tested on
-invented data only.
+- 159 tests with expected values worked out by hand. GitHub runs them on Windows and Linux after every
+  change. They include the limits of the PEF rules and the examples of the Recommendation itself.
+- The sentences of every report pass the claim check of the tool; the tests prove this for each kind
+  of study.
+- For a real model of mine, the single score that the tool calculates from the characterised EF 3.1
+  export is equal to the weighted export of SimaPro, in every category, to better than 0.001%. The
+  shares of the groups and the scenario results are equal to my separate spreadsheet calculation.
+- Version 0.3.0 ran on 31 exports of real models (EF 3.1 and ReCiPe 2016, not included here), one by one
+  and in every pair: added, compared as products, and compared as methods.
+- The text checks were tested on 50 sentences about invented data, 27 of them with one planted mistake
+  (see [evaluation/](evaluation/results.md)). `check` found 8 and `check --claims` found 25. The second
+  one also listed one of the 23 correct sentences. All sentences were written to test the checks, so
+  this does not show how often a language model makes each mistake.
+- The life cycle stages, the data quality rating and the product comparison are tested on invented
+  data only.
 
 ## Limits
 
-- The effect column and the scenarios assume that results scale linearly with
-  each contributor, as in process LCA. They do not model new processes or
-  changed background data, and they do not replace an uncertainty analysis.
-- The PEF step covers the most relevant impact categories, life cycle stages
-  and processes, and the data quality rating. It does not cover the most
-  relevant elementary flows or the Data Needs Matrix, which need information
-  that the export does not have.
-- The climate change split shows the sub-indicators as the method gives them;
-  the tool does not recalculate biogenic carbon.
-- Clustering describes the structure of one model; it does not explain causes.
-- The claim check follows names inside one sentence only, and its word rules
-  are simple patterns. A sentence that says "it" instead of the name is listed
-  for a person to check. A person still reads the text.
-- Not affiliated with any LCA software vendor. The example data are invented.
+- The export has results only. The goal, functional unit, system boundary and data sources must come
+  from you.
+- Scenarios do not model new processes or changed background data. There is no uncertainty analysis,
+  so small differences should not be read as meaningful.
+- The PEF part does not cover the most relevant elementary flows or the Data Needs Matrix, which need
+  information that the export does not have.
+- The export of SimaPro 10 was used for the tests. Exports of other versions or languages may need
+  changes; please open an issue.
+- The text checks do not find every mistake. A person still reads the text.
+- Not affiliated with SimaPro or any other software vendor. The example data are invented.
 
-## Changes
+## More
 
-See `CHANGELOG.md`.
+[Guide](docs/guide.md) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) ·
+[How the report and the web page were designed](docs/design/2026-12-18-report-and-web-page.md)
 
-## Author and licence
-
-Masoud Salehi. MIT licence, see `LICENSE`. To cite it, see `CITATION.cff`.
+Masoud Salehi. MIT licence, see `LICENSE`. The PDF uses the fonts Noto Sans, under the
+[SIL Open Font License](lcareport/fonts/OFL.txt). To cite it, see `CITATION.cff`.

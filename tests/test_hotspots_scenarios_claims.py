@@ -184,6 +184,8 @@ class FullRunTests(TmpCase):
         out = self.path("out")
         facts = run(a, out, compare=b, mapping=mapping, contributor="P1", groups=groups,
                     weighting=w, scenarios=scen)
+        self.assertEqual([f["name"] for f in facts["provenance"]["files"] if f["name"].endswith("csv")],
+                         ["g.csv", "m.csv", "s.csv"])
         for name in ("pef_hotspots.csv", "scenarios.csv", "shares.csv", "report.md"):
             self.assertTrue(os.path.exists(os.path.join(out, name)), name)
         self.assertEqual(facts["categories"], 4)
@@ -192,7 +194,8 @@ class FullRunTests(TmpCase):
         self.assertEqual(facts["pef"]["most_relevant_categories"],
                          ["Climate change", "Water use", "Toxicity"])
         self.assertEqual(facts["scenarios"][0]["results"][0],
-                         {"category": "Climate change", "change_pct": -18.0})
+                         {"category": "Climate change", "unit": "kg CO2 eq", "result": "82",
+                          "result_value": 82.0, "change_pct": -18.0})
         with open(os.path.join(out, "report.md"), encoding="utf-8") as f:
             report = f.read()
         self.assertEqual(unsupported_numbers(report, facts), [])

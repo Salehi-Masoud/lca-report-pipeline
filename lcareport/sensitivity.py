@@ -13,6 +13,50 @@ from .contrib import shares
 from .reader import Export
 
 
+# Pairs of EF 3.1 and ReCiPe 2016 midpoint categories with the same topic. The indicators are
+# not identical. Marine eutrophication is left out: in ReCiPe it does not count nitrogen to air.
+EF_TO_RECIPE = {
+    "Climate change": "Global warming",
+    "Ozone depletion": "Stratospheric ozone depletion",
+    "Ionising radiation": "Ionizing radiation",
+    "Photochemical ozone formation": "Ozone formation, Human health",
+    "Particulate matter": "Fine particulate matter formation",
+    "Acidification": "Terrestrial acidification",
+    "Eutrophication, freshwater": "Freshwater eutrophication",
+    "Ecotoxicity, freshwater": "Freshwater ecotoxicity",
+    "Human toxicity, cancer": "Human carcinogenic toxicity",
+    "Human toxicity, non-cancer": "Human non-carcinogenic toxicity",
+    "Land use": "Land use",
+    "Water use": "Water consumption",
+    "Resource use, fossils": "Fossil resource scarcity",
+    "Resource use, minerals and metals": "Mineral resource scarcity",
+}
+
+
+def default_mapping(a: Export, b: Export) -> dict:
+    """Pairs for two methods: the same names, or EF 3.1 with ReCiPe 2016 midpoint (both ways)."""
+    best = {}
+    for pairs in (EF_TO_RECIPE, {v: k for k, v in EF_TO_RECIPE.items()},
+                  {c: c for c in a.contrib.index}):
+        found = {x: y for x, y in pairs.items() if x in a.contrib.index and y in b.contrib.index}
+        best = max(best, found, key=len)
+    if not best:
+        raise ValueError("The two methods have no known pairs of categories. Give them in a CSV "
+                         "file with the columns category_a, category_b")
+    return best
+
+
+def widest_difference(a: Export, b: Export, mapping: dict) -> str:
+    """The contributor whose share differs most between the two methods."""
+    both = [c for c in a.contrib.columns if c in b.contrib.columns]
+    if not both:
+        raise ValueError("The two exports have no process in common, so the methods cannot be "
+                         "compared. Export the same model with both methods")
+    sa, sb = shares(a), shares(b)
+    gap = {c: [abs(sb.loc[y, c] - sa.loc[x, c]) for x, y in mapping.items()] for c in both}
+    return max(both, key=lambda c: max((g for g in gap[c] if g == g), default=0))     # g != g: no share
+
+
 def one_at_a_time(exp: Export, change: float = 0.10) -> pd.DataFrame:
     """Change each contributor by `change` (0.10 = +10%), one at a time, and
     report the change of every category result, largest first."""

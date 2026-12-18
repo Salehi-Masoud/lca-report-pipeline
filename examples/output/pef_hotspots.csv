@@ -1,18 +1,36 @@
 category,contributor,share_abs_pct,cumulative_pct
-Climate change,"Diesel, burned in machinery",37.89473684210527,37.89473684210527
-Climate change,"Refrigerant, fugitive emission",18.947368421052634,56.842105263157904
-Climate change,"Hazardous waste, incineration",12.631578947368421,69.47368421052633
-Climate change,"Commuting, passenger car",10.526315789473683,80.00000000000001
-Climate change,"Electricity, medium voltage",8.421052631578947,88.42105263157896
-"Resource use, fossils","Diesel, burned in machinery",59.10165484633569,59.10165484633569
-"Resource use, fossils","Commuting, passenger car",16.548463356973993,75.65011820330969
-"Resource use, fossils","Electricity, medium voltage",10.638297872340425,86.28841607565012
-Particulate matter,"Diesel, burned in machinery",54.794520547945204,54.794520547945204
-Particulate matter,"Commuting, passenger car",21.917808219178085,76.7123287671233
-Particulate matter,"Electricity, medium voltage",10.958904109589042,87.67123287671234
-Water use,"Electricity, medium voltage",39.024390243902445,39.024390243902445
-Water use,"Diesel, burned in machinery",19.512195121951223,58.53658536585367
-Water use,"Hazardous waste, incineration",14.634146341463417,73.17073170731709
-Water use,Protective equipment,14.634146341463417,87.80487804878051
-"Ecotoxicity, freshwater","Hazardous waste, incineration",68.80733944954129,68.80733944954129
-"Ecotoxicity, freshwater","Diesel, burned in machinery",13.761467889908257,82.56880733944955
+Climate change,"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",21.13651490349157,21.13651490349157
+Climate change,"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",15.93783166339875,37.07434656689032
+Climate change,"Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U",14.043640157579462,51.11798672446978
+Climate change,"Corrugated board box {RER}| market for corrugated board box | Cut-off, U",12.23219585904193,63.35018258351171
+Climate change,"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",11.90840243924376,75.25858502275547
+Climate change,"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",8.994261661060241,84.2528466838157
+"Resource use, fossils","Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",23.096129837702872,23.096129837702872
+"Resource use, fossils","Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",20.474406991260924,43.570536828963796
+"Resource use, fossils","Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U",14.856429463171036,58.426966292134836
+"Resource use, fossils","Corrugated board box {RER}| market for corrugated board box | Cut-off, U",11.485642946317103,69.91260923845194
+"Resource use, fossils","Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",8.98876404494382,78.90137328339576
+"Resource use, fossils","Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",7.615480649188515,86.51685393258427
+Particulate matter,"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",29.7029702970297,29.7029702970297
+Particulate matter,"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",14.52145214521452,44.22442244224422
+Particulate matter,"Corrugated board box {RER}| market for corrugated board box | Cut-off, U",11.881188118811881,56.105610561056096
+Particulate matter,"Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U",10.561056105610561,66.66666666666666
+Particulate matter,"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",10.231023102310232,76.89768976897689
+Particulate matter,"Transport, freight, lorry 16-32 metric ton {RER}| market for transport | Cut-off, U",9.900990099009901,86.79867986798679
+"Resource use, minerals and metals","Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",29.968454258675077,29.968454258675077
+"Resource use, minerals and metals","Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",27.760252365930597,57.72870662460568
+"Resource use, minerals and metals","Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",19.24290220820189,76.97160883280756
+"Resource use, minerals and metals","Corrugated board box {RER}| market for corrugated board box | Cut-off, U",8.517350157728705,85.48895899053626
+Photochemical ozone formation,"Wooden chair, at plant",35.29411764705883,35.29411764705883
+Photochemical ozone formation,"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",15.294117647058824,50.58823529411766
+Photochemical ozone formation,"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",10.588235294117649,61.176470588235304
+Photochemical ozone formation,"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",7.941176470588236,69.11764705882354
+Photochemical ozone formation,"Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U",7.647058823529412,76.76470588235294
+Photochemical ozone formation,"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",7.35294117647059,84.11764705882354
+Land use,"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",65.66405422579963,65.66405422579963
+Land use,"Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U",20.122855327261174,85.78690955306081
+Acidification,"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",21.145374449339204,21.145374449339204
+Acidification,"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",18.502202643171803,39.64757709251101
+Acidification,"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",15.418502202643172,55.06607929515418
+Acidification,"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",13.656387665198237,68.72246696035242
+Acidification,"Corrugated board box {RER}| market for corrugated board box | Cut-off, U",11.894273127753303,80.61674008810573

@@ -1,8 +1,10 @@
 contributor,TeR,GeR,TiR,P
-"Diesel, burned in machinery",2,2,1,2
-"Electricity, medium voltage",3,1,2,2
-"Hazardous waste, incineration",3,3,2,3
-"Refrigerant, fugitive emission",4,3,3,4
-"Commuting, passenger car",3,2,2,3
-Protective equipment,4,4,3,4
-"Metal recovery, credit",3,2,3,3
+"Wooden chair, at plant",2,1,2,3
+"Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",2,2,3,2
+"Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",3,3,3,2
+"Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",4,2,4,3
+"Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",1,1,2,1
+"Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U",2,2,2,2
+"Transport, freight, lorry 16-32 metric ton {RER}| market for transport | Cut-off, U",2,2,3,3
+"Corrugated board box {RER}| market for corrugated board box | Cut-off, U",3,2,3,3
+"Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U",3,2,3,3

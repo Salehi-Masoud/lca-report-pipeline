@@ -1,22 +1,29 @@
-"""One full run: read an export, analyse it and write traceable outputs."""
+"""One full run: read the exports, analyse them and write traceable outputs."""
 from __future__ import annotations
 
 import csv
+import datetime
 import hashlib
 import json
 import os
+import re
 
-from . import __version__
+from . import __version__, ef31
+from .combine import combine
 from .contrib import abs_shares, group_shares, shares, top_contributors
 from .facts import build_facts
 from .ml import cluster_categories
+from .names import clean_product, short_names
 from .pef import (check_inputs, climate_change_split, most_relevant_categories,
                   most_relevant_processes, most_relevant_stages)
+from .products import product_facts, products_from_exports, read_products
 from .quality import read_quality, study_quality
-from .reader import read_export
+from .reader import inspect_export, read_export
+from .render_docx import write_docx
+from .render_html import write_html
 from .report import write_llm_brief, write_markdown
-from .scenarios import read_scenarios, scenario_results
-from .sensitivity import compare_methods, one_at_a_time
+from .scenarios import check_scenarios, read_scenarios, scenario_results
+from .sensitivity import compare_methods, default_mapping, one_at_a_time, widest_difference
 
 
 def _sha256(path: str) -> str:
@@ -24,99 +31,236 @@ def _sha256(path: str) -> str:
         return hashlib.sha256(f.read()).hexdigest()
 
 
-def _two_columns(path: str) -> dict:
-    with open(path, encoding="utf-8-sig", newline="") as f:
+def _two_columns(source) -> dict:
+    """A two-column CSV file, or the same content as a dictionary."""
+    if isinstance(source, dict):
+        return {str(k): str(v).strip() for k, v in source.items() if str(v).strip()}
+    with open(source, encoding="utf-8-sig", newline="") as f:
         rows = list(csv.reader(f))
     return {r[0].strip(): r[1].strip() for r in rows[1:] if len(r) >= 2 and r[0].strip()}
 
 
-def run(export: str, out_dir: str, compare: str | None = None, mapping: str | None = None,
-        contributor: str | None = None, groups: str | None = None, change: float = 0.10,
-        top: int = 3, weighting: str | None = None, scenarios: str | None = None,
-        sheet: str | None = None, stages: str | None = None, quality: str | None = None) -> dict:
-    """Analyse one export. Optional: a second method (compare + mapping + contributor),
-    contributor groups, a weighting export for the PEF hotspots (with life cycle
-    stages and data quality scores), and a scenario file.
-    Writes CSV tables, facts.json, report.md and llm_brief.md; returns the facts."""
-    full = read_export(export, sheet=sheet)
+def _report_details(report: dict | None) -> dict:
+    r = {k: v for k, v in (report or {}).items() if v}
+    scope = r.pop("scope", None) or {}
+    if isinstance(scope, dict):            # {"Functional unit": "1 ton ..."}; a text can have lines
+        rows = [(k, v) for k, text in scope.items() for k, v in zip(
+            [k] + [""] * text.count("\n"), text.strip().splitlines())]
+    else:                                  # a text: "Functional unit: 1 ton ..." on a line
+        found = [re.match(r"([^:]{2,40}):\s+(.*)", line.strip()) or ("", "", line) for line in scope.splitlines()]
+        rows = [(m[1], m[2]) for m in found]
+    rows = [[k.strip(), v.strip()] for k, v in rows if v.strip()]
+    if rows:
+        r["scope"] = rows
+    r.setdefault("created", datetime.date.today().isoformat())
+    return r
+
+
+class DoubtfulInput(ValueError):
+    """The report would probably be wrong. force=True writes it, with a warning inside."""
+
+
+class TotalsError(DoubtfulInput):
+    """The contributions of an export do not add up to its totals."""
+
+
+class SameProductError(DoubtfulInput):
+    """Files to add are results of the same product, so it would count twice."""
+
+
+def _checked(path: str, sheet, force: bool):
+    """Read a contribution export, and stop when its contributions do not add up."""
+    exp = read_export(path, sheet=sheet)
+    if exp.warnings and not force:
+        more = len(exp.warnings) - 3
+        raise TotalsError(
+            f"{os.path.basename(path)}: the contributions do not add up to the total, so the shares "
+            "would be wrong. Was a column removed, or is the file not a contribution analysis? "
+            + " ".join(w + "." for w in exp.warnings[:3])
+            + (f" The same for {more} more categories." if more > 0 else ""))
+    return exp
+
+
+def _names(exports: list, paths: list, short: bool = False) -> tuple[list, dict]:
+    """(a name for each file, {product: its files} for products that are in several files).
+    The name is the product, or the file name for a product that is in several files."""
+    files = {}
+    products = [clean_product(e.meta.get("Product", "")) for e in exports]
+    for product, path in zip(products, paths):
+        files.setdefault(product, []).append(os.path.basename(path))
+    repeated = {p: f for p, f in files.items() if p and len(f) > 1}
+    label = short_names([p for p in files if p], "") if short else {p: p for p in files}
+    return [os.path.splitext(os.path.basename(path))[0] if product in repeated or not product
+            else label[product] for product, path in zip(products, paths)], repeated
+
+
+def _add(exports: list, paths: list, force: bool):
+    """The sum of the parts of a system. The same product twice is probably a wrong file."""
+    names, repeated = _names(exports, paths, short=True)
+    same = [f"{' and '.join(files)} are results of the same product, '{product}'"
+            for product, files in repeated.items()]
+    if same and not force:
+        raise SameProductError(
+            f"{'; '.join(same)}. Adding them would count it twice. Give the files of different parts, "
+            "or compare the files as alternatives.")
+    full, groups = combine(exports, names)
+    full.warnings += [f"{s}. They are added, so it counts twice." for s in same]
+    return full, groups
+
+
+def _write(out_dir: str, facts: dict, tables: dict, pdf: bool) -> None:
+    os.makedirs(out_dir, exist_ok=True)
+    for name, (table, index) in tables.items():
+        if table is not None:
+            table.to_csv(os.path.join(out_dir, name), index=index)
+    with open(os.path.join(out_dir, "facts.json"), "w", encoding="utf-8") as f:
+        json.dump(facts, f, indent=2, ensure_ascii=False)
+    for name, text in (("report.md", write_markdown(facts)), ("report.html", write_html(facts)),
+                       ("llm_brief.md", write_llm_brief(facts))):
+        with open(os.path.join(out_dir, name), "w", encoding="utf-8") as f:
+            f.write(text)
+    write_docx(facts, os.path.join(out_dir, "report.docx"))
+    if pdf:
+        from .render_pdf import write_pdf          # loaded only here: the web page makes the PDF later
+        write_pdf(facts, os.path.join(out_dir, "report.pdf"))
+
+
+def run(export, out_dir: str, compare: str | None = None, mapping=None,
+        contributor: str | None = None, groups=None, change: float = 0.10,
+        top: int = 3, weighting: str | None = None, scenarios=None,
+        sheet: str | None = None, stages=None, quality: str | None = None,
+        products: bool = False, force: bool = False, report: dict | None = None,
+        pdf: bool = True) -> dict:
+    """Analyse one or more exports and write the report. Returns the facts.
+
+    export: a path, or a list of paths. Several contribution exports are added together
+    (parts of one system), or compared if products=True. A "Compare" export is recognised,
+    and so is a weighting export in the list.
+    groups, stages and mapping: a CSV path or a dictionary. scenarios: a CSV path or
+    {scenario: {contributor: change in %}}. report: title, author, created, scope (a text, or
+    {"Goal": text, "Functional unit": text, ...}).
+    """
+    paths = [export] if isinstance(export, (str, os.PathLike)) else list(export)
+    kinds = {p: inspect_export(p, sheet)["kind"] for p in paths}
+    if len(paths) > 1 and weighting is None:
+        weighted_files = [p for p in paths if kinds[p] == "weighting"]
+        if len(weighted_files) == 1:
+            weighting = weighted_files[0]
+            paths = [p for p in paths if p != weighting]
+    details = _report_details(report)
+    files = []
+    provenance = {"lcareport_version": __version__, "files": files}
+
+    def used(use, path):
+        files.append({"use": use, "name": os.path.basename(path), "sha256": _sha256(path)})
+
+    for p in paths:
+        used("Results file", p)
+    if products or any(kinds[p] == "products" for p in paths):
+        return _run_products(paths, kinds, out_dir, sheet, force, details, provenance, pdf)
+
+    exports = [_checked(p, sheet, force) for p in paths]
+    full, file_groups = _add(exports, paths, force) if len(exports) > 1 else (exports[0], None)
     exp = full.main()                        # sub-indicators are kept only in shares.csv
+    if not (exp.contrib != 0).any().any():
+        raise ValueError("All results in the export are zero, so there is nothing to report")
     sh, sh_abs = shares(exp), abs_shares(exp)
     top_table = top_contributors(sh, n=top, sh_abs=sh_abs)
-    sens = one_at_a_time(exp, change=change)
     clusters = cluster_categories(sh)
-    provenance = {"input_sha256": _sha256(export), "lcareport_version": __version__}
-    group_map = _two_columns(groups) if groups else None
-    if (stages or quality) and not weighting:
-        raise ValueError("--stages and --quality need --weighting (the PEF hotspots)")
-    climate = climate_change_split(full)
+    group_map = _two_columns(groups) if groups else file_groups
+    if groups and not isinstance(groups, dict):
+        used("Groups", groups)
+    notes = []
 
     comparison = method_b = None
     if compare:
-        if not (mapping and contributor):
-            raise ValueError("A comparison needs --mapping and --contributor")
         other = read_export(compare, sheet=sheet)
-        comparison = compare_methods(full, other, _two_columns(mapping), contributor)
+        pairs = _two_columns(mapping) if mapping else default_mapping(full, other)
+        contributor = contributor or widest_difference(full, other, pairs)
+        comparison = compare_methods(full, other, pairs, contributor)
         method_b = other.meta.get("Method", "")
-        provenance["compare_sha256"] = _sha256(compare)
+        used("File of the other method", compare)
+        if mapping and not isinstance(mapping, dict):
+            used("Category pairs", mapping)
 
-    pef = None
     if weighting:
-        weighted = read_export(weighting, sheet=sheet).main()
+        weighted, source = read_export(weighting, sheet=sheet).main(), "the weighting export"
+        pef_warnings = check_inputs(weighted, exp) + weighted.warnings
+        used("Weighted results", weighting)
+    else:
+        (weighted, reason), source, pef_warnings = ef31.weight(exp), ef31.SOURCE, []
+        if weighted is not None and float(weighted.total.sum()) <= 0:
+            weighted, reason = None, "the single score is not positive"
+        if weighted is None:
+            if stages or quality:
+                raise ValueError(f"--stages and --quality need the PEF hotspots, but {reason}. "
+                                 "Give a weighting export with --weighting.")
+            notes.append(f"PEF hotspots are not included: {reason}.")
+    pef = None
+    if weighted is not None:
         pef_cats = most_relevant_categories(weighted)
         relevant = list(pef_cats[pef_cats["most_relevant"]]["category"])
         pef_procs = most_relevant_processes(exp, relevant)
         pef = {"categories": pef_cats, "processes": pef_procs, "weighted": weighted,
-               "warnings": check_inputs(weighted, exp) + weighted.warnings, "groups": group_map,
+               "warnings": pef_warnings, "weighting_source": source, "groups": group_map,
                "stages": None, "quality": None}
-        provenance["weighting_sha256"] = _sha256(weighting)
         if stages:
             pef["stages"] = most_relevant_stages(exp, relevant, _two_columns(stages))
-            provenance["stages_sha256"] = _sha256(stages)
         if quality:
-            scores = read_quality(quality, exp)
             processes = list(dict.fromkeys(pef_procs["contributor"]))
-            pef["quality"] = study_quality(scores, weighted, processes)
-            provenance["quality_sha256"] = _sha256(quality)
+            pef["quality"] = study_quality(read_quality(quality, exp), weighted, processes)
+        for use, path in (("Life cycle stages", stages), ("Data quality scores", quality)):
+            if path and not isinstance(path, dict):
+                used(use, path)
 
     scen = scen_table = None
     if scenarios:
-        definitions = read_scenarios(scenarios, exp)
+        if isinstance(scenarios, dict):
+            definitions = check_scenarios(scenarios, exp)
+        else:
+            definitions = read_scenarios(scenarios, exp)
+            used("Scenarios", scenarios)
         scen_table = scenario_results(exp, definitions)
         scen = (definitions, scen_table)
-        provenance["scenarios_sha256"] = _sha256(scenarios)
 
     group_table = group_shares(exp, group_map) if group_map else None
-
+    climate = climate_change_split(full)
     facts = build_facts(exp, top_table, clusters, change,
                         subindicators=list(full.sub_of), credits=bool((exp.contrib < 0).any().any()),
                         comparison=comparison, contributor=contributor, method_b=method_b,
                         group_table=group_table, pef=pef, scenarios=scen, climate=climate,
-                        provenance=provenance)
+                        provenance=provenance, report=details, notes=notes)
+    _write(out_dir, facts, {
+        "shares.csv": (shares(full), True),
+        "top_contributors.csv": (top_table, False),
+        "sensitivity.csv": (one_at_a_time(exp, change=change), False),
+        "clusters.csv": (clusters.labels.to_frame(), True),
+        "comparison.csv": (comparison, False),
+        "group_shares.csv": (group_table, True),
+        "pef_categories.csv": (pef["categories"] if pef else None, False),
+        "pef_hotspots.csv": (pef["processes"] if pef else None, False),
+        "pef_stages.csv": (pef["stages"] if pef else None, False),
+        "data_quality.csv": (pef["quality"][0] if pef and pef["quality"] else None, False),
+        "climate_change_split.csv": (climate, False),
+        "scenarios.csv": (scen_table, False)}, pdf)
+    return facts
 
-    os.makedirs(out_dir, exist_ok=True)
-    shares(full).to_csv(os.path.join(out_dir, "shares.csv"))
-    top_table.to_csv(os.path.join(out_dir, "top_contributors.csv"), index=False)
-    sens.to_csv(os.path.join(out_dir, "sensitivity.csv"), index=False)
-    clusters.labels.to_csv(os.path.join(out_dir, "clusters.csv"))
-    if comparison is not None:
-        comparison.to_csv(os.path.join(out_dir, "comparison.csv"), index=False)
-    if group_table is not None:
-        group_table.to_csv(os.path.join(out_dir, "group_shares.csv"))
-    if pef is not None:
-        pef["categories"].to_csv(os.path.join(out_dir, "pef_categories.csv"), index=False)
-        pef["processes"].to_csv(os.path.join(out_dir, "pef_hotspots.csv"), index=False)
-        if pef["stages"] is not None:
-            pef["stages"].to_csv(os.path.join(out_dir, "pef_stages.csv"), index=False)
-        if pef["quality"] is not None:
-            pef["quality"][0].to_csv(os.path.join(out_dir, "data_quality.csv"), index=False)
-    if climate is not None:
-        climate.to_csv(os.path.join(out_dir, "climate_change_split.csv"), index=False)
-    if scen_table is not None:
-        scen_table.to_csv(os.path.join(out_dir, "scenarios.csv"), index=False)
-    with open(os.path.join(out_dir, "facts.json"), "w", encoding="utf-8") as f:
-        json.dump(facts, f, indent=2, ensure_ascii=False)
-    with open(os.path.join(out_dir, "report.md"), "w", encoding="utf-8") as f:
-        f.write(write_markdown(facts))
-    with open(os.path.join(out_dir, "llm_brief.md"), "w", encoding="utf-8") as f:
-        f.write(write_llm_brief(facts))
+
+def _run_products(paths, kinds, out_dir, sheet, force, details, provenance, pdf) -> dict:
+    if len(paths) == 1 and kinds[paths[0]] == "products":
+        full = read_products(paths[0], sheet)
+    elif any(kinds[p] == "products" for p in paths):
+        raise ValueError("Give one comparison export, or one contribution export per product, "
+                         "not both")
+    elif len(paths) < 2:
+        raise ValueError("A comparison of products needs at least two exports")
+    else:
+        exports = [_checked(p, sheet, force) for p in paths]
+        full = products_from_exports(exports, _names(exports, paths)[0])
+    if not (full.results != 0).any().any():
+        raise ValueError("All results in the export are zero, so there is nothing to compare")
+    facts = product_facts(full, report=details, provenance=provenance)
+    table = full.results.copy()
+    table.insert(0, "unit", full.unit)
+    _write(out_dir, facts, {"products.csv": (table.rename_axis("category"), True)}, pdf)
     return facts

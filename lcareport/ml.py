@@ -6,8 +6,8 @@ by their size). Categories with similar profiles are driven by the same
 processes, so they tend to move together when those processes change.
 Hierarchical clustering (average linkage, cosine distance) groups them.
 
-The number of groups is chosen with the mean silhouette score. Because small
-differences in the score mean little, the smallest number of groups whose
+The number of groups is chosen with the mean silhouette score. Small
+differences in the score mean little, so the smallest number of groups whose
 score is within TOLERANCE of the best one is chosen, and the other close
 choices are reported.
 """
@@ -46,6 +46,36 @@ def _silhouette(dist: np.ndarray, labels: np.ndarray) -> float:
     return float(np.mean(scores))
 
 
+def _cosine_distances(x: np.ndarray) -> np.ndarray:
+    """1 - cosine similarity for every pair of rows; 1 when a row is empty."""
+    norm = np.sqrt((x ** 2).sum(axis=1))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        dist = 1.0 - (x @ x.T) / np.outer(norm, norm)
+    dist = np.clip(np.nan_to_num(dist, nan=1.0), 0.0, 2.0)
+    np.fill_diagonal(dist, 0.0)
+    return dist
+
+
+def average_linkage_labels(dist: np.ndarray, k: int) -> list:
+    """Merge the two closest groups until k are left. The distance between two
+    groups is the mean distance of their members (average linkage, UPGMA).
+    Fewer than k groups are returned when equal distances have to be merged together."""
+    groups = [[i] for i in range(len(dist))]
+    height = -1.0
+    while len(groups) > 1:
+        best, a, b = min((float(dist[np.ix_(p, q)].mean()), i, j)
+                         for i, p in enumerate(groups) for j, q in enumerate(groups) if i < j)
+        if len(groups) <= k and best > height + 1e-12:
+            break
+        height = max(height, best)
+        groups[a] = groups[a] + groups.pop(b)
+    labels = [0] * len(dist)
+    for number, members in enumerate(groups, start=1):
+        for i in members:
+            labels[i] = number
+    return labels
+
+
 def choose_groups(scores: dict, tolerance: float = TOLERANCE) -> tuple:
     """Smallest number of groups whose score is within `tolerance` of the best,
     and the other numbers of groups that are also within it."""
@@ -56,20 +86,15 @@ def choose_groups(scores: dict, tolerance: float = TOLERANCE) -> tuple:
 
 def cluster_categories(sh: pd.DataFrame, max_groups: int = MAX_GROUPS,
                        n_drivers: int = 2) -> ClusterResult:
-    from scipy.cluster.hierarchy import fcluster, linkage       # loaded only when needed
-    from scipy.spatial.distance import pdist, squareform
-
     profiles = sh.abs().fillna(0.0)
     profiles = profiles.div(profiles.sum(axis=1).replace(0, np.nan), axis=0).fillna(0.0)
     n = len(profiles)
 
     scores, labelling = {}, {}
     if n >= 3:
-        condensed = np.nan_to_num(pdist(profiles.values, metric="cosine"), nan=1.0)
-        tree = linkage(condensed, method="average")
-        dist = squareform(condensed)
+        dist = _cosine_distances(profiles.to_numpy(dtype=float))
         for k in range(2, min(max_groups, n - 1) + 1):
-            labels = fcluster(tree, k, criterion="maxclust")
+            labels = np.array(average_linkage_labels(dist, k))
             if len(set(labels)) == k:
                 scores[k] = round(_silhouette(dist, labels), 2)
                 labelling[k] = labels

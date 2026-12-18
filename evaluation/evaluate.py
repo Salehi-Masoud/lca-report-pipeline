@@ -3,7 +3,7 @@
     python evaluation/evaluate.py
 
 sentences.csv has correct sentences and sentences with one planted mistake
-each, all about examples/output/facts.json (invented data). The script runs
+each, all about evaluation/data/facts.json (invented data). The script runs
 the two commands of the tool on every sentence:
 
 - "check": numbers and dates that are not in the facts;
@@ -29,7 +29,7 @@ sys.path.insert(0, ROOT)
 from lcareport.facts import unsupported_claims, unsupported_numbers  # noqa: E402
 from lcareport.wording import unsupported_wording  # noqa: E402
 
-FACTS = os.path.join(ROOT, "examples", "output", "facts.json")
+FACTS = os.path.join(HERE, "data", "facts.json")
 SENTENCES = os.path.join(HERE, "sentences.csv")
 RESULTS = os.path.join(HERE, "results.md")
 
@@ -49,7 +49,7 @@ def summary(results: list) -> str:
     correct = [r for r in results if r["kind"] == "correct"]
     kinds = list(dict.fromkeys(r["mistake"] for r in errors))
     lines = ["# Evaluation of the checks", "",
-             "Sentences about the invented example data (`examples/output/facts.json`), each with "
+             "Sentences about the invented example data (`evaluation/data/facts.json`), each with "
              "one planted mistake, or correct. Written to test the checks, so the table shows what "
              "each check can and cannot find; it is not a measure of how often a language model "
              "makes these mistakes. Run `python evaluation/evaluate.py` to repeat it.", "",

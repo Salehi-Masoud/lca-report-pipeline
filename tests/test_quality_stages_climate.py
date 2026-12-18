@@ -198,7 +198,7 @@ class FullRunTests(TmpCase):
         from lcareport.pipeline import run
         a = write_export(self.path("a.xlsx"), [("Climate change", "kg CO2 eq", 10.0, [5.0, 3.0, 2.0])])
         stages = self.text("st.csv", "contributor,stage\nP1,A\nP2,B\nP3,C\n")
-        with self.assertRaisesRegex(ValueError, "need --weighting"):
+        with self.assertRaisesRegex(ValueError, "need the PEF hotspots"):
             run(a, self.path("out"), stages=stages)
 
 

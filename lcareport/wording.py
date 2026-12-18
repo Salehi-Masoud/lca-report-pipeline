@@ -65,10 +65,11 @@ class _Facts:
         # contributor" then usually means the largest positive one. Both are accepted.
         positive = {}
         for t in top:
-            if (t.get("share_pct") or 0) > 0:
-                positive.setdefault(t["category"], []).append(t)
+            size = t.get("amount_value", t.get("share_pct")) or 0
+            if size > 0:
+                positive.setdefault(t["category"], []).append((size, t))
         for category, items in positive.items():
-            items.sort(key=lambda t: -t["share_pct"])
+            items = [t for _, t in sorted(items, key=lambda x: -x[0])]
             for k, t in enumerate(items, start=1):
                 self.by_rank.setdefault((category, k), set()).add(t["contributor"])
         self.ranked = {}
@@ -93,7 +94,8 @@ def unsupported_wording(text: str, facts: dict) -> list:
     f = _Facts(facts)
     entities = f.categories | f.contributors | f.scenarios
     aliases = [(_pattern(a), found) for a, found in
-               sorted(_aliases(entities).items(), key=lambda kv: len(kv[0]), reverse=True)]
+               sorted(_aliases(entities, facts.get("labels")).items(),
+                      key=lambda kv: len(kv[0]), reverse=True)]
     bad = []
     for sentence in _sentences(_unescape(text)):
         work, mentioned = sentence, set()
