@@ -11,8 +11,8 @@ Commission Recommendation (EU) 2021/2279, Annex I:
   over all most relevant processes, weighted by their relative contribution to
   the single overall score; then Equation 20 (the same average of the four).
 
-The scores are the analyst's judgment, given in a CSV file. The tool only
-combines them.
+The scores are the analyst's judgment, given on the web page or in a CSV file.
+The tool only combines them.
 """
 from __future__ import annotations
 
@@ -35,31 +35,36 @@ def quality_level(dqr: float) -> str:
     return "poor"
 
 
-def read_quality(path: str, exp: Export) -> pd.DataFrame:
-    """CSV with the columns contributor,TeR,GeR,TiR,P. Returns a table indexed by
-    contributor with the four scores, the DQR and its level."""
-    with open(path, encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.DictReader(f))
-    if not rows or not {"contributor", *CRITERIA} <= set(rows[0]):
-        raise ValueError(f"{path} needs the columns contributor, TeR, GeR, TiR, P")
+def read_quality(source, exp: Export) -> pd.DataFrame:
+    """CSV with the columns contributor,TeR,GeR,TiR,P, or {contributor: {"TeR": score, ...}}.
+    Returns a table indexed by contributor with the four scores, the DQR and its level."""
+    if isinstance(source, dict):
+        rows = [(f"Data quality of '{name}'", {**scores, "contributor": name})
+                for name, scores in source.items()]
+    else:
+        with open(source, encoding="utf-8-sig", newline="") as f:
+            lines = list(csv.DictReader(f))
+        if not lines or not {"contributor", *CRITERIA} <= set(lines[0]):
+            raise ValueError(f"{source} needs the columns contributor, TeR, GeR, TiR, P")
+        rows = [(f"{source}, line {n}", r) for n, r in enumerate(lines, start=2)]
     known = list(exp.contrib.columns)
     records = {}
-    for n, r in enumerate(rows, start=2):
+    for where, r in rows:
         name = r["contributor"].strip()
         if not name:
             continue
         if name not in known:
-            raise ValueError(f"{path}, line {n}: '{name}' is not a contributor. Contributors: {known}")
+            raise ValueError(f"{where}: '{name}' is not a contributor. Contributors: {known}")
         if name in records:
-            raise ValueError(f"{path}, line {n}: '{name}' is rated twice")
+            raise ValueError(f"{where}: '{name}' is rated twice")
         scores = []
         for c in CRITERIA:
             try:
-                value = float(r[c])
+                value = float(r.get(c))
             except (TypeError, ValueError):
-                raise ValueError(f"{path}, line {n}: {c} is not a number: {r[c]!r}") from None
+                raise ValueError(f"{where}: {c} is not a number: {r.get(c)!r}") from None
             if not 1 <= value <= 5:
-                raise ValueError(f"{path}, line {n}: {c} must be between 1 and 5, not {value:g}")
+                raise ValueError(f"{where}: {c} must be between 1 and 5, not {value:g}")
             scores.append(value)
         records[name] = scores
     table = pd.DataFrame.from_dict(records, orient="index", columns=list(CRITERIA))
@@ -68,30 +73,34 @@ def read_quality(path: str, exp: Export) -> pd.DataFrame:
     return table
 
 
-def study_quality(scores: pd.DataFrame, weighted: Export, processes: list):
-    """DQR of the study from the most relevant processes (4.6.5.8).
-
-    Returns (table, study, not_rated). table has one row per process with its
-    weight (share of the single score among the most relevant processes, with
-    absolute values) and its scores. study is None when a most relevant process
-    is not rated, because the DQR of the study needs all of them."""
+def process_weights(weighted: Export, processes: list) -> pd.Series:
+    """The weight of each most relevant process in the DQR of the study, as a fraction: its
+    share of the single score among these processes, with absolute values. Heaviest first."""
     missing = [p for p in processes if p not in weighted.contrib.columns]
     if missing:
         raise ValueError(f"The weighting export has no column for: {missing}")
     contribution = weighted.contrib[processes].sum(axis=0).abs()
     if float(contribution.sum()) == 0:
         raise ValueError("The most relevant processes have no contribution to the single score")
-    weights = contribution / contribution.sum()
+    return (contribution / contribution.sum()).sort_values(ascending=False, kind="stable")
+
+
+def study_quality(scores: pd.DataFrame, weighted: Export, processes: list):
+    """DQR of the study from the most relevant processes (4.6.5.8).
+
+    Returns (table, study, not_rated). table has one row per process with its
+    weight and its scores, heaviest first: poor data matters most there. study is
+    None when a most relevant process is not rated, because the DQR of the study
+    needs all of them."""
     rows = []
-    for p in processes:
-        row = {"contributor": p, "weight_pct": 100 * float(weights[p])}
+    for p, weight in process_weights(weighted, processes).items():
+        row = {"contributor": p, "weight_pct": 100 * float(weight)}
         rated = p in scores.index
         for c in (*CRITERIA, "DQR"):
             row[c] = float(scores.loc[p, c]) if rated else math.nan
         row["level"] = scores.loc[p, "level"] if rated else None
         rows.append(row)
-    table = (pd.DataFrame(rows).sort_values("weight_pct", ascending=False, kind="stable")
-             .reset_index(drop=True))          # heaviest first: poor data matters most there
+    table = pd.DataFrame(rows)
     not_rated = [p for p in processes if p not in scores.index]
     if not_rated:
         return table, None, not_rated

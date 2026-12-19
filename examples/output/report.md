@@ -93,7 +93,7 @@ Rules: Annex I, Table 27 and section 6.3.5. When the use stage gives more than 5
 
 ### Data quality of the most relevant processes
 
-Scores given by the author, from 1 (excellent) to 5 (poor).
+Scores given by the author, from 1 (excellent) to 5 (poor). TeR: technology, GeR: geography, TiR: time, P: precision.
 
 | Process | Weight | TeR | GeR | TiR | P | DQR | Level |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -404,10 +404,10 @@ These rows of the export are parts of a main category. They are left out of the 
 | Software | SimaPro layout, invented example |
 | Exported on | 2026-12-18 |
 | Type of results | Characterization |
-| Results file | chair.xlsx (SHA256 1382fcf68c2d1b0d6b6879657fa6c3ee64730b9e26a92ef9eaa54d8f630023d5) |
+| Results file | chair.xlsx (SHA256 8a772b91c882291af49576abc5a0b01c58c36fe7ec5fe1d4513cd626c6bc138e) |
 | Groups | groups.csv (SHA256 d94adffb5ed48f2f0b31ed13319befc2bdf828f585ed00342d4b9420aef60ad7) |
-| File of the other method | chair_ReCiPe2016.xlsx (SHA256 07b83f346645d5af345b53fdc128528a2e71197dcd2a271d39946a15f55eace5) |
+| File of the other method | chair_ReCiPe2016.xlsx (SHA256 821b8cfa473d0f06bb9229b32777bf7559888466c70b1d8fe118041d790733a9) |
 | Life cycle stages | stages.csv (SHA256 a54458b9922609b86b150545fcd31b57f15b835744254accef237020cb40768c) |
 | Data quality scores | data_quality.csv (SHA256 94f5161ea24cf47b2d4de9c3b759dec0cf1104214d4166ae0ceeb49bb0256225) |
 | Scenarios | scenarios.csv (SHA256 327f4847e29357ce1efae7d7e08d19d290547b444f3b571e03906821fa12a651) |
-| Report made with | lcareport 0.3.0 |
+| Report made with | lcareport 0.4.0 |

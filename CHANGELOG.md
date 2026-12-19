@@ -1,5 +1,23 @@
 # Changes
 
+## 0.4.0
+
+New:
+
+- The web page has the life cycle stages and the data quality rating of the PEF method. Until now,
+  only the Python command had them. The page asks for data quality scores only for the most relevant
+  processes, because the rating uses no others.
+- "Save settings" on the web page writes the texts, groups, stages, scores and scenarios to a small
+  file on the computer of the user. "Open saved settings" fills them in again for a new export, and
+  says which processes are new or no longer there. A model with a new name keeps the settings of its
+  own column. A scenario is left out as a whole when one of its processes is missing.
+- `--settings` uses the same file with the Python command.
+
+Changed:
+
+- The report explains TeR, GeR, TiR and P under the table of the scores.
+- When the files on the web page change, the scenarios that still fit are kept.
+
 ## 0.3.0
 
 New:

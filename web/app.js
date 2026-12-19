@@ -79,9 +79,10 @@ let files = [];          // {path, name, kind, role, ...} from describe()
 let reading = [];        // chosen, but not read yet: shown in the box at once
 let turn = Promise.resolve();       // one change of the list after the other
 let folder = 0;
-let listed = "";         // the results files whose processes are in the lists
+let listed = "";         // the files whose processes are in the lists
 
-const results = () => files.filter((f) => f.role === "results").map((f) => f.path);
+const withRole = (role) => files.filter((f) => f.role === role).map((f) => f.path);
+const results = () => withRole("results");
 const mode = () => document.querySelector("input[name=mode]:checked")?.value || "add";
 const isComparison = () => files.some((f) => f.kind === "products" && f.role === "results") ||
   (results().length > 1 && mode() === "products");
@@ -91,7 +92,13 @@ function inTurn(job) {
   return turn;
 }
 
-function addFiles(chosen) {
+function addFiles(all) {
+  const settings = all.find((f) => /\.json$/i.test(f.name));           // dropped together with the export
+  const added = addExports(all.filter((f) => f !== settings));
+  return settings ? openSettings(settings) : added;                    // one after the other: see inTurn
+}
+
+function addExports(chosen) {
   if (!chosen.length) return;
   showError("");
   reading.push(...chosen);
@@ -146,8 +153,11 @@ async function refresh() {
   $("force-box").hidden = true;
   $("force").checked = false;
   const simple = isComparison() || !results().length;
+  if (!simple && listed !== listKey()) await listProcesses();
   $("groups-box").hidden = $("scenarios-box").hidden = simple;
-  if (!simple && listed !== results().join("\n")) await listProcesses();
+  $("stages-box").hidden = $("quality-box").hidden = simple || Boolean(noPef);
+  $("no-pef").hidden = simple || !noPef;
+  $("no-pef").textContent = `Life cycle stages and data quality scores are not possible here: ${noPef}.`;
 }
 
 function fileRow(file) {
@@ -180,33 +190,67 @@ function fileRow(file) {
   return row;
 }
 
-/* ---------------------------------------------------------------- groups and scenarios */
+/* ---------------------------------------------------------------- groups, stages, scores and scenarios */
 
-let processes = [];
+const SCORES = { TeR: "Technology", GeR: "Geography", TiR: "Time", P: "Precision" };
+let processes = [];      // of the results, largest first
+let stageNames = [];     // in the list of every process
+let noPef = "";          // why there are no PEF hotspots
+let otherScores = {};    // of processes that are not among the most relevant ones now
 
-async function listProcesses() {
-  const before = new Map([...$("groups").querySelectorAll("input")].map((i) => [i.dataset.name, i.value]));
-  const found = await ask("processes", { paths: results() });
+const listKey = () => JSON.stringify([results(), withRole("weighting")]);
+const percent = (x) => x.toFixed(1).replace("-", "−") + "%";
+
+/* Fill the lists for the chosen files. `settings` is what they get: by default, what they have now. */
+async function listProcesses(settings = current()) {
+  const found = await ask("processes", { options: { results: results(), weighting: withRole("weighting")[0], settings } });
   if (!found.ok) {
-    processes = [];
     listed = "";
     showError(found.error);
     return;
   }
   showError("");
   processes = found.processes;
-  listed = results().join("\n");
-  $("share-head").textContent = "Share of " + found.category.toLowerCase();
+  noPef = found.no_pef;
+  listed = listKey();
+  const { groups, stages, quality, scenarios } = found.settings;
+  $("share-head").textContent = $("stage-share-head").textContent = "Share of " + found.category.toLowerCase();
+
   $("groups").replaceChildren(...processes.map((p) => {
-    const input = make("input", { type: "text", value: before.get(p.name) || "" });
+    const input = make("input", { type: "text", value: groups[p.name] || "" });
     input.setAttribute("list", "group-names");
     input.setAttribute("aria-label", "Group of " + p.label);
     input.dataset.name = p.name;
     input.onchange = groupNames;
-    return make("tr", {}, make("td", { textContent: p.label, title: p.name }),
-      make("td", { className: "n", textContent: p.share.toFixed(1).replace("-", "−") + "%" }), make("td", {}, input));
+    return processRow(p, p.share, input);
   }));
-  $("scenarios").replaceChildren();
+  groupNames();
+
+  stageNames = [...found.stages];
+  $("stages").replaceChildren(...processes.map((p) => processRow(p, p.share, stageSelect(p))));
+  for (const select of $("stages").querySelectorAll("select")) {
+    if (stages[select.dataset.name]) select.value = addStage(stages[select.dataset.name]);
+  }
+
+  $("quality").replaceChildren(...found.relevant.map((p) => processRow(p, p.weight,
+    ...Object.keys(SCORES).map((key) => scoreSelect(p, key, quality[p.name]?.[key])))));
+  const shown = new Set(found.relevant.map((p) => p.name));
+  otherScores = Object.fromEntries(Object.entries(quality).filter(([name]) => !shown.has(name)));
+
+  $("scenarios").replaceChildren(...Object.entries(scenarios).map(([name, changes]) => scenarioBox(name, Object.entries(changes))));
+  showChanges(found.changes);
+  showCounts();
+}
+
+function processRow(p, share, ...fields) {
+  return make("tr", {}, make("td", { textContent: p.label, title: p.name }), make("td", { className: "n", textContent: percent(share) }),
+    ...fields.map((field) => make("td", {}, field)));
+}
+
+function showChanges(messages, good = "") {
+  $("changes").hidden = !messages.length && !good;
+  $("changes").classList.toggle("good", !messages.length);
+  $("changes").replaceChildren(...[good, ...messages].filter(Boolean).map((textContent) => make("p", { textContent })));
 }
 
 const groups = () => Object.fromEntries([...$("groups").querySelectorAll("input")]
@@ -217,10 +261,89 @@ function groupNames() {
   $("group-names").replaceChildren(...names.map((value) => make("option", { value })));
 }
 
-function changeRow() {
+function stageSelect(p) {
+  const select = make("select", {}, new Option("–", ""), ...stageNames.map((name) => new Option(name, name)), new Option("Another name…", ""));
+  select.setAttribute("aria-label", "Life cycle stage of " + p.label);
+  select.dataset.name = p.name;
+  select.onchange = () => {
+    if (select.selectedIndex < select.options.length - 1) return;
+    const input = make("input", { type: "text", placeholder: "Name of the stage" });
+    input.setAttribute("aria-label", "Name of the life cycle stage of " + p.label);
+    input.onblur = () => {
+      select.value = input.value.trim() && addStage(input.value.trim());
+      select.hidden = false;
+      input.remove();
+      showCounts();
+    };
+    input.onkeydown = (event) => {
+      if (event.key === "Escape") input.value = "";
+      if (event.key === "Escape" || event.key === "Enter") input.blur();
+    };
+    select.selectedIndex = 0;
+    select.hidden = true;
+    select.after(input);
+    input.focus();
+  };
+  return select;
+}
+
+/* Put a name in the list of every process. Returns the name in the list: "use" is "Use". */
+function addStage(name) {
+  const same = stageNames.find((n) => n.toLowerCase() === name.toLowerCase());
+  if (same) return same;
+  stageNames.push(name);
+  for (const select of $("stages").querySelectorAll("select")) select.add(new Option(name, name), select.options.length - 1);
+  return name;
+}
+
+const stages = () => Object.fromEntries([...$("stages").querySelectorAll("select")]
+  .filter((s) => s.value).map((s) => [s.dataset.name, s.value]));
+
+function scoreSelect(p, key, value) {
+  const select = make("select", {}, new Option("–", ""), ...[1, 2, 3, 4, 5].map((n) => new Option(n, n)));
+  if (value && !Number.isInteger(value)) select.add(new Option(value, value));      // written in the file by hand
+  select.value = value || "";
+  select.setAttribute("aria-label", `${SCORES[key]} of ${p.label}`);
+  select.dataset.name = p.name;
+  select.dataset.score = key;
+  return select;
+}
+
+function quality() {
+  const out = {};
+  for (const select of $("quality").querySelectorAll("select")) {
+    if (select.value) (out[select.dataset.name] ??= {})[select.dataset.score] = Number(select.value);
+  }
+  return out;
+}
+
+function labels(names) {
+  const all = processes.filter((p) => names.includes(p.name)).map((p) => p.label);
+  return all.slice(0, 5).join(", ") + (all.length > 5 ? ` and ${all.length - 5} more` : "");
+}
+
+/* The stages and scores for the report. A part that is only half filled in is an error. */
+function pefDetails() {
+  if (noPef) return {};
+  const chosen = stages(), rated = quality();
+  const without = processes.map((p) => p.name).filter((name) => !(name in chosen));
+  if (without.length && without.length < processes.length) {
+    $("stages-box").open = true;
+    throw new Error(`Choose a life cycle stage for every process, or for none. Without a stage: ${labels(without)}.`);
+  }
+  const half = Object.keys(rated).filter((name) => Object.keys(rated[name]).length < Object.keys(SCORES).length);
+  if (half.length) {
+    $("quality-box").open = true;
+    throw new Error(`Give all four data quality scores of a process, or none. Not complete: ${labels(half)}.`);
+  }
+  return { stages: chosen, quality: rated };
+}
+
+function changeRow(process, change = -10) {
   const select = make("select", {}, ...processes.map((p) => make("option", { value: p.name, textContent: p.label })));
   select.setAttribute("aria-label", "Process");
-  const input = make("input", { type: "number", step: "any", min: "-100", value: "-10" });
+  if (process) select.value = process;
+  const input = make("input", { type: "number", step: "any", min: "-100", value: String(change) });
   input.setAttribute("aria-label", "Change in percent");
   const remove = make("button", { type: "button", className: "link", textContent: "Remove" });
   const row = make("div", { className: "row" }, select, input, make("span", { textContent: "%" }), remove);
@@ -228,35 +351,97 @@ function changeRow() {
     const box = row.closest(".scenario");
     row.remove();
     if (!box.querySelector(".row")) box.remove();
+    showCounts();
   };
   return row;
 }
 
-function addScenario() {
-  const name = make("input", { type: "text", value: "Scenario " + ($("scenarios").children.length + 1) });
+function scenarioBox(name, changes) {
   const more = make("button", { type: "button", className: "link", textContent: "Add a change" });
-  const box = make("div", { className: "scenario" }, make("label", {}, "Name", name), changeRow(), more);
   more.onclick = () => more.before(changeRow());
-  $("scenarios").append(box);
-  name.select();
+  return make("div", { className: "scenario" }, make("label", {}, "Name", make("input", { type: "text", value: name })),
+    ...changes.map(([process, change]) => changeRow(process, change)), more);
 }
 
-function scenarios() {
+function addScenario() {
+  const box = scenarioBox("Scenario " + ($("scenarios").children.length + 1), [[]]);
+  $("scenarios").append(box);
+  box.querySelector("input").select();
+  showCounts();
+}
+
+/* With `complete`, something that the report cannot use is an error. Without it, it is left out. */
+function scenarios(complete) {
   const out = {};
+  const wrong = (text) => { if (complete) throw new Error(text); };
   for (const box of $("scenarios").children) {
     const name = box.querySelector("input[type=text]").value.trim();
-    if (!name) throw new Error("Give every scenario a name.");
-    if (name in out) throw new Error(`Two scenarios have the name “${name}”.`);
+    if (!name) { wrong("Give every scenario a name."); continue; }
+    if (name in out) { wrong(`Two scenarios have the name “${name}”.`); continue; }
     out[name] = {};
     for (const row of box.querySelectorAll(".row")) {
       const process = row.querySelector("select").value;
       const change = row.querySelector("input").valueAsNumber;
-      if (Number.isNaN(change)) throw new Error(`Scenario “${name}”: give the change as a number, for example -30.`);
-      if (process in out[name]) throw new Error(`Scenario “${name}” changes the same process twice.`);
+      if (Number.isNaN(change)) { wrong(`Scenario “${name}”: give the change as a number, for example -30.`); continue; }
+      if (process in out[name]) { wrong(`Scenario “${name}” changes the same process twice.`); continue; }
       out[name][process] = change;
     }
   }
   return out;
+}
+
+function showCounts() {
+  const of = (n, all) => (n ? `${n} of ${all}` : "");
+  $("groups-count").textContent = of(Object.keys(groups()).length, processes.length);
+  $("stages-count").textContent = of(Object.keys(stages()).length, processes.length);
+  $("quality-count").textContent = of(Object.keys(quality()).length, $("quality").children.length);
+  $("scenarios-count").textContent = $("scenarios").children.length || "";
+}
+
+/* ---------------------------------------------------------------- settings */
+
+const scope = () => Object.fromEntries([...$("scope").querySelectorAll("textarea")]
+  .map((t) => [t.dataset.label, t.value.trim()]));
+
+const byName = (table) => Object.fromEntries(Object.keys(table).sort().map((name) => [name, table[name]]));
+
+/* Everything that is filled in: the content of a settings file (see lcareport/settings.py). The
+   processes are in the order of their names, because the order on the page shows their size. */
+const current = () => ({
+  lcareport_settings: 1, title: $("title").value.trim(), author: $("author").value.trim(), scope: scope(),
+  groups: byName(groups()), stages: byName(stages()), quality: byName({ ...otherScores, ...quality() }),
+  scenarios: scenarios(false), processes: processes.map((p) => p.name).sort(),
+  analysed: processes.filter((p) => p.analysed).map((p) => p.name).sort(),
+});
+
+function saveSettings() {
+  scenarios(true);                                 // a mistake is a message, and nothing is lost
+  save(JSON.stringify(current(), null, 2), fileName() + " settings.json", "application/json");
+}
+
+function openSettings(file) {
+  return inTurn(async () => {
+    if (!await ready) return;
+    if (!results().length) throw new Error("Choose the Excel export first. Then open the settings.");
+    const found = await ask("settings", { text: await file.text() });
+    if (!found.ok) {
+      showError(`${file.name}: ${found.error}`, $("open-box"));
+      return;
+    }
+    showError("");
+    const { title, author, scope: texts } = found.settings;
+    $("title").value = title;
+    $("author").value = author;
+    for (const field of $("scope").querySelectorAll("textarea")) field.value = texts[field.dataset.label] || "";
+    const good = `The settings of “${file.name}” are filled in.`;
+    if (isComparison()) {
+      showChanges(["Only the texts are used, because this is a comparison of products."], good);
+      return;
+    }
+    await listProcesses(found.settings);
+    await refresh();
+    showChanges([...$("changes").children].map((p) => p.textContent), good);
+  });
 }
 
 /* ---------------------------------------------------------------- the report */
@@ -268,22 +453,19 @@ function today() {
   return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
 }
 
-const scope = () => Object.fromEntries([...$("scope").querySelectorAll("textarea")]
-  .map((t) => [t.dataset.label, t.value.trim()]));
-
 async function createReport() {
   showError("");
-  const other = (role) => files.filter((f) => f.role === role).map((f) => f.path);
-  if (other("weighting").length > 1 || other("method").length > 1) {
+  if (withRole("weighting").length > 1 || withRole("method").length > 1) {
     showError("Only one file can be the weighted results, and only one can be the other method.");
     return;
   }
   const simple = isComparison();
   const options = {
     results: results(), mode: simple ? "products" : "add",
-    weighting: simple ? null : other("weighting")[0], method: simple ? null : other("method")[0],
+    weighting: simple ? null : withRole("weighting")[0], method: simple ? null : withRole("method")[0],
     title: $("title").value.trim(), author: $("author").value.trim(), scope: scope(),
-    created: today(), force: $("force").checked, groups: simple ? {} : groups(), scenarios: simple ? {} : scenarios(),
+    created: today(), force: $("force").checked,
+    ...(simple ? {} : { groups: groups(), scenarios: scenarios(true), ...pefDetails() }),
   };
   const made = await ask("create", { options });
   if (!made.ok) {
@@ -357,6 +539,15 @@ $("example").onclick = guarded(async () => {
 });
 for (const radio of document.querySelectorAll("input[name=mode]")) radio.onchange = guarded(refresh);
 $("add-scenario").onclick = addScenario;
+$("setup").addEventListener("change", () => {
+  showCounts();
+  if ($("force-box").hidden) showError("");            // it is about what was filled in before
+});
+$("open").onchange = (event) => {
+  openSettings(event.target.files[0]);
+  event.target.value = "";
+};
+$("save").onclick = guarded(saveSettings);
 $("create").onclick = guarded(() => working($("create"), "Writing the report…", createReport));
 $("pdf").onclick = guarded(() => working($("pdf"), "Writing the PDF…", savePdf));
 $("word").onclick = guarded(async () => save(await ask("readFile", { name: "report.docx" }), fileName() + ".docx",

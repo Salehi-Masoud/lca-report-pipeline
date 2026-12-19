@@ -59,6 +59,12 @@
 <section id="setup" aria-labelledby="h-setup" hidden>
   <h2 id="h-setup">2. Add details and create the report</h2>
   <p>Every field is optional. The export holds only the results, so what you write here goes into the report. Empty fields are left out.</p>
+  <div id="open-box" class="row">
+    <input type="file" id="open" accept=".json" class="hidden-input">
+    <label for="open" class="button">Open saved settings</label>
+    <span class="hint">if you saved what you filled in before</span>
+  </div>
+  <div id="changes" class="notice" role="status" hidden></div>
   <div class="fields">
     <label>Title of the report <input type="text" id="title" placeholder="LCA results report"></label>
     <label>Author <input type="text" id="author" autocomplete="name"></label>
@@ -72,21 +78,40 @@
   </div>
 
   <details id="groups-box">
-    <summary>Put the processes into groups <span class="hint">(optional, for example Energy, Transport, Packaging)</span></summary>
+    <summary>Put the processes into groups <span class="hint">(optional, for example Energy, Transport, Packaging)</span> <span class="count" id="groups-count"></span></summary>
     <p>Write the same name next to each process of a group. Processes without a name become “other”.</p>
     <datalist id="group-names"></datalist>
     <table class="grid"><thead><tr><th scope="col">Process</th><th scope="col" class="n" id="share-head">Share</th><th scope="col">Group</th></tr></thead><tbody id="groups"></tbody></table>
   </details>
+  <details id="stages-box">
+    <summary>Choose life cycle stages <span class="hint">(optional, part of the PEF hotspots)</span> <span class="count" id="stages-count"></span></summary>
+    <p>Choose a stage for every process. The report then shows the most relevant stages of each main impact category.</p>
+    <table class="grid"><thead><tr><th scope="col">Process</th><th scope="col" class="n" id="stage-share-head">Share</th><th scope="col">Life cycle stage</th></tr></thead><tbody id="stages"></tbody></table>
+  </details>
+  <details id="quality-box">
+    <summary>Rate the data quality <span class="hint">(optional, part of the PEF hotspots)</span> <span class="count" id="quality-count"></span></summary>
+    <p>Only the most relevant processes need scores, from <b>1 (excellent)</b> to <b>5 (poor)</b>. The weight is the share of the process in the rating of the study.</p>
+    <ul>
+      <li><b>Technology, geography, time:</b> how well the data represent the real process, its place and its year.</li>
+      <li><b>Precision:</b> how exact the data are, for example measured or estimated.</li>
+    </ul>
+    <div class="scroll"><table class="grid"><thead><tr><th scope="col">Process</th><th scope="col" class="n">Weight</th><th scope="col">Technology</th><th scope="col">Geography</th><th scope="col">Time</th><th scope="col">Precision</th></tr></thead><tbody id="quality"></tbody></table></div>
+  </details>
   <details id="scenarios-box">
-    <summary>Test scenarios <span class="hint">(optional, for example 30% less diesel)</span></summary>
+    <summary>Test scenarios <span class="hint">(optional, for example 30% less diesel)</span> <span class="count" id="scenarios-count"></span></summary>
     <p>Each scenario changes one or more processes by a percentage. The report shows the new results.</p>
     <div id="scenarios"></div>
     <button type="button" id="add-scenario" class="button">Add a scenario</button>
   </details>
+  <p id="no-pef" class="hint" hidden></p>
 
   <div id="error" class="error" role="alert" hidden></div>
   <label id="force-box" hidden><input type="checkbox" id="force"> Write the report anyway</label>
-  <p><button type="button" id="create" class="button primary">Create the report</button></p>
+  <div class="row" id="create-box">
+    <button type="button" id="create" class="button primary">Create the report</button>
+    <button type="button" id="save" class="button">Save settings</button>
+  </div>
+  <p class="hint">“Save settings” writes everything that you filled in to a small file on this computer. When the model changes, choose the new export and open that file. It holds your texts and choices and the names of the processes, but no result values.</p>
 </section>
 
 <section id="result" aria-labelledby="h-result" hidden>

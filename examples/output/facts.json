@@ -3731,12 +3731,12 @@
     }
   ],
   "provenance": {
-    "lcareport_version": "0.3.0",
+    "lcareport_version": "0.4.0",
     "files": [
       {
         "use": "Results file",
         "name": "chair.xlsx",
-        "sha256": "1382fcf68c2d1b0d6b6879657fa6c3ee64730b9e26a92ef9eaa54d8f630023d5"
+        "sha256": "8a772b91c882291af49576abc5a0b01c58c36fe7ec5fe1d4513cd626c6bc138e"
       },
       {
         "use": "Groups",
@@ -3746,7 +3746,7 @@
       {
         "use": "File of the other method",
         "name": "chair_ReCiPe2016.xlsx",
-        "sha256": "07b83f346645d5af345b53fdc128528a2e71197dcd2a271d39946a15f55eace5"
+        "sha256": "821b8cfa473d0f06bb9229b32777bf7559888466c70b1d8fe118041d790733a9"
       },
       {
         "use": "Life cycle stages",

@@ -30,7 +30,8 @@ const calls = {
     py.FS.writeFile(folder + "/" + name, new Uint8Array(data));
   },
   describe: ({ paths }) => JSON.parse(api.describe(JSON.stringify(paths))),
-  processes: ({ paths }) => JSON.parse(api.processes(JSON.stringify(paths))),
+  processes: ({ options }) => JSON.parse(api.processes(JSON.stringify(options))),
+  settings: ({ text }) => JSON.parse(api.settings(text)),
   create({ options }) {
     py.runPython("import shutil; shutil.rmtree('report', ignore_errors=True)");
     return JSON.parse(api.create(JSON.stringify(options), "report"));

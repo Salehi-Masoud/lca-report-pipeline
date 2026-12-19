@@ -94,6 +94,14 @@ class QualityTests(TmpCase):
         self.assertEqual(list(table["DQR"]), [1.5, 2.25, 4.25])
         self.assertEqual(list(table["level"]), ["excellent", "good", "poor"])
 
+    def test_scores_can_be_a_dictionary(self):
+        scores = {"P1": {"TeR": 1, "GeR": 2, "TiR": 2, "P": 1}}
+        self.assertEqual(list(read_quality(scores, self.weighted())["DQR"]), [1.5])
+        for bad, message in (({"P1": {"TeR": 1, "GeR": 2, "TiR": 2}}, "'P1'.*P is not a number"),
+                             ({"P9": scores["P1"]}, "'P9' is not a contributor")):
+            with self.assertRaisesRegex(ValueError, message):
+                read_quality(bad, self.weighted())
+
     def test_study_dqr_is_weighted_by_the_single_score(self):
         # The example of 4.6.5.2: 30 and 50 of the total give weights of 37.5% and 62.5%
         scores = self.scores("contributor,TeR,GeR,TiR,P\nP1,1,1,1,1\nP2,3,3,3,3\nP3,5,5,5,5\n")

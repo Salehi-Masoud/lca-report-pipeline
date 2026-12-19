@@ -25,6 +25,7 @@ PROCESS_THRESHOLD = 80.0
 STAGE_THRESHOLD = 80.0
 USE_STAGE_LIMIT = 50.0
 USE_STAGE_NAMES = {"use", "use stage", "use phase"}
+STAGES = ("Raw materials", "Manufacturing", "Distribution", "Use", "End of life")   # Annex I, 4.2
 SUBINDICATOR_THRESHOLD = 5.0
 EPS = 1e-9
 
@@ -80,11 +81,11 @@ def stage_contributions(exp: Export, stages: dict) -> pd.DataFrame:
     columns = list(exp.contrib.columns)
     unknown = [s for s in stages if s not in columns]
     if unknown:
-        raise ValueError(f"These names in the stage file are not contributors: {unknown}. "
+        raise ValueError(f"These names with a life cycle stage are not contributors: {unknown}. "
                          f"Contributors: {columns}")
     missing = [c for c in columns if c not in stages]
     if missing:
-        raise ValueError(f"These contributors have no life cycle stage in the stage file: {missing}")
+        raise ValueError(f"These contributors have no life cycle stage: {missing}")
     labels = [stages[c] for c in columns]
     return exp.contrib.T.groupby(labels, sort=False).sum().T
 

@@ -40,12 +40,17 @@ def unique(names: list) -> list:
     return out
 
 
+def analysed_processes(names: list, product: str) -> list:
+    """The columns of the analysed process itself: one for each file that was added."""
+    products = {clean_product(p) for p in (product or "").split(" + ")}
+    return [n for n in names if REPEATED.sub("", n) in products]
+
+
 def short_names(names: list, product: str) -> dict:
     """{full name: short name}. The column of the analysed process itself holds its own
     emissions and resource use, so it is called "Direct emissions"."""
-    products = {clean_product(p) for p in (product or "").split(" + ")}
     base = {n: REPEATED.sub("", n) for n in names}
-    direct = {n for n in names if base[n] in products}
+    direct = set(analysed_processes(names, product))
     parts = {b: [x.strip() for x in re.split(r"[{|]", b)[0].split(",") if x.strip()] or [b]
              for b in set(base.values())}
     used = {b: 1 for b in parts}

@@ -33,12 +33,13 @@ the report can be traced back to the export.
 5. **PEF hotspots:** the most relevant impact categories and processes, following Commission
    Recommendation (EU) 2021/2279, Annex I, section 6.3. For the method EF 3.1 one export is enough,
    because the tool applies the published normalisation and weighting factors itself.
-6. **Groups, scenarios, a second method**, when you give them.
+6. **Life cycle stages, data quality, groups, scenarios, a second method**, when you give them.
 7. **Annex:** all results with units, the main contributors, the full process names, the method
    notes, the limits, and the SHA256 of the input files.
 
 It also compares alternatives (a "Compare" export, or one file for each product), and adds several
-exports as the parts of one system.
+exports as the parts of one system. What you fill in on the web page can be saved and used again when
+the model changes.
 
 ## The Python command
 
@@ -54,6 +55,7 @@ More examples:
 ```
 lcareport run examples/chair.xlsx examples/chair_delivery.xlsx
 lcareport run examples/chairs_compared.xlsx
+lcareport run new_export.xlsx --settings "My study settings.json"
 lcareport run examples/chair.xlsx --groups examples/groups.csv --scenarios examples/scenarios.csv --compare examples/chair_ReCiPe2016.xlsx --stages examples/stages.csv --quality examples/data_quality.csv --scope examples/goal_and_scope.txt --title "A wooden chair"
 ```
 
@@ -69,6 +71,7 @@ lcareport run examples/chair.xlsx --groups examples/groups.csv --scenarios examp
 | `--weighting` | export with weighted results, for the PEF hotspots of a method other than EF 3.1 |
 | `--stages` | CSV `contributor,stage`: the most relevant life cycle stages |
 | `--quality` | CSV `contributor,TeR,GeR,TiR,P`: the data quality rating (DQR) |
+| `--settings` | the file that "Save settings" makes on the web page: texts, groups, stages, scores and scenarios; the other options have priority |
 | `--change`, `--top` | the change in the effect column (0.10), and the contributors listed per category (3) |
 | `--sheet`, `--force` | another worksheet; write the report although the totals do not add up, or although the same product is added twice |
 
@@ -120,7 +123,7 @@ of a name is listed for a person to check.
 
 ## Validation
 
-- 159 tests with expected values worked out by hand. GitHub runs them on Windows and Linux after every
+- 182 tests with expected values worked out by hand. GitHub runs them on Windows and Linux after every
   change. They include the limits of the PEF rules and the examples of the Recommendation itself.
 - The sentences of every report pass the claim check of the tool; the tests prove this for each kind
   of study.
@@ -128,7 +131,8 @@ of a name is listed for a person to check.
   export is equal to the weighted export of SimaPro, in every category, to better than 0.001%. The
   shares of the groups and the scenario results are equal to my separate spreadsheet calculation.
 - Version 0.3.0 ran on 31 exports of real models (EF 3.1 and ReCiPe 2016, not included here), one by one
-  and in every pair: added, compared as products, and compared as methods.
+  and in every pair: added, compared as products, and compared as methods. Version 0.4.0 gives the same
+  results for each of them.
 - The text checks were tested on 50 sentences about invented data, 27 of them with one planted mistake
   (see [evaluation/](evaluation/results.md)). `check` found 8 and `check --claims` found 25. The second
   one also listed one of the 23 correct sentences. All sentences were written to test the checks, so

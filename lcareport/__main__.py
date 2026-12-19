@@ -14,6 +14,7 @@ Options that add a part to the report:
     --groups groups.csv  --scenarios scenarios.csv
     --compare other_method.xlsx [--mapping mapping.csv] [--contributor "Process name"]
     --weighting weighting_export.xlsx  --stages stages.csv  --quality quality.csv
+    --settings settings.json          (the file saved on the web page)
     --change 0.10  --top 3  --sheet "Sheet name"  --force
 
 Check a text against the results of a run:
@@ -42,7 +43,7 @@ def _run(args) -> int:
                     contributor=args.contributor, groups=args.groups, change=args.change,
                     top=args.top, weighting=args.weighting, scenarios=args.scenarios,
                     sheet=args.sheet, stages=args.stages, quality=args.quality,
-                    products=args.products, force=args.force,
+                    products=args.products, force=args.force, settings=args.settings,
                     report={"title": args.title, "author": args.author, "scope": scope})
     except ModuleNotFoundError as e:
         print(f"Error: the Python package {e.name} is missing. In the folder of lca-report-pipeline, "
@@ -60,7 +61,7 @@ def _run(args) -> int:
         return 2
     for w in facts["warnings"] + facts.get("pef", {}).get("warnings", []):
         print("Warning:", w)
-    for note in facts["notes"]:
+    for note in facts["provenance"].get("settings_changes", []) + facts["notes"]:
         print("Note:", note)
     from .document import missing_scope
     from .render_pdf import unknown_characters
@@ -100,6 +101,8 @@ def main(argv=None) -> int:
                                        "needed for EF 3.1: the tool has the factors")
     p.add_argument("--stages", help="CSV: contributor,stage (most relevant life cycle stages)")
     p.add_argument("--quality", help="CSV: contributor,TeR,GeR,TiR,P (data quality rating)")
+    p.add_argument("--settings", help="settings file saved on the web page: texts, groups, stages, scores "
+                                      "and scenarios. The other options have priority")
     p.add_argument("--change", type=float, default=0.10, help="one-at-a-time change (0.10 = +10%%)")
     p.add_argument("--top", type=int, default=3, help="contributors listed per category")
     p.add_argument("--sheet", help="worksheet to read (default: the first)")

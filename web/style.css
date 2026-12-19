@@ -65,6 +65,14 @@ select { width: auto; max-width: 100%; }
 .grid td { border-bottom: 1px solid #ececec; padding: 4px 12px 4px 0; overflow-wrap: anywhere; }
 .grid .n { text-align: right; font-variant-numeric: tabular-nums; width: 90px; }
 .grid input { margin: 0; padding: 5px 8px; min-width: 130px; }
+.grid select { margin: 0; padding: 5px 8px; }
+.scroll { overflow-x: auto; }
+.scroll .grid { min-width: 600px; }
+.count { color: #1b7a43; font-size: 14.5px; font-weight: 550; }
+.row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 14px 0; }
+.notice { background: #fff8e6; border: 1px solid #e2c46c; border-radius: 8px; padding: 10px 14px; margin: 14px 0; }
+.notice p { max-width: none; margin: 0 0 4px; overflow-wrap: anywhere; }
+.notice.good { background: #eef8f1; border-color: #a8d5b6; }
 .scenario { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
 .scenario .row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 10px; }
 .scenario select { margin: 0; flex: 1 1 260px; min-width: 0; }
@@ -76,7 +84,7 @@ select { width: auto; max-width: 100%; }
 .notes:empty { display: none; }
 .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
 #saved:empty { display: none; }
-#create { margin-top: 18px; }
+#create-box { margin: 18px 0 10px; }
 iframe { width: 100%; height: 80vh; min-height: 480px; border: 1px solid #bdbdbd; border-radius: 10px; background: #fff; }
 .checked-ok { background: #eef8f1; border: 1px solid #a8d5b6; border-radius: 8px; padding: 10px 14px; }
 .sentence { border-left: 3px solid #d98a00; padding: 2px 0 2px 14px; margin: 14px 0; }

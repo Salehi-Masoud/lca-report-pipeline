@@ -323,7 +323,8 @@ def _pef(f: dict, name) -> list:
                       [[name(r["contributor"]), _pct(r["weight_pct"])]
                        + ["n/a" if r[c] is None else str(r[c]) for c in ("TeR", "GeR", "TiR", "P", "dqr")]
                        + [r["level"] or "not rated"] for r in q["processes"]],
-                      "Scores given by the author, " + q["scale"] + ".", right=(1, 2, 3, 4, 5, 6))]
+                      "Scores given by the author, " + q["scale"] + ". TeR: technology, GeR: geography, "
+                      "TiR: time, P: precision.", right=(1, 2, 3, 4, 5, 6))]
         st = q["study"]
         out.append(Paragraph(
             f"DQR of the study: {st['dqr']} ({st['level']}), from TeR {st['TeR']}, GeR {st['GeR']}, "

@@ -15,9 +15,12 @@ from .combine import combine
 from .contrib import abs_shares, shares
 from .document import missing_scope
 from .facts import _r, unsupported_claims, unsupported_numbers
-from .names import analysed_amount, clean_product, short_names
-from .pipeline import DoubtfulInput, run
+from .names import analysed_amount, analysed_processes, clean_product, short_names
+from .pef import STAGES
+from .pipeline import DoubtfulInput, pef_hotspots, run
+from .quality import process_weights
 from .reader import inspect_export, read_export
+from .settings import match, read_settings
 from .wording import unsupported_wording
 
 
@@ -75,9 +78,14 @@ def describe(paths: str) -> dict:
 
 
 @_answer
-def processes(paths: str) -> dict:
-    """The processes of the results files with their share, for the group and scenario lists."""
-    exports = [read_export(p) for p in json.loads(paths)]
+def processes(options: str) -> dict:
+    """The processes of the results files, for the lists on the page. options: results [paths],
+    weighting (path or null), settings (what is filled in already, or null).
+
+    processes: all, with their share. relevant: the most relevant processes of the PEF method, which
+    need data quality scores, or no_pef with the reason. settings and changes: see settings.match()."""
+    o = json.loads(options)
+    exports = [read_export(p) for p in o["results"]]
     full, groups = combine(exports) if len(exports) > 1 else (exports[0], {})
     exp = full.main()
     labels = short_names(list(exp.contrib.columns), exp.meta.get("Product", ""))
@@ -88,20 +96,41 @@ def processes(paths: str) -> dict:
     if share.isna().any() or share.abs().max() > 100:          # as in the report: large credits
         share = 100 * abs_shares(exp).loc[category]
     order = sorted(exp.contrib.columns, key=lambda c: -abs(row[c]))
-    return {"category": category, "processes": [
-        {"name": c, "label": labels[c], "group": groups.get(c, ""), "share": _r(share[c]) or 0.0}
-        for c in order]}
+    weights, reason = {}, None
+    try:
+        pef, reason = pef_hotspots(exp, o.get("weighting"))
+        if pef:
+            weights = process_weights(pef["weighted"], list(dict.fromkeys(pef["processes"]["contributor"])))
+    except (ValueError, KeyError) as e:
+        reason = str(e.args[0])
+    analysed = analysed_processes(list(exp.contrib.columns), exp.meta.get("Product", ""))
+    kept, changes = None, []
+    if o.get("settings"):
+        kept, changes = match(read_settings(json.dumps(o["settings"])), list(exp.contrib.columns),
+                              exp.meta.get("Product", ""))
+    return {"category": category, "stages": STAGES, "no_pef": reason or "", "settings": kept, "changes": changes,
+            "processes": [{"name": c, "label": labels[c], "group": groups.get(c, ""),
+                           "share": _r(share[c]) or 0.0, "analysed": c in analysed} for c in order],
+            "relevant": [{"name": c, "label": labels[c], "weight": _r(100 * float(w))} for c, w in weights.items()]}
+
+
+@_answer
+def settings(text: str) -> dict:
+    """The content of a settings file that the user opens."""
+    return {"settings": read_settings(text)}
 
 
 @_answer
 def create(options: str, folder: str) -> dict:
     """Write the report into `folder`. options: results [paths], weighting, method (paths or
     null), mode "add" or "products", title, author, scope {label: text}, groups {process: group},
-    scenarios {name: {process: change in %}}, force."""
+    scenarios {name: {process: change in %}}, stages {process: stage}, quality {process: {"TeR": 1, ...}},
+    force."""
     o = json.loads(options)
     facts = run(o["results"], folder, weighting=o.get("weighting"), compare=o.get("method"),
                 products=o.get("mode") == "products", groups=o.get("groups") or None,
-                scenarios=o.get("scenarios") or None, force=bool(o.get("force")),
+                scenarios=o.get("scenarios") or None, stages=o.get("stages") or None,
+                quality=o.get("quality") or None, force=bool(o.get("force")),
                 report={k: o.get(k) for k in ("title", "author", "scope", "created")}, pdf=False)
     with open(os.path.join(folder, "report.html"), encoding="utf-8") as f:
         page = f.read()

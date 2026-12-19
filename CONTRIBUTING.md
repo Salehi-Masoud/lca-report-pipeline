@@ -34,4 +34,5 @@ python web/build.py --serve                     # the web page on this computer
 | `facts.py`, `wording.py` | the fact sheet, and the checks of a text against it |
 | `findings.py`, `document.py` | the sentences and the content of the report |
 | `report.py`, `render_html.py`, `render_docx.py`, `render_pdf.py`, `charts.py` | the report as Markdown, HTML, Word and PDF |
+| `settings.py` | the settings saved on the web page, and what still fits a new export |
 | `pipeline.py`, `__main__.py`, `webapi.py` | one full run, the command line, the web page |

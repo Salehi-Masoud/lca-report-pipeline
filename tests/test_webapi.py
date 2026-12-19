@@ -55,9 +55,47 @@ class WebApiTests(unittest.TestCase):
         self.assertEqual(self.call(webapi.describe, [path])["files"][0]["kind"], "products")
 
     def test_processes_are_listed_by_size(self):
-        found = self.call(webapi.processes, [self.export("a.xlsx")])
+        found = self.call(webapi.processes, {"results": [self.export("a.xlsx")]})
         self.assertEqual([(p["label"], p["share"]) for p in found["processes"]],
                          [("Direct emissions", 60.0), ("Diesel", 30.0), ("Electricity", 10.0)])
+
+    def test_the_most_relevant_processes_are_listed_for_the_scores(self):
+        found = self.call(webapi.processes, {"results": [self.export("a.xlsx")]})
+        made = self.call(webapi.create, {"results": [self.export("a.xlsx")], "quality": {
+            NAMES[0]: {"TeR": 1, "GeR": 1, "TiR": 1, "P": 1}}}, self.out)
+        self.assertTrue(made["ok"], made)
+        with open(os.path.join(self.out, "facts.json"), encoding="utf-8") as f:
+            rated = json.load(f)["pef"]["data_quality"]["processes"]
+        # the page asks for scores of the same processes, in the same order, as the report uses
+        self.assertEqual([(p["name"], p["weight"]) for p in found["relevant"]],
+                         [(r["contributor"], r["weight_pct"]) for r in rated])
+        self.assertEqual(found["no_pef"], "")
+        self.assertEqual(found["stages"], ["Raw materials", "Manufacturing", "Distribution", "Use", "End of life"])
+
+    def test_stages_and_scores_are_in_the_report(self):
+        one = {"TeR": 1, "GeR": 2, "TiR": 1, "P": 2}
+        options = {"results": [self.export("a.xlsx")], "quality": {n: one for n in NAMES},
+                   "stages": {NAMES[0]: "Manufacturing", NAMES[1]: "My own stage", NAMES[2]: "Use"}}
+        made = self.call(webapi.create, options, self.out)
+        self.assertTrue(made["ok"], made)
+        for text in ("Most relevant life cycle stages", "My own stage", "DQR of the study: 1.5 (excellent)"):
+            self.assertIn(text, made["html"])
+
+    def test_without_pef_the_reason_is_given(self):
+        rows = [("Global warming", "kg CO2 eq", 100.0, [60, 30, 10])]
+        found = self.call(webapi.processes, {"results": [self.export("r.xlsx", rows, method="ReCiPe 2016")]})
+        self.assertEqual((found["ok"], found["relevant"]), (True, []))
+        self.assertIn("need the method EF 3.1", found["no_pef"])
+
+    def test_a_weighting_export_gives_the_processes_to_rate(self):
+        rows = [("Global warming", "kg CO2 eq", 100.0, [60, 30, 10]), ("Water", "m3", 10.0, [1, 8, 1])]
+        files = {"results": [self.export("r.xlsx", rows, method="ReCiPe 2016")], "weighting": self.export(
+            "w.xlsx", [(c, "Pt", t, v) for c, _, t, v in rows], method="ReCiPe 2016", indicator="Weighting")}
+        found = self.call(webapi.processes, files)
+        self.assertEqual((found["no_pef"], [p["name"] for p in found["relevant"]]), ("", [NAMES[0], NAMES[1]]))
+        bad = {**files, "weighting": self.export("n.xlsx", [(c, "Pt", -t, v) for c, _, t, v in rows],
+                                                 method="ReCiPe 2016", indicator="Weighting")}
+        self.assertIn("not positive", self.call(webapi.processes, bad)["no_pef"])
 
     def test_create_download_and_check(self):
         options = {"results": [self.export("a.xlsx")], "mode": "add", "title": "My report",

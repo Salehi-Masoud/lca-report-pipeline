@@ -23,6 +23,7 @@ from .render_docx import write_docx
 from .render_html import write_html
 from .report import write_llm_brief, write_markdown
 from .scenarios import check_scenarios, read_scenarios, scenario_results
+from .settings import match, read_settings
 from .sensitivity import compare_methods, default_mapping, one_at_a_time, widest_difference
 
 
@@ -108,6 +109,24 @@ def _add(exports: list, paths: list, force: bool):
     return full, groups
 
 
+def pef_hotspots(exp, weighting: str | None = None, sheet: str | None = None) -> tuple[dict | None, str | None]:
+    """(the most relevant impact categories and processes, with the weighted results behind them,
+    None), or (None, the reason why the export cannot give them)."""
+    if weighting:
+        weighted, source = read_export(weighting, sheet=sheet).main(), "the weighting export"
+        warnings = check_inputs(weighted, exp) + weighted.warnings
+    else:
+        (weighted, reason), source, warnings = ef31.weight(exp), ef31.SOURCE, []
+        if weighted is None:
+            return None, reason
+        if float(weighted.total.sum()) <= 0:
+            return None, "the single score is not positive"
+    categories = most_relevant_categories(weighted)
+    relevant = list(categories[categories["most_relevant"]]["category"])
+    return {"categories": categories, "processes": most_relevant_processes(exp, relevant),
+            "weighted": weighted, "warnings": warnings, "weighting_source": source}, None
+
+
 def _write(out_dir: str, facts: dict, tables: dict, pdf: bool) -> None:
     os.makedirs(out_dir, exist_ok=True)
     for name, (table, index) in tables.items():
@@ -128,17 +147,19 @@ def _write(out_dir: str, facts: dict, tables: dict, pdf: bool) -> None:
 def run(export, out_dir: str, compare: str | None = None, mapping=None,
         contributor: str | None = None, groups=None, change: float = 0.10,
         top: int = 3, weighting: str | None = None, scenarios=None,
-        sheet: str | None = None, stages=None, quality: str | None = None,
+        sheet: str | None = None, stages=None, quality=None,
         products: bool = False, force: bool = False, report: dict | None = None,
-        pdf: bool = True) -> dict:
+        settings: str | None = None, pdf: bool = True) -> dict:
     """Analyse one or more exports and write the report. Returns the facts.
 
     export: a path, or a list of paths. Several contribution exports are added together
     (parts of one system), or compared if products=True. A "Compare" export is recognised,
     and so is a weighting export in the list.
     groups, stages and mapping: a CSV path or a dictionary. scenarios: a CSV path or
-    {scenario: {contributor: change in %}}. report: title, author, created, scope (a text, or
-    {"Goal": text, "Functional unit": text, ...}).
+    {scenario: {contributor: change in %}}. quality: a CSV path or {contributor: {"TeR": score, ...}}.
+    report: title, author, created, scope (a text, or {"Goal": text, "Functional unit": text, ...}).
+    settings: the file saved on the web page. The other arguments have priority over it, and
+    facts["provenance"]["settings_changes"] says what of it does not fit the export.
     """
     paths = [export] if isinstance(export, (str, os.PathLike)) else list(export)
     kinds = {p: inspect_export(p, sheet)["kind"] for p in paths}
@@ -147,16 +168,27 @@ def run(export, out_dir: str, compare: str | None = None, mapping=None,
         if len(weighted_files) == 1:
             weighting = weighted_files[0]
             paths = [p for p in paths if p != weighting]
-    details = _report_details(report)
     files = []
     provenance = {"lcareport_version": __version__, "files": files}
+    saved = None
+    if settings:
+        with open(settings, encoding="utf-8-sig", errors="replace") as f:
+            saved = read_settings(f.read())
+        changes = provenance["settings_changes"] = []
+        texts = {k: saved[k] for k in ("title", "author", "scope")}
+        report = {**texts, **{k: v for k, v in (report or {}).items() if v}}
+    details = _report_details(report)
 
     def used(use, path):
         files.append({"use": use, "name": os.path.basename(path), "sha256": _sha256(path)})
 
     for p in paths:
         used("Results file", p)
+    if settings:
+        used("Settings", settings)
     if products or any(kinds[p] == "products" for p in paths):
+        if saved and any(saved[part] for part in ("groups", "stages", "quality", "scenarios")):
+            changes.append("Only the texts of the settings are used, because this is a comparison of products.")
         return _run_products(paths, kinds, out_dir, sheet, force, details, provenance, pdf)
 
     exports = [_checked(p, sheet, force) for p in paths]
@@ -164,6 +196,10 @@ def run(export, out_dir: str, compare: str | None = None, mapping=None,
     exp = full.main()                        # sub-indicators are kept only in shares.csv
     if not (exp.contrib != 0).any().any():
         raise ValueError("All results in the export are zero, so there is nothing to report")
+    if saved:
+        saved, messages = match(saved, list(exp.contrib.columns), exp.meta.get("Product", ""))
+        changes += messages
+        groups, scenarios = groups or saved["groups"], scenarios or saved["scenarios"]
     sh, sh_abs = shares(exp), abs_shares(exp)
     top_table = top_contributors(sh, n=top, sh_abs=sh_abs)
     clusters = cluster_categories(sh)
@@ -184,31 +220,30 @@ def run(export, out_dir: str, compare: str | None = None, mapping=None,
             used("Category pairs", mapping)
 
     if weighting:
-        weighted, source = read_export(weighting, sheet=sheet).main(), "the weighting export"
-        pef_warnings = check_inputs(weighted, exp) + weighted.warnings
         used("Weighted results", weighting)
+    pef, reason = pef_hotspots(exp, weighting, sheet)
+    if pef is None:
+        if stages or quality:
+            raise ValueError(f"--stages and --quality need the PEF hotspots, but {reason}. "
+                             "Give a weighting export with --weighting.")
+        if saved and (saved["stages"] or saved["quality"]):
+            changes.append(f"The life cycle stages and data quality scores are not used: {reason}.")
+        notes.append(f"PEF hotspots are not included: {reason}.")
     else:
-        (weighted, reason), source, pef_warnings = ef31.weight(exp), ef31.SOURCE, []
-        if weighted is not None and float(weighted.total.sum()) <= 0:
-            weighted, reason = None, "the single score is not positive"
-        if weighted is None:
-            if stages or quality:
-                raise ValueError(f"--stages and --quality need the PEF hotspots, but {reason}. "
-                                 "Give a weighting export with --weighting.")
-            notes.append(f"PEF hotspots are not included: {reason}.")
-    pef = None
-    if weighted is not None:
-        pef_cats = most_relevant_categories(weighted)
-        relevant = list(pef_cats[pef_cats["most_relevant"]]["category"])
-        pef_procs = most_relevant_processes(exp, relevant)
-        pef = {"categories": pef_cats, "processes": pef_procs, "weighted": weighted,
-               "warnings": pef_warnings, "weighting_source": source, "groups": group_map,
-               "stages": None, "quality": None}
+        if saved:
+            no_stage = [c for c in exp.contrib.columns if c not in saved["stages"]]
+            if saved["stages"] and no_stage and not stages:
+                changes.append("The life cycle stages are not used, because every process needs one. "
+                               f"Without a stage: {', '.join(no_stage)}.")
+            stages = stages or (None if no_stage else saved["stages"])
+            quality = quality or saved["quality"]
+        relevant = list(pef["categories"][pef["categories"]["most_relevant"]]["category"])
+        pef.update(groups=group_map, stages=None, quality=None)
         if stages:
             pef["stages"] = most_relevant_stages(exp, relevant, _two_columns(stages))
         if quality:
-            processes = list(dict.fromkeys(pef_procs["contributor"]))
-            pef["quality"] = study_quality(read_quality(quality, exp), weighted, processes)
+            processes = list(dict.fromkeys(pef["processes"]["contributor"]))
+            pef["quality"] = study_quality(read_quality(quality, exp), pef["weighted"], processes)
         for use, path in (("Life cycle stages", stages), ("Data quality scores", quality)):
             if path and not isinstance(path, dict):
                 used(use, path)

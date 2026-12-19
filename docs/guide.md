@@ -33,11 +33,23 @@ Optional, on the same page:
   field. The export does not have them, and a complete LCA report needs them. A field that you leave
   empty does not appear in the report.
 - **Groups**, for example Energy, Transport and Packaging.
+- **Life cycle stages**, such as Raw materials, Manufacturing or Use. Choose one for every process, or
+  type your own name. The report then shows the most relevant stages.
+- **Data quality**, with scores from 1 (excellent) to 5 (poor) for technology, geography, time and
+  precision. Only the most relevant processes need scores. The report gives the rating of the study.
 - **Scenarios**, for example "30% less diesel". Each one changes one or more processes.
+
+The stages and the data quality are parts of the PEF hotspots, so they need a result of EF 3.1, or a
+second file with the weighted results.
 
 Then click **Save as PDF**, or **Save as Word** to edit the report. The charts in the Word file are
 Word charts: right-click a chart and choose Edit Data. The ZIP file has all tables
 as CSV, so you do not need to calculate them again.
+
+**When the model changes**, you do not have to fill in everything again. Click **Save settings** before
+you close the page. Next time, choose the new export, click **Open saved settings** and choose that
+file. The page tells you which processes are new and which are no longer there. The file holds your
+texts and choices and the names of the processes, but no result values.
 
 ## 3. Read the report
 
@@ -70,6 +82,8 @@ too.
 | "The files cannot be added" | The files use different methods, categories or units. Calculate them with the same method. |
 | "PEF hotspots are not included" | The method is not EF 3.1, or categories are missing. The rest of the report is complete. |
 | "The PDF shows □ in place of these characters" | The fonts of the PDF have Latin, Greek and Cyrillic letters. For other names, such as Chinese ones, use the Word file. |
+| "This is not a settings file" | Choose the file that **Save settings** made. Its name ends with "settings.json". |
+| "Choose a life cycle stage for every process" | The rule needs all processes. Choose the missing stages, or empty all of them. |
 | "The program could not be loaded" | Your network may block `cdn.jsdelivr.net`. Try another network or use the Python command. |
 
 ## 6. For Python users
@@ -82,8 +96,8 @@ lcareport run product_A.xlsx product_B.xlsx --products --out my_report
 lcareport run --help
 ```
 
-The command gives the same report as the web page. It also has the life cycle stages and the data
-quality rating of the PEF method. The README describes all options and files.
+The command gives the same report as the web page. With `--settings` it uses a file that you saved
+there. The README describes all options and files.
 
 **Questions or a file that does not work?** Open an issue on GitHub. Do not attach confidential
 results: describe the problem, or send a file with invented numbers.
