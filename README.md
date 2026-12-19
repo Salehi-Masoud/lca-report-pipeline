@@ -5,6 +5,8 @@ as a PDF and as a Word file.**
 
 - **Web page, nothing to install: https://salehi-masoud.github.io/lca-report-pipeline/**
   Choose the Excel file, click, and save the report. The file stays on your computer.
+  Add life cycle stages, data quality scores and scenarios if you need them, and save your settings
+  for the next version of the model.
 - **Python command** for advanced users: `lcareport run export.xlsx`
 
 New here? Read the [two-page guide](docs/guide.md).
