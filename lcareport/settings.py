@@ -102,6 +102,6 @@ def match(settings: dict, names: list, product: str) -> tuple[dict, list]:
             messages.append(f"New in the results: {_list(added)}. The settings have no group, stage or "
                             "score for new processes.")
     if left_out:
-        messages.append("Left out, because a process that they change is no longer in the results: "
-                        f"{_list([f"scenario '{s}'" for s in left_out])}.")
+        scenarios = _list([f"scenario '{s}'" for s in left_out])
+        messages.append(f"Left out, because a process that they change is no longer in the results: {scenarios}.")
     return out, messages
