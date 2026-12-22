@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lca-report-pipeline"
-version = "0.6.0"
+version = "0.7.0"
 description = "From a SimaPro export to a finished LCA results report: charts, PEF hotspots, scenarios and comparisons, in HTML, PDF and Word."
 readme = "README.md"
 license = "MIT AND OFL-1.1"

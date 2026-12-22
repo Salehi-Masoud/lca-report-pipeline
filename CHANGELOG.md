@@ -1,5 +1,18 @@
 # Changes
 
+## 0.7.0
+
+Added:
+
+- Sections whose purpose is not obvious say why they are in the report, in a grey line under the
+  heading, with their published source: the PEF hotspots, life cycle stages and data quality, the
+  groups (a sum, with no other method), the scenarios, the model variants, the comparison of methods,
+  and the parts of the interpretation. The notes further down that gave these sources are shortened,
+  so each section names its source once.
+- The method notes give the full names of the sources cited in short: the annexes of Commission
+  Recommendation (EU) 2021/2279 and, when the limits are used, Humbert et al. 2009.
+- The guide has a table of every section of the report: why it is there and its source.
+
 ## 0.6.0
 
 Every rule of the report now has a published source. The review of each step is in

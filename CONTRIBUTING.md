@@ -32,6 +32,7 @@ python web/build.py --serve                     # the web page on this computer
 | `reader.py`, `products.py`, `combine.py` | read the exports, compare products, add the parts of a system |
 | `contrib.py`, `sensitivity.py`, `scenarios.py` | shares, effects, scenarios |
 | `significance.py` | the published limits for a difference between two results |
+| `sections.py` | the line under a heading: why the section is in the report, with its source |
 | `ef31.py`, `pef.py`, `quality.py` | EF 3.1 weighting, PEF hotspots, data quality rating |
 | `facts.py`, `wording.py` | the fact sheet, and the checks of a text against it |
 | `interpretation.py`, `variants.py` | the Interpretation section, its questions and answers; model variants |

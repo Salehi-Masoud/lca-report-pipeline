@@ -346,8 +346,9 @@ def write_docx(facts: dict, path) -> None:
             elif b.style == "question":
                 body.append(_p(_run(b.text, "<w:b/>"), "", "<w:keepNext/>"))
             else:
-                body.append(_p(_run(b.text), "Note" if b.style == "note" else "",
-                               "<w:keepNext/>" if isinstance(following, (doc.Chart, doc.Table)) else ""))
+                body.append(_p(_run(b.text), "Note" if b.style in ("note", "reason") else "",
+                               "<w:keepNext/>" if b.style == "reason" or isinstance(following, (doc.Chart, doc.Table))
+                               else ""))
         elif isinstance(b, doc.Bullets):
             body += [_p(_run(minus_signs(i)), "ListBullet") for i in b.items] + [_p("", "Spacer")]
         elif isinstance(b, doc.Tiles):

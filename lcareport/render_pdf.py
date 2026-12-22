@@ -290,6 +290,8 @@ def write_pdf(facts: dict, path) -> None:
                 add(Paragraph("<b>Check:</b> " + escape(_clean(b.text)), WARNING))
             elif b.style == "question":
                 held.append(Paragraph(escape(_clean(b.text)), QUESTION))
+            elif b.style == "reason":
+                held.append(Paragraph(escape(_clean(b.text)), NOTE))
             else:
                 text = Paragraph(escape(_clean(b.text)), NOTE if b.style == "note" else BODY)
                 if isinstance(following, (doc.Chart, doc.Table)) and not b.style:

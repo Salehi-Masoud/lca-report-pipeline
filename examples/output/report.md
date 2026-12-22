@@ -52,6 +52,8 @@ Some contributions are negative (credits). They are drawn to the left, and each 
 
 ## PEF hotspots
 
+Why this section: the PEF method asks to list, with their shares, the most relevant impact categories, life cycle stages, processes and elementary flows (Commission Recommendation (EU) 2021/2279, Annex I, section 6.3). The elementary flows need another export from SimaPro and are not in this report.
+
 The single score is 0.445 mPt. The most relevant categories reach at least 80% of it together, and there are at least 3.
 
 Processes that together give more than 80% of each most relevant category. Credits count with their absolute value.
@@ -68,9 +70,11 @@ Processes that together give more than 80% of each most relevant category. Credi
 
 *Chart in report.pdf, report.docx and report.html: Impact categories by share of the single score.*
 
-Rules: Commission Recommendation (EU) 2021/2279, Annex I, section 6.3. Weighting: EF 3.1 normalisation factors (JRC130796, 2023, Table 10) and weighting factors (Sala et al., 2018, JRC, Table 31).
+Weighting: EF 3.1 normalisation factors (JRC130796, 2023, Table 10) and weighting factors (Sala et al., 2018, JRC, Table 31).
 
 ### Most relevant life cycle stages
+
+Why this section: the life cycle stages step of the hotspot analysis, from the stages that the author gave to the processes (Annex I, sections 6.3.2 and 6.3.5, and Table 27).
 
 Stages that together give more than 80% of each most relevant category. Stages keep their sign.
 
@@ -89,9 +93,11 @@ Stages that together give more than 80% of each most relevant category. Stages k
 | Acidification | Raw materials | 73.0% | 73.0% |
 | Acidification | Manufacturing | 30.8% | 103.8% |
 
-Rules: Annex I, sections 6.3.2 and 6.3.5, and Table 27. When the use stage gives more than 50%, the rule is run again without it, and the most relevant stages are those of that run plus the use stage.
+When the use stage gives more than 50%, the rule is run again without it, and the most relevant stages are those of that run plus the use stage.
 
 ### Data quality of the most relevant processes
+
+Why this section: the PEF method rates the data quality of a study from its most relevant processes (Annex I, sections 4.6.5.1 and 4.6.5.8).
 
 Scores given by the author, from 1 (excellent) to 5 (poor). TeR: technology, GeR: geography, TiR: time, P: precision.
 
@@ -109,9 +115,11 @@ Scores given by the author, from 1 (excellent) to 5 (poor). TeR: technology, GeR
 
 DQR of the study: 2.4 (good), from TeR 2.48, GeR 1.93, TiR 2.88 and P 2.29.
 
-DQR = (TeR + GeR + TiR + P) / 4; Annex I, sections 4.6.5.1 and 4.6.5.8.
+DQR = (TeR + GeR + TiR + P) / 4.
 
 ## Groups
+
+Why this section: the author's own groups of processes. Each group is the sum of its processes; no other method is used.
 
 *Chart in report.pdf, report.docx and report.html: Share of each group, by impact category.*
 
@@ -121,6 +129,8 @@ DQR = (TeR + GeR + TiR + P) / 4; Annex I, sections 4.6.5.1 and 4.6.5.8.
 - The share of Transport goes from 1.5% in land use to 12.6% in particulate matter.
 
 ## Scenarios
+
+Why this section: a sensitivity check, showing how much the results change when one input changes (ISO 14044:2006, 4.5.3.3; Annex I, 6.2 (b)).
 
 What each scenario changes.
 
@@ -192,7 +202,9 @@ Change of every impact category in each scenario. Blue is lower, red is higher.
 
 ## Model variants
 
-Each model variant is the same model with another modelling choice, calculated and exported from SimaPro. It shows how much the results depend on that choice. A change counts when it is more than the limit of its impact category in the table below.
+Why this section: a sensitivity check of a modelling choice, such as an allocation or a dataset (ISO 14044:2006, 4.5.3.3; Annex I, 6.2 (b)).
+
+Each model variant is the same model with another modelling choice, calculated and exported from SimaPro. A change counts when it is more than the limit of its impact category in the table below.
 
 Limits for a difference between two results of one impact category, from Humbert et al. 2009, section 2.4. The paper uses other names for the categories; the match is by words in the name.
 
@@ -231,6 +243,8 @@ Change of every impact category in each model variant, compared with the model. 
 
 ## Comparison of impact assessment methods
 
+Why this section: a sensitivity check of the impact assessment, with a second method (Annex I, 6.2 (b)).
+
 Of the paired categories, the share of Steel differs most in resource use, minerals and metals. The share of Steel is 31.8% of resource use, minerals and metals in this method and 64.0% of mineral resource scarcity in the other one.
 
 *Chart in report.pdf, report.docx and report.html: Share of Steel in two methods.*
@@ -258,9 +272,11 @@ The paired indicators cover the same topic but are not identical, so a differenc
 
 ## Interpretation
 
-The first parts are written by fixed rules from the results (ISO 14044:2006, 4.5.3 and 4.5.4; Commission Recommendation (EU) 2021/2279, Annex I, sections 6.2 and 6.4). The 10% change used below is the test change of this report, not a limit from a standard.
+The first parts are written by fixed rules from the results. The 10% change used below is the test change of this report, not a limit from a standard.
 
 ### How solid the main findings are
+
+Why this part: a sensitivity check of the main findings (ISO 14044:2006, 4.5.3.3; Annex I, 6.2 (b)).
 
 - Electricity stays the main contributor to climate change unless it falls by more than 24.6% or Acrylic varnish rises by more than 32.6%. The data of Electricity are rated excellent (DQR 1.25), those of Acrylic varnish fair (DQR 3.25).
 - In land use, credits offset part of the burdens: a change of 10% in Sawnwood changes the result by 11.0%.
@@ -269,10 +285,14 @@ The first parts are written by fixed rules from the results (ISO 14044:2006, 4.5
 
 ### Completeness and consistency
 
+Why this part: the completeness and consistency checks (ISO 14044:2006, 4.5.3.2 and 4.5.3.4; Annex I, 6.2 (a) and (c)).
+
 - Acrylic varnish is a most relevant process with data rated fair (DQR 3.25) and 16.2% of the weight in the data quality of the study.
 - Checked, with nothing to report: categories with a result of zero, processes without results, export settings that leave out processes or emissions and ecoinvent system models.
 
 ### Conclusions and limits
+
+Why this part: conclusions, limits and recommendations (ISO 14044:2006, 4.5.4; Annex I, 6.4).
 
 - Electricity, Acrylic varnish, Heat, Corrugated board box, Steel and Sawnwood together give more than 80% of climate change: 84.3% of the sum of absolute values (Annex I, 6.3.3).
 - Improving Acrylic varnish, Steel or Sawnwood acts on 6 of the 7 most relevant categories each.
@@ -282,6 +302,8 @@ The first parts are written by fixed rules from the results (ISO 14044:2006, 4.5
 The rules find no further limit of this study in its inputs. The general limits are in “Method notes and limits”.
 
 ### The author's interpretation
+
+Why this part: questions that the results alone cannot answer. Each question names its source.
 
 Written by lca-report-pipeline.
 
@@ -469,6 +491,8 @@ Direct emissions are the emissions and resource use entered in the analysed proc
 - The results have no uncertainty range, so small differences should not be read as meaningful.
 - All sentences in this report are written by fixed rules from the results, except the part “The author's interpretation”.
 - The impact categories of the two methods are paired by name, not by a published table: Climate change with Global warming; Ozone depletion with Stratospheric ozone depletion; Ionising radiation with Ionizing radiation; Photochemical ozone formation with Ozone formation, Human health; Particulate matter with Fine particulate matter formation; Acidification with Terrestrial acidification; Eutrophication, freshwater with Freshwater eutrophication; Ecotoxicity, freshwater with Freshwater ecotoxicity; Human toxicity, cancer with Human carcinogenic toxicity; Human toxicity, non-cancer with Human non-carcinogenic toxicity; Land use; Water use with Water consumption; Resource use, fossils with Fossil resource scarcity; and Resource use, minerals and metals with Mineral resource scarcity. Other pairs can be given in a CSV file with the columns category_a, category_b (--mapping).
+- Annex I and Annex II are the annexes of Commission Recommendation (EU) 2021/2279 (the PEF method).
+- Humbert et al. 2009: Humbert S, Rossi V, Margni M, Jolliet O, Loerincik Y (2009). Life cycle assessment of two baby food packaging alternatives: glass jars vs. plastic pots. Int J Life Cycle Assess 14:95-106.
 
 These rows of the export are parts of a main category. They are left out of the tables and charts, so that each impact counts once: Climate change - Biogenic; Climate change - Fossil; Climate change - Land use and LU change.
 
@@ -488,4 +512,4 @@ These rows of the export are parts of a main category. They are left out of the 
 | Scenarios | scenarios.csv (SHA256 327f4847e29357ce1efae7d7e08d19d290547b444f3b571e03906821fa12a651) |
 | Model variant | without_wood_credit.xlsx (SHA256 5774f20f4deaae71ecf17831a605bb7d16bee6eaff36ad31eeb31bfcdcd31fe4) |
 | Answers to the questions | answers.csv (SHA256 7c62c57ec0892bea636be186aa3ec479c4c39393f340ffa825ba54e7706d9e76) |
-| Report made with | lcareport 0.6.0 |
+| Report made with | lcareport 0.7.0 |

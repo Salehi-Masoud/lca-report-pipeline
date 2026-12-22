@@ -82,6 +82,30 @@ Fixed rules write all sentences from your results, except your answers; no langu
 The rules cannot know why a process is large, whether the results answer the questions of your
 goal, or what to recommend. The questions leave these to you.
 
+### Why each section is there
+
+Every section follows a published source. In the report, the sections whose purpose is not obvious
+say so in a grey line under their heading.
+
+| Section | Why it is there | Source |
+|---|---|---|
+| Summary | A report starts with a summary that can be read on its own. | Annex I, 7.1.1 |
+| Goal and scope | The report gives the goal and the scope of the study; you write them. | ISO 14044:2006, 4.2; Annex I, 7.1.3 |
+| Climate change by process | The processes behind a result show where to act. Here in amounts, with credits apart, and with the fossil, biogenic and land use parts apart when each is more than 5%. | Annex I, 6.3 and 4.4.10 |
+| Contributions in all impact categories | A PEF study uses all impact categories, without exclusion. | Annex I, 3.2.3 |
+| PEF hotspots | The most relevant impact categories and processes, with their shares. The most relevant elementary flows need an inventory export and are not in the report. | Annex I, 6.3 |
+| Life cycle stages, data quality | Steps of the hotspot analysis, from your stages and scores. | Annex I, 6.3.2 and 4.6.5.8 |
+| Groups | Your own groups of processes: a sum, with no other method. | none |
+| Scenarios, model variants, comparison of methods | Sensitivity checks: how much the results change with another input, modelling choice or impact assessment method. | ISO 14044:2006, 4.5.3.3; Annex I, 6.2 (b) |
+| Interpretation | Checks the model against the goal, and draws conclusions, limits and recommendations. | ISO 14044:2006, 4.5; Annex I, 6 |
+| Differences between products, or between a variant and the model | A difference counts when it is more than the limit for its impact category. | Humbert et al. 2009, section 2.4 |
+| Annex | Technical details: all results and the data of the checks. | Annex I, 7.1.5 |
+| Method notes and limits | All limits and assumptions of the study are reported. | Annex I, 3.2.5 |
+| Source of the results | The files and settings behind the results, so that others can check them. | Annex I, 2.2 (5) |
+
+Annex I is Annex I of Commission Recommendation (EU) 2021/2279, the PEF method. The review of every
+step is in [design/2026-12-22-sources-review.md](design/2026-12-22-sources-review.md).
+
 ## 4. Check a text
 
 Paste a text about the results, written by you or by an AI tool, under **Check a text against

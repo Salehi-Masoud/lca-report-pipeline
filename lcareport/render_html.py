@@ -48,7 +48,7 @@ footer{margin-top:36px;border-top:1px solid #dcdcdc;padding-top:10px;color:#5f5f
  body{font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  main{max-width:none;padding:0}.contents{display:none}
  h1{font-size:21pt}h2{font-size:14.5pt;margin-top:20pt}h3{font-size:11.5pt}
- h2,h3,caption,.lead,.question{break-after:avoid}figure,.tiles,.warning,tr,li,tbody.g{break-inside:avoid}
+ h2,h3,caption,.lead,.question,.reason{break-after:avoid}figure,.tiles,.warning,tr,li,tbody.g{break-inside:avoid}
  .scroll{overflow:visible}table{font-size:8.8pt}thead{display:table-header-group}
  figcaption,caption,.note{font-size:9pt}p,ul{max-width:none}.tile b{font-size:15pt}
 }
@@ -115,7 +115,8 @@ def write_html(facts: dict) -> str:
                 out.append(f"<h{b.level}>{escape(b.text)}</h{b.level}>")
         elif isinstance(b, doc.Paragraph):
             # on paper, the text before a chart stays on the page of the chart
-            name = b.style or ("lead" if isinstance(following, doc.Chart) else "")
+            name = {"reason": "note reason"}.get(b.style, b.style) or (
+                "lead" if isinstance(following, doc.Chart) else "")
             css = f' class="{name}"' if name else ""
             start = "<b>Check:</b> " if b.style == "warning" else ""
             out.append(f"<p{css}>{start}{escape(b.text)}</p>")

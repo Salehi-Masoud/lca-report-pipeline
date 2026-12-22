@@ -1,3 +1,3 @@
 """Contribution, PEF hotspot and scenario analysis with checked reporting from LCA software exports."""
 
-__version__ = "0.6.0"
+__version__ = "0.7.0"

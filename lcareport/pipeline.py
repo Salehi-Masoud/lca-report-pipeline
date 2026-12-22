@@ -10,6 +10,7 @@ import re
 
 from . import __version__, ef31
 from . import interpretation as interp
+from . import sections
 from . import variants as model_variants
 from .combine import combine
 from .contrib import abs_shares, group_shares, shares, top_contributors
@@ -132,6 +133,7 @@ def pef_hotspots(exp, weighting: str | None = None, sheet: str | None = None) ->
 def _interpret(facts: dict, change: float, answers, saved, changes: list, used) -> None:
     """The Interpretation section: its numbers, and the answers of the author to its questions."""
     facts["interpretation"] = interp.build(facts, 100 * change)
+    facts["sections"] = dict(sections.SOURCES)
     asked = interp.questions_of(facts)
     stored = (saved or {}).get("answers") or {}
     given = interp.read_answers(answers)

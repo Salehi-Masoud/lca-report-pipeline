@@ -46,6 +46,10 @@ the report can be traced back to the export.
 8. **Annex:** all results with units, the main contributors, the full process names, the method
    notes, the limits, and the SHA256 of the input files.
 
+Sections whose purpose is not obvious, such as the scenarios or the data quality, say why they are
+there in a grey line under their heading, with the published source. The
+[guide](docs/guide.md#why-each-section-is-there) has a table for every section.
+
 It also compares alternatives (a "Compare" export, or one file for each product), and adds several
 exports as the parts of one system. What you fill in on the web page can be saved and used again when
 the model changes.
@@ -141,7 +145,7 @@ of a name is listed for a person to check.
 
 ## Validation
 
-- 248 tests with expected values worked out by hand. GitHub runs them on Windows and Linux after every
+- 259 tests with expected values worked out by hand. GitHub runs them on Windows and Linux after every
   change. They include the limits of the PEF rules and the examples of the Recommendation itself.
 - The sentences of every report pass the claim check of the tool; the tests prove this for each kind
   of study.
@@ -150,7 +154,7 @@ of a name is listed for a person to check.
   shares of the groups and the scenario results are equal to my separate spreadsheet calculation.
 - Version 0.3.0 ran on 31 exports of real models (EF 3.1 and ReCiPe 2016, not included here), one by one
   and in every pair: added, compared as products, and compared as methods. Versions 0.4.0 and 0.5.0
-  give the same results for each of them. In 0.5.0 and 0.6.0 the sentences of the interpretation pass
+  give the same results for each of them. From 0.5.0 on, the sentences of the interpretation pass
   the claim check for every one of these runs, and for 150 runs where one export is a model variant
   of another.
 - The text checks were tested on 50 sentences about invented data, 27 of them with one planted mistake

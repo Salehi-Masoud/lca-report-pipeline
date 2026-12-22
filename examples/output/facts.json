@@ -3673,7 +3673,7 @@
     }
   ],
   "provenance": {
-    "lcareport_version": "0.6.0",
+    "lcareport_version": "0.7.0",
     "files": [
       {
         "use": "Results file",
@@ -4017,5 +4017,17 @@
       ]
     },
     "limits": []
+  },
+  "sections": {
+    "scenarios": "ISO 14044:2006, 4.5.3.3; Annex I, 6.2 (b)",
+    "variants": "ISO 14044:2006, 4.5.3.3; Annex I, 6.2 (b)",
+    "comparison": "Annex I, 6.2 (b)",
+    "solid": "ISO 14044:2006, 4.5.3.3; Annex I, 6.2 (b)",
+    "solid_products": "Annex I, 6.2 (b)",
+    "checks": "ISO 14044:2006, 4.5.3.2 and 4.5.3.4; Annex I, 6.2 (a) and (c)",
+    "conclusions": "ISO 14044:2006, 4.5.4; Annex I, 6.4",
+    "paper": "Humbert et al. 2009, section 2.4",
+    "annexes": "Commission Recommendation (EU) 2021/2279",
+    "reference": "Humbert S, Rossi V, Margni M, Jolliet O, Loerincik Y (2009). Life cycle assessment of two baby food packaging alternatives: glass jars vs. plastic pots. Int J Life Cycle Assess 14:95-106"
   }
 }

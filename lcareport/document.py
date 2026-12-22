@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 
 from . import findings as say
 from . import interpretation as interp
+from . import sections
 from . import variants as model_variants
 from .findings import low, main_category
 
@@ -27,7 +28,7 @@ class Heading:
 @dataclass
 class Paragraph:
     text: str
-    style: str = ""                    # "", "note", "warning" or "question"
+    style: str = ""                    # "", "note", "reason" (a note kept with its heading), "warning", "question"
 
 
 @dataclass
@@ -144,8 +145,8 @@ def _interpretation(f: dict) -> list:
     if "interpretation" not in f:
         return []
     i = f["interpretation"]
-    said, sources = interp.sentences(f), i["sources"]
-    note = f"The first parts are written by fixed rules from the results ({sources['iso']}; {sources['pef']})."
+    said = interp.sentences(f)
+    note = "The first parts are written by fixed rules from the results."
     if i.get("credits"):
         note += (f" The {i['test_pct']:g}% change used below is the test change of this report, not a limit from a "
                  "standard.")
@@ -153,9 +154,11 @@ def _interpretation(f: dict) -> list:
     if f["kind"] == "products" and i.get("significance"):
         out.append(_limits(f))
     if said["solid"]:
-        out += [Heading("How solid the main findings are", 3), Bullets(said["solid"])]
-    out += [Heading("Completeness and consistency", 3), Bullets(said["checks"])]
-    out += [Heading("Conclusions and limits", 3)] + ([Bullets(said["conclusions"])] if said["conclusions"] else [])
+        out += [Heading("How solid the main findings are", 3),
+                _why(f, "solid_products" if f["kind"] == "products" else "solid"), Bullets(said["solid"])]
+    out += [Heading("Completeness and consistency", 3), _why(f, "checks"), Bullets(said["checks"])]
+    out += [Heading("Conclusions and limits", 3), _why(f, "conclusions")] + (
+        [Bullets(said["conclusions"])] if said["conclusions"] else [])
     if said["limits"]:
         out += [Paragraph("Limits of this study:"), Bullets(said["limits"])]
     else:
@@ -164,11 +167,23 @@ def _interpretation(f: dict) -> list:
     answers = f["report"].get("answers") or []
     if answers:
         author = f["report"].get("author") or "the author"
-        out += [Heading("The author's interpretation", 3), Paragraph(f"Written by {author}.", "note")]
+        out += [Heading("The author's interpretation", 3), _why(f, "author"),
+                Paragraph(f"Written by {author}.", "note")]
         for a in answers:
             out.append(Paragraph(a["question"], "question"))
             out += [Paragraph(" ".join(part.split())) for part in re.split(r"\n\s*\n", a["answer"]) if part.strip()]
     return out
+
+
+def _why(f: dict, key: str, source: str | None = None) -> Paragraph:
+    """The line under a heading: why the section is in the report, with its source."""
+    return Paragraph(sections.why(f, key, source), "reason")
+
+
+def _uses_limits(f: dict) -> bool:
+    """The report shows the limits of Humbert et al. 2009 (products, or model variants)."""
+    return bool(f.get("interpretation", {}).get("significance")) and (
+        f["kind"] == "products" or bool(f.get("variants")))
 
 
 def _limits(f: dict) -> Table:
@@ -186,10 +201,10 @@ def _variants(f: dict) -> list:
     variants = f.get("variants") or []
     if not variants:
         return []
-    out = [Heading("Model variants"),
+    out = [Heading("Model variants"), _why(f, "variants"),
            Paragraph("Each model variant is the same model with another modelling choice, calculated and exported "
-                     "from SimaPro. It shows how much the results depend on that choice. A change counts when it is "
-                     "more than the limit of its impact category in the table below.")]
+                     "from SimaPro. A change counts when it is more than the limit of its impact category in the "
+                     "table below.")]
     if f.get("interpretation", {}).get("significance"):
         out.append(_limits(f))
     out.append(Bullets([b for v in variants for b in model_variants.bullets(f, v)]))
@@ -213,7 +228,8 @@ def _made_by_rules(facts: dict) -> str:
 
 
 def _back(facts: dict, limits: list) -> list:
-    out = [Heading("Method notes and limits"), Bullets(limits + facts["notes"])]
+    out = [Heading("Method notes and limits"),
+           Bullets(limits + facts["notes"] + sections.references(facts, _uses_limits(facts)))]
     if facts["subindicators"]:
         out.append(Paragraph("These rows of the export are parts of a main category. They are left out "
                              "of the tables and charts, so that each impact counts once: "
@@ -365,7 +381,7 @@ def _pef(f: dict, name) -> list:
     for r in p["processes"]:
         grouped.setdefault(r["category"], []).append(
             f"{name(r['contributor'])} ({_pct(r['share_abs_pct'])})")
-    out = [Heading("PEF hotspots"),
+    out = [Heading("PEF hotspots"), _why(f, "pef", p["source"]),
            Paragraph(f"The single score is {p['single_score']} {p['unit']}. The most relevant categories "
                      f"reach at least {p['category_threshold_pct']}% of it together, and there are at "
                      f"least {p['minimum_categories']}."),
@@ -374,10 +390,10 @@ def _pef(f: dict, name) -> list:
                  f"Processes that together give more than {p['process_threshold_pct']}% of each most "
                  "relevant category" + (". Credits count with their absolute value." if f["credits"]
                                         else ".")),
-           chart, Paragraph(f"Rules: {p['source']}. Weighting: {p['weighting_source']}.", "note")]
+           chart, Paragraph(f"Weighting: {p['weighting_source']}.", "note")]
     if "stages" in p:
         rerun = any(r["run"] != "all stages" for r in p["stages"])
-        out += [Heading("Most relevant life cycle stages", 3),
+        out += [Heading("Most relevant life cycle stages", 3), _why(f, "stages", p["stage_source"]),
                 Table(["Category"] + (["Run"] if rerun else []) + ["Stage", "Share", "Cumulative"],
                       [[r["category"]] + ([r["run"]] if rerun else []) + [
                           r["stage"], _pct(r["share_pct"]), _pct(r["cumulative_pct"])]
@@ -385,12 +401,12 @@ def _pef(f: dict, name) -> list:
                       f"Stages that together give more than {p['stage_threshold_pct']}% of each most "
                       "relevant category. Stages keep their sign.",
                       right=(3, 4) if rerun else (2, 3), merge=True),
-                Paragraph(f"Rules: {p['stage_source']}. When the use stage gives more than "
+                Paragraph(f"When the use stage gives more than "
                           f"{p['use_stage_limit_pct']}%, the rule is run again without it, and the most relevant "
                           "stages are those of that run plus the use stage.", "note")]
     if "data_quality" in p:
         q = p["data_quality"]
-        out += [Heading("Data quality of the most relevant processes", 3),
+        out += [Heading("Data quality of the most relevant processes", 3), _why(f, "data_quality", q["source"]),
                 Table(["Process", "Weight", "TeR", "GeR", "TiR", "P", "DQR", "Level"],
                       [[name(r["contributor"]), _pct(r["weight_pct"])]
                        + ["n/a" if r[c] is None else str(r[c]) for c in ("TeR", "GeR", "TiR", "P", "dqr")]
@@ -403,7 +419,7 @@ def _pef(f: dict, name) -> list:
             f"TiR {st['TiR']} and P {st['P']}." if st else
             "Some most relevant processes are not rated, so the DQR of the study is not calculated: "
             + "; ".join(name(n) for n in q["not_rated"]) + "."))
-        out.append(Paragraph(f"{q['formula']}; {q['source']}.", "note"))
+        out.append(Paragraph(f"{q['formula']}.", "note"))
     return out
 
 
@@ -420,7 +436,7 @@ def _groups(f: dict) -> list:
         return []
     names = _group_names(rows)
     if len(names) > len(SERIES):
-        return [Heading("Groups"), _group_table(f)]
+        return [Heading("Groups"), _why(f, "groups"), _group_table(f)]
     categories = [r["category"] for r in f["results"] if r["total_value"]]
     share = _shares(rows, "group")
     caption = "Share of each group in the result of each impact category (%). Shares below 5% have no label."
@@ -432,7 +448,7 @@ def _groups(f: dict) -> list:
                    for i, n in enumerate(names)], "%",
                   caption=caption)
     text = say.group_ranges(f)
-    return [Heading("Groups"), chart] + ([Bullets(text)] if text else [])
+    return [Heading("Groups"), _why(f, "groups"), chart] + ([Bullets(text)] if text else [])
 
 
 def _group_table(f: dict) -> Table:
@@ -464,7 +480,7 @@ def _scenarios(f: dict, main: str, name) -> list:
     changes = [[s["scenario"], name(c["contributor"]), _change(c["change_pct"])]
                for s in f["scenarios"] for c in s["changes"]]
     n = len(f["scenarios"])
-    out = [Heading("Scenarios"),
+    out = [Heading("Scenarios"), _why(f, "scenarios"),
            Table(["Scenario", "Process", "Change"], changes, "What each scenario changes.", right=(2,),
                  merge=True),
            Chart("bars", f"{main} in each scenario", labels, [Series(total["unit"], values)],
@@ -491,7 +507,7 @@ def _comparison(f: dict, name) -> list:
             "Difference (points)"]
     table = [[who, r["category_a"], r["category_b"], _pct(r["share_a_pct"]), _pct(r["share_b_pct"]),
               str(r["difference_pp"])] for r in rows]
-    return [Heading("Comparison of impact assessment methods"),
+    return [Heading("Comparison of impact assessment methods"), _why(f, "comparison"),
             Paragraph(say.comparison(f)),
             Chart("grouped", f"Share of {who} in two methods", [r["category_a"] for r in rows],
                   [Series("This method", [r["share_a_pct"] for r in rows], SERIES[0]),
