@@ -1,5 +1,37 @@
 # Changes
 
+## 0.6.0
+
+Every rule of the report now has a published source. The review of each step is in
+[docs/design/2026-12-22-sources-review.md](docs/design/2026-12-22-sources-review.md).
+
+Changed:
+
+- A difference between two products, or between a model variant and the model, counts when it is
+  more than the limit of Humbert et al. 2009, section 2.4: 10% for global warming and energy, 30% for
+  respiratory inorganics, acidification and eutrophication, and a factor of 10 for toxicity.
+  Categories without a limit in the paper are not judged. The report shows the table of limits.
+  Before, one value of 10% was used for every category.
+- The order of the two main contributors and the end of the list of most relevant categories are
+  given as numbers, without calling them uncertain. The end of the list now states the rule that
+  categories may be added to the list but not removed (Annex I, 6.3.1).
+- Where the impact is: the processes that together give more than 80% of the main category, with
+  absolute values (Annex I, 6.3.3 and 6.3.5). Before, the fewest largest processes above 50%, at most
+  four.
+- The comparison of two methods gives the two shares of the process, without saying whether the
+  share depends on the method. The method notes say how the categories of the two methods are
+  paired.
+- Each question for the author names its source. The first general question is now "Do the results
+  answer the questions set in the goal of the study?" (Annex I, 6.4 (b)), instead of the comparison
+  with other studies. Answers saved before keep their place.
+- The note under the life cycle stages says that, after the run without the use stage, the use stage
+  is added to the list (Annex I, 6.3.2).
+
+Removed:
+
+- The grouping of similar impact categories (clustering) and `clusters.csv`: no published source
+  uses it for this purpose.
+
 ## 0.5.0
 
 New:

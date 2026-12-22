@@ -6,9 +6,13 @@ Commission Recommendation (EU) 2021/2279, Annex I: 6.2 (robustness: completeness
 and consistency checks) and 6.4 (conclusions and recommendations).
 
 build() works out the numbers from facts.json, so they can be checked like every other fact;
-sentences() writes them. Several rules compare a result with the test value: the change that the
-report tests already (--change, 10% by default). It is not a limit from a standard, and the
-report says so.
+sentences() writes them. Every rule has a published source:
+- a difference between two products is judged with the limits of Humbert et al. 2009, section 2.4
+  (significance.py); categories without a limit there are not judged;
+- where the impact is: the processes that give more than 80% (Annex I, 6.3.3, absolute values 6.3.5);
+- the list of most relevant categories may be extended but not cut (Annex I, 6.3.1).
+The other numbers are arithmetic on the results: how much a contributor must change to lose its
+place, and the effect of the change that the report tests (--change, 10% by default).
 
 The reasons behind a result, its plausibility and the recommendations need knowledge that the
 export does not hold. questions() asks the author for them; the answers are printed under the
@@ -19,13 +23,19 @@ from __future__ import annotations
 import csv
 import re
 
-from .findings import contributors_of, listed, low, main_category, share_basis
+from . import significance
+from .findings import contributors_of, listed, low, main_category
 from .names import analysed_processes
+from .pef import PROCESS_THRESHOLD
 
 SOURCES = {
     "iso": "ISO 14044:2006, 4.5.3 and 4.5.4",
     "pef": "Commission Recommendation (EU) 2021/2279, Annex I, sections 6.2 and 6.4",
     "comparisons": "ISO 14044:2006, 4.4.5",
+    "differences": significance.SOURCE,
+    "paper": significance.SHORT,
+    "processes": "Annex I, 6.3.3",
+    "categories_list": "Annex I, 6.3.1",
 }
 EXCLUDED = {
     "Exclude infrastructure processes": "The results leave out infrastructure processes, such as buildings and "
@@ -39,10 +49,13 @@ CHECKS = {"zero": "categories with a result of zero", "empty": "processes withou
           "quality": "the data quality of the most relevant processes"}
 LISTED = 5                 # names in a sentence, before "and 3 more"
 QUESTIONS = 5
-GENERAL = ("How do these results compare with other studies of similar products?",
-           "Does the model include every process that the goal and scope need? What is left out, and why?",
-           "Which data are least certain, and could better data change the conclusions?",
-           "What do you recommend, to whom, and is it feasible?")
+GENERAL = ("Do the results answer the questions set in the goal of the study? [Annex I, 6.4 (b)]",
+           "Does the model include every process that the goal and scope need? What is left out, and why? "
+           "[ISO 14044:2006, 4.5.3.2; Annex I, 6.2 (a)]",
+           "Which data are least certain, and could better data change the conclusions? "
+           "[ISO 14044:2006, 4.5.3.3; Annex I, 6.2 (b) and 6.4 (c)]",
+           "What do you recommend, to whom, and is it feasible? [ISO 14044:2006, 4.5.4; Annex I, 6.4 (c)]")
+SOURCE_OF_QUESTION = re.compile(r"\s*\[[^\]]*\]\s*$")
 
 
 def _r(x, digits=1):
@@ -74,18 +87,23 @@ def _g(x) -> str:
 
 def _some(names: list) -> str:
     more = len(names) - LISTED
-    return listed(names[:LISTED] + ([f"{more} more"] if more > 0 else []))
+    return listed(names[:LISTED] + [f"{more} more"]) if more > 1 else listed(names)
 
 
 # ------------------------------------------------------------------ numbers
 
 def build(facts: dict, test_pct: float = 10.0) -> dict:
     """The numbers of the interpretation. test_pct: the test value in percent."""
-    out = {"test_pct": _r(test_pct), "sources": dict(SOURCES), "counts": {}}
+    out = {"test_pct": _r(test_pct), "sources": dict(SOURCES), "counts": {},
+           "process_threshold_pct": PROCESS_THRESHOLD}
     if facts["kind"] == "products":
-        out.update(_products(facts, test_pct, out["counts"]))
+        out.update(_products(facts, out["counts"]))
+        categories = list(dict.fromkeys(r["category"] for r in facts["products_results"]))
     else:
         out.update(_contributions(facts, test_pct, out["counts"]))
+        categories = [r["category"] for r in facts["results"]] if facts.get("variants") else []
+    if categories:
+        out["significance"] = significance.table(categories)
     out["checks"] = _checks(facts, out["counts"])
     out["limits"] = _limits(facts)
     return out
@@ -105,7 +123,7 @@ def _contributions(f: dict, test: float, counts: dict) -> dict:
         if fall == 0:
             main_row["tie"] = True
         else:
-            main_row.update(fall_pct=fall, rise_pct=_r(100 * (a1 - a2) / a2), close=fall < test)
+            main_row.update(fall_pct=fall, rise_pct=_r(100 * (a1 - a2) / a2))
         out["main"] = main_row
 
     for r in f["results"]:
@@ -131,7 +149,7 @@ def _contributions(f: dict, test: float, counts: dict) -> dict:
             if nxt["weighted_value"] > 0:
                 rise = _r(100 * (last["weighted_value"] / nxt["weighted_value"] - 1))
                 out["pef_end"] = {"last": last["category"], "before_pct": _r(before), "next": nxt["category"],
-                                  "rise_pct": rise, "close": rise < test}
+                                  "rise_pct": rise}
         if p["process_counts"]:
             top = p["process_counts"][0]["categories_count"]
             if top >= 2:
@@ -139,22 +157,21 @@ def _contributions(f: dict, test: float, counts: dict) -> dict:
                                                if c["categories_count"] == top],
                                  "count": top, "of": p["relevant_count"]}
 
-    key, of_what = share_basis(rows)
-    total = next(r for r in f["results"] if r["category"] == main)["total_value"]
-    den = abs(total) if key == "share_pct" else sum(abs(r["amount_value"]) for r in rows)
-    if den and plus:
+    # Annex I, 6.3.3: the processes that together give more than 80%, largest first, with
+    # absolute values (6.3.5)
+    den = sum(abs(r["amount_value"]) for r in rows)
+    if den:
         chosen, together = [], 0.0
-        for r in plus[:4]:
+        for r in rows:
             chosen.append(r["contributor"])
-            together += r["amount_value"]
-            if 100 * together / den > 50:
+            together += abs(r["amount_value"])
+            if 100 * together / den > PROCESS_THRESHOLD + 1e-9:
                 break
-        share = 100 * together / den
-        if share > 50 or len(chosen) == 4:
-            out["where"] = {"category": main, "processes": chosen, "together_pct": _r(share),
-                            "spread": share <= 50, "of_what": of_what}
-            if share <= 50:
-                counts["largest"] = len(chosen)
+        credits = any(r["amount_value"] < 0 for r in rows)
+        out["where"] = {"category": main, "processes": chosen, "together_pct": _r(100 * together / den),
+                        "of_what": " of the sum of absolute values" if credits else ""}
+        if len(chosen) > LISTED + 1:
+            counts["where_more"] = len(chosen) - LISTED
 
     scenarios = f.get("scenarios", [])
     change = {s["scenario"]: next(r["change_pct"] for r in s["results"] if r["category"] == main)
@@ -184,10 +201,11 @@ def _by_category(f: dict) -> dict:
     return {c: sorted(v, key=lambda x: x[0]) for c, v in out.items()}
 
 
-def _products(f: dict, test: float, counts: dict) -> dict:
+def _products(f: dict, counts: dict) -> dict:
     main = main_category(f)
     table = _by_category(f)
-    out = {"lowest": None, "close": [], "skipped": [], "product_conclusion": None, "iso": []}
+    out = {"lowest": None, "close": [], "no_limit": [], "skipped": [], "limited": 0, "product_conclusion": None,
+           "iso": []}
     (l, lp), (n, np_) = table[main][:2]
     if l > 0 and n > 0:
         out["lowest"] = {"category": main, "lowest": lp, "next": np_}
@@ -201,13 +219,20 @@ def _products(f: dict, test: float, counts: dict) -> dict:
         if not (l > 0 and n > 0):
             out["skipped"].append(category)
             continue
-        difference = 100 * (n - l) / n
-        if difference < test:
-            out["close"].append({"category": category, "lowest": lp, "next": np_, "difference_pct": _r(difference)})
+        item = {"category": category, "lowest": lp, "next": np_, "difference_pct": _r(100 * (n - l) / n)}
+        judged = significance.beyond(n, l, category)       # Humbert et al. 2009, section 2.4
+        if judged is None:
+            out["no_limit"].append(item)
+            continue
+        out["limited"] += 1
+        if not judged:
+            out["close"].append(item)
         elif l < n:
             clear[lp] = clear.get(lp, 0) + 1
-    out["close"].sort(key=lambda c: c["difference_pct"])
-    counts.update(close=len(out["close"]), skipped=len(out["skipped"]))
+    for key in ("close", "no_limit"):
+        out[key].sort(key=lambda c: c["difference_pct"])
+    counts.update(close=len(out["close"]), no_limit=len(out["no_limit"]), skipped=len(out["skipped"]),
+                  limited=out["limited"])
     best = sorted(f["products_lowest"], key=lambda r: -r["categories_lowest"])
     if best[0]["categories_lowest"] and (len(best) < 2 or best[0]["categories_lowest"] > best[1]["categories_lowest"]):
         out["product_conclusion"] = {"product": best[0]["product"], "lowest": best[0]["categories_lowest"],
@@ -290,7 +315,7 @@ def sentences(facts: dict) -> dict:
     solid, conclusions = [], []
 
     if facts["kind"] == "products":
-        solid, conclusions = _product_sentences(facts, i, test)
+        solid, conclusions = _product_sentences(facts, i)
     else:
         m = i["main"]
         if m and m.get("tie"):
@@ -301,9 +326,6 @@ def sentences(facts: dict) -> dict:
             text = (f"{_say(a, 'stays', 'stay')} the main contributor to {low(m['category'])} unless "
                     f"{'they fall' if _plural(a) else 'it falls'} by more than {m['fall_pct']}% or "
                     f"{_say(b, 'rises', 'rise')} by more than {m['rise_pct']}%.")
-            if m["close"]:
-                text += (f" This is less than the {test}% tested in this report, so the order of these two "
-                         "processes is uncertain.")
             text += _rated(facts, m["first"], m["second"], name)
             solid.append(text)
         for c in i["credits"][:3]:
@@ -319,9 +341,8 @@ def sentences(facts: dict) -> dict:
             threshold = facts["pef"]["category_threshold_pct"]
             text = (f"The list of most relevant categories ends with {low(e['last'])}: the categories before it give "
                     f"{e['before_pct']}% of the single score, less than {threshold}%. {e['next']}, the next category, "
-                    f"would take its place if its weighted result were {e['rise_pct']}% higher.")
-            if e["close"]:
-                text += f" This is less than the {test}% tested in this report, so the end of the list is uncertain."
+                    f"would take its place if its weighted result were {e['rise_pct']}% higher. The user of the PEF "
+                    f"method may add categories to this list, but may not remove any ({SOURCES['categories_list']}).")
             solid.append(text)
         solid += _variant_summary(facts, name)
         conclusions = _conclusions(facts, i, name)
@@ -369,17 +390,12 @@ def _conclusions(facts, i, name) -> list:
     out = []
     w = i["where"]
     if w:
-        of = w["of_what"] or " of it"
-        if w["spread"]:
-            out.append(f"{w['category']} is spread over many processes: the {len(w['processes'])} largest give "
-                       f"{w['together_pct']}%{of} together.")
-        elif len(w["processes"]) == 1:
-            who = name(w["processes"][0])
-            out.append(f"A change in {who} has the largest effect on {low(w['category'])}: "
-                       f"{'they give' if _plural(who) else 'it gives'} {w['together_pct']}%{of}.")
+        share = (f"more than {_g(i['process_threshold_pct'])}% of {low(w['category'])}: {w['together_pct']}%"
+                 f"{w['of_what']} ({SOURCES['processes']}).")
+        if len(w["processes"]) == 1:
+            out.append(f"{_say(name(w['processes'][0]), 'alone gives', 'alone give')} {share}")
         else:
-            out.append(f"A change in {_either(name(p) for p in w['processes'])} has the largest effect on "
-                       f"{low(w['category'])}: together they give {w['together_pct']}%{of}.")
+            out.append(f"{_some([name(p) for p in w['processes']])} together give {share}")
     a = i["across"]
     if a:
         each = " each" if len(a["processes"]) > 1 else ""
@@ -404,7 +420,7 @@ def _conclusions(facts, i, name) -> list:
     return out
 
 
-def _product_sentences(facts, i, test) -> tuple[list, list]:
+def _product_sentences(facts, i) -> tuple[list, list]:
     solid, conclusions = [], []
     lw = i["lowest"]
     if lw and lw.get("tie"):
@@ -413,23 +429,28 @@ def _product_sentences(facts, i, test) -> tuple[list, list]:
         solid.append(f"{lw['lowest']} stays the lowest for {low(lw['category'])} unless it rises by more than "
                      f"{lw['rise_pct']}% or {lw['next']} falls by more than {lw['fall_pct']}%.")
     m = facts["categories"]
+    differences = lambda rows: listed(f"{low(c['category'])} ({c['difference_pct']}%)" for c in rows)
     if i["close"]:
-        solid.append(f"In {len(i['close'])} of the {m} impact categories, the lowest product is less than {test}% "
-                     "below the next one: " + listed(f"{low(c['category'])} ({c['difference_pct']}%)"
-                                                      for c in i["close"])
-                     + ". In these categories, the order of the products is uncertain.")
+        solid.append(f"In {len(i['close'])} of the {m} impact categories, the difference between the lowest product "
+                     f"and the next one is within the limit for that category: {differences(i['close'])}. In these "
+                     "categories, the difference is not significant by these limits.")
+    if i["no_limit"]:
+        n = len(i["no_limit"])
+        solid.append(f"In {n} impact {'category' if n == 1 else 'categories'}, {SOURCES['paper']} give no limit, so "
+                     "the difference between the lowest product and the next one is given without a judgement: "
+                     f"{differences(i['no_limit'])}.")
     if i["skipped"]:
         n = len(i["skipped"])
         solid.append(f"In {n} {'category' if n == 1 else 'categories'}, the results are zero or negative and are "
                      f"not compared in percent: {listed(low(c) for c in i['skipped'])}.")
-    if not i["close"] and len(i["skipped"]) < m:
-        solid.append(f"In every {'other ' if i['skipped'] else ''}impact category, the lowest product is at least "
-                     f"{test}% below the next one.")
+    if not i["close"] and i["limited"]:
+        solid.append(f"In every {'other ' if i['skipped'] else ''}impact category with a limit, the difference "
+                     "between the lowest product and the next one is more than the limit.")
     c = i["product_conclusion"]
     if c:
-        clear = "all of them" if c["clear_count"] == c["lowest"] else f"{c['clear_count']} of them"
+        clear = {c["lowest"]: "all of them", 0: "none of them"}.get(c["clear_count"], f"{c['clear_count']} of them")
         conclusions.append(f"{c['product']} has the lowest result in {c['lowest']} of the {c['of']} impact "
-                           f"categories, in {clear} by {test}% or more.")
+                           f"categories, in {clear} by more than the limit.")
     if "weighting" in i["iso"]:
         conclusions.append(f"The products are compared with weighted results. {SOURCES['comparisons']}, does not "
                            "allow weighting in a comparison that is disclosed to the public.")
@@ -496,13 +517,15 @@ def _limit_sentences(facts, limits) -> list:
 def questions(kind: str, category: str, name: str | None) -> list:
     """The questions for the author: [{"number", "question"}]. name: the main contributor (of a
     study of one product) or the product with the lowest result (of a comparison)."""
+    why = " [Annex I, 6.4 (a)]"
     if kind == "products":
-        first = ["Do the products have the same functional unit and comparable system boundaries?",
-                 f"Why does {name} have the lowest result for {low(category)}?" if name else
-                 f"What explains the results for {low(category)}?", *GENERAL[:1], *GENERAL[2:]]
+        first = ["Do the products have the same functional unit and comparable system boundaries? "
+                 "[ISO 14044:2006, 4.2.3.7; Annex II, A.3.2]",
+                 (f"Why does {name} have the lowest result for {low(category)}?" if name else
+                  f"What explains the results for {low(category)}?") + why, *GENERAL[:1], *GENERAL[2:]]
     else:
-        first = [f"Why {'are' if _plural(name) else 'is'} {name} the main contributor to {low(category)}?" if name
-                 else f"What explains the result for {low(category)}?", *GENERAL]
+        first = [(f"Why {'are' if _plural(name) else 'is'} {name} the main contributor to {low(category)}?" if name
+                  else f"What explains the result for {low(category)}?") + why, *GENERAL]
     return [{"number": n, "question": q} for n, q in enumerate(first, start=1)]
 
 
@@ -542,13 +565,15 @@ def read_answers(source) -> dict:
 
 
 def changed_questions(saved: dict, now: list) -> list:
-    """Messages for saved answers whose question is not the same any more."""
+    """Messages for saved answers whose question is not the same any more. The source in brackets
+    at the end of a question does not count: answers saved before it was added stay valid."""
     asked = {q["number"]: q["question"] for q in now}
+    bare = lambda q: SOURCE_OF_QUESTION.sub("", q)
     out = []
     for key, item in sorted(saved.items(), key=lambda kv: str(kv[0])):
         number = int(key) if str(key).isdigit() else 0
         old = item.get("question", "") if isinstance(item, dict) else ""
-        if old and number in asked and old != asked[number] and str(item.get("answer", "")).strip():
+        if old and number in asked and bare(old) != bare(asked[number]) and str(item.get("answer", "")).strip():
             out.append(f'The question "{old}" is now "{asked[number]}". Check your answer.')
     return out
 

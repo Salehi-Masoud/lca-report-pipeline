@@ -143,11 +143,15 @@ def _interpretation(f: dict) -> list:
     """The evaluation and the conclusions by fixed rules, and the answers of the author."""
     if "interpretation" not in f:
         return []
-    said, sources = interp.sentences(f), f["interpretation"]["sources"]
-    out = [Heading("Interpretation"),
-           Paragraph(f"The first parts are written by fixed rules from the results ({sources['iso']}; "
-                     f"{sources['pef']}). The {f['interpretation']['test_pct']:g}% used below is the test value of "
-                     "this report, not a limit from a standard.", "note")]
+    i = f["interpretation"]
+    said, sources = interp.sentences(f), i["sources"]
+    note = f"The first parts are written by fixed rules from the results ({sources['iso']}; {sources['pef']})."
+    if i.get("credits"):
+        note += (f" The {i['test_pct']:g}% change used below is the test change of this report, not a limit from a "
+                 "standard.")
+    out = [Heading("Interpretation"), Paragraph(note, "note")]
+    if f["kind"] == "products" and i.get("significance"):
+        out.append(_limits(f))
     if said["solid"]:
         out += [Heading("How solid the main findings are", 3), Bullets(said["solid"])]
     out += [Heading("Completeness and consistency", 3), Bullets(said["checks"])]
@@ -167,14 +171,28 @@ def _interpretation(f: dict) -> list:
     return out
 
 
+def _limits(f: dict) -> Table:
+    """The limits of a difference between two results, for the categories of this study."""
+    i = f["interpretation"]
+    return Table(["Limit", "In the paper", "Impact categories"],
+                 [[r["limit"][0].upper() + r["limit"][1:], "; ".join(r["paper"]) or "not covered",
+                   "; ".join(r["categories"])] for r in i["significance"]],
+                 f"Limits for a difference between two results of one impact category, from "
+                 f"{i['sources']['differences']}. The paper uses other names for the categories; the match is by "
+                 "words in the name.")
+
+
 def _variants(f: dict) -> list:
     variants = f.get("variants") or []
     if not variants:
         return []
     out = [Heading("Model variants"),
            Paragraph("Each model variant is the same model with another modelling choice, calculated and exported "
-                     "from SimaPro. It shows how much the results depend on that choice."),
-           Bullets([b for v in variants for b in model_variants.bullets(f, v)])]
+                     "from SimaPro. It shows how much the results depend on that choice. A change counts when it is "
+                     "more than the limit of its impact category in the table below.")]
+    if f.get("interpretation", {}).get("significance"):
+        out.append(_limits(f))
+    out.append(Bullets([b for v in variants for b in model_variants.bullets(f, v)]))
     n = len(variants)
     if n <= 5:
         rows = [[r["category"]] + [_change(v["results"][i]["change_pct"]) for v in variants]
@@ -368,7 +386,8 @@ def _pef(f: dict, name) -> list:
                       "relevant category. Stages keep their sign.",
                       right=(3, 4) if rerun else (2, 3), merge=True),
                 Paragraph(f"Rules: {p['stage_source']}. When the use stage gives more than "
-                          f"{p['use_stage_limit_pct']}%, the rule is run again without it.", "note")]
+                          f"{p['use_stage_limit_pct']}%, the rule is run again without it, and the most relevant "
+                          "stages are those of that run plus the use stage.", "note")]
     if "data_quality" in p:
         q = p["data_quality"]
         out += [Heading("Data quality of the most relevant processes", 3),
@@ -512,18 +531,6 @@ def _annex(f: dict, name) -> list:
                  right=(2, 3, 4), merge=True)]
     if len({r["group"] for r in f.get("group_results", [])}) in range(1, len(SERIES) + 1):
         out.append(_group_table(f))
-    c = f["clusters"]
-    if c["scores"]:
-        text = (f"Categories with similar contributors move together when a process changes. Grouped by "
-                f"their contribution profiles (cosine distance, average linkage), the categories form "
-                f"{c['groups_chosen']} groups, with a silhouette score of {c['silhouette']}.")
-        if c["close"]:
-            text += (" Other numbers of groups score almost the same ("
-                     + ", ".join(str(k) for k in c["close"]) + "), so the grouping is not clear-cut.")
-        out += [Heading("Categories driven by the same processes", 3), Paragraph(text),
-                Table(["Categories", "Main drivers"],
-                      [["; ".join(g["categories"]), "; ".join(name(d) for d in g["drivers"])]
-                       for g in c["groups"]])]
     out.append(Heading("Full process names", 3))
     if "Direct emissions" in f["labels"].values():
         out.append(Paragraph("Direct emissions are the emissions and resource use entered in the analysed "

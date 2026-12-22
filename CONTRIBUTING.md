@@ -30,7 +30,8 @@ python web/build.py --serve                     # the web page on this computer
 | Files in `lcareport/` | Task |
 |---|---|
 | `reader.py`, `products.py`, `combine.py` | read the exports, compare products, add the parts of a system |
-| `contrib.py`, `sensitivity.py`, `scenarios.py`, `ml.py` | shares, effects, scenarios, similar categories |
+| `contrib.py`, `sensitivity.py`, `scenarios.py` | shares, effects, scenarios |
+| `significance.py` | the published limits for a difference between two results |
 | `ef31.py`, `pef.py`, `quality.py` | EF 3.1 weighting, PEF hotspots, data quality rating |
 | `facts.py`, `wording.py` | the fact sheet, and the checks of a text against it |
 | `interpretation.py`, `variants.py` | the Interpretation section, its questions and answers; model variants |

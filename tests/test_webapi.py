@@ -133,7 +133,7 @@ class WebApiTests(unittest.TestCase):
         self.assertEqual([q["number"] for q in made["questions"]], [1, 2, 3, 4, 5])
         first = made["questions"][0]
         self.assertEqual((first["question"], first["answer"]),
-                         ("Why are Direct emissions the main contributor to climate change?", ""))
+                         ("Why are Direct emissions the main contributor to climate change? [Annex I, 6.4 (a)]", ""))
         options.update(answers={"1": {"question": "Why is Heat the main contributor to climate change?",
                                       "answer": "The machines run on diesel, 747.3 l per hour."}},
                        variants=[self.export("other diesel.xlsx", ef_rows(0.5))])
@@ -141,7 +141,8 @@ class WebApiTests(unittest.TestCase):
         self.assertTrue(made["ok"], made.get("error"))
         self.assertEqual(made["questions"][0]["answer"], "The machines run on diesel, 747.3 l per hour.")
         self.assertIn('The question "Why is Heat the main contributor to climate change?" is now "Why are Direct '
-                      'emissions the main contributor to climate change?". Check your answer.', made["notes"])
+                      'emissions the main contributor to climate change? [Annex I, 6.4 (a)]". Check your answer.',
+                      made["notes"])
         self.assertIn("Answer 1 has numbers that are not in the results: 747.3. This is fine for numbers from other "
                       "studies; check the rest.", made["notes"])
         self.assertIn("Written by A. Author.", made["html"])

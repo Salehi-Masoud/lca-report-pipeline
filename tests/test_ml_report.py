@@ -1,4 +1,4 @@
-"""Tests for clustering, the fact sheet, the report, the number check and the command line."""
+"""Tests for the fact sheet, the report, the number check and the command line."""
 import json
 import os
 import subprocess
@@ -6,41 +6,11 @@ import sys
 import tempfile
 import unittest
 
-import pandas as pd
-
 from lcareport.facts import unsupported_numbers
-from lcareport.ml import cluster_categories
 from lcareport.pipeline import run
 from tests.helpers import write_export
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-
-def profile(rows):
-    return pd.DataFrame(rows, index=[f"C{i}" for i in range(1, len(rows) + 1)],
-                        columns=["P1", "P2", "P3"])
-
-
-class ClusterTests(unittest.TestCase):
-    def test_categories_driven_by_the_same_process_are_grouped(self):
-        sh = profile([[0.80, 0.10, 0.10], [0.70, 0.20, 0.10], [0.90, 0.05, 0.05],
-                      [0.10, 0.80, 0.10], [0.05, 0.90, 0.05], [0.20, 0.70, 0.10]])
-        result = cluster_categories(sh)
-        labels = result.labels
-        self.assertEqual(len(set(labels)), 2)
-        self.assertEqual(labels["C1"], labels["C2"])
-        self.assertEqual(labels["C1"], labels["C3"])
-        self.assertEqual(labels["C4"], labels["C6"])
-        self.assertNotEqual(labels["C1"], labels["C4"])
-        self.assertEqual(labels["C1"], 1)              # numbered by first appearance
-        self.assertGreater(result.silhouette, 0.5)
-        self.assertEqual(result.drivers[1][0], "P1")   # main driver of group 1
-        self.assertEqual(result.drivers[2][0], "P2")
-
-    def test_too_few_categories_stay_in_one_group(self):
-        result = cluster_categories(profile([[0.5, 0.5, 0.0], [0.1, 0.9, 0.0]]))
-        self.assertEqual(set(result.labels), {1})
-        self.assertIsNone(result.silhouette)
 
 
 class StrictCheckTests(unittest.TestCase):
@@ -72,8 +42,7 @@ class PipelineTests(unittest.TestCase):
                 f.write("contributor,group\nP1,process\nP2,process\nP3,workforce\n")
             out = os.path.join(d, "out")
             facts = run(a, out, compare=b, mapping=mapping, contributor="P1", groups=groups)
-            for name in ("shares.csv", "top_contributors.csv", "sensitivity.csv", "clusters.csv",
-                         "comparison.csv", "group_shares.csv", "facts.json", "report.md",
+            for name in ("shares.csv", "top_contributors.csv", "sensitivity.csv", "comparison.csv", "group_shares.csv", "facts.json", "report.md",
                          "llm_brief.md"):
                 self.assertTrue(os.path.exists(os.path.join(out, name)), name)
             self.assertEqual(facts["categories"], 3)

@@ -7,10 +7,8 @@ import tempfile
 import unittest
 
 import openpyxl
-import pandas as pd
 
 from lcareport.contrib import abs_shares, shares, top_contributors
-from lcareport.ml import choose_groups, cluster_categories
 from lcareport.reader import read_export
 from lcareport.sensitivity import compare_methods
 from tests.helpers import write_export
@@ -48,27 +46,6 @@ class SubIndicatorTests(TmpCase):
                          ["Climate change", "Particulate matter - indoor", "Water use"])
         self.assertEqual(list(main.total.index), list(main.contrib.index))
         self.assertEqual(main.sub_of, {})
-
-
-class ClusterChoiceTests(unittest.TestCase):
-    # problem 2: the number of groups was set by the cap, not by the data
-    def test_smallest_number_of_groups_close_to_the_best_is_chosen(self):
-        scores = {2: 0.56, 3: 0.69, 4: 0.74, 5: 0.72, 6: 0.75}
-        self.assertEqual(choose_groups(scores), (4, [6]))   # 0.74 is within 0.02 of 0.75
-
-    def test_a_clear_best_has_no_close_alternatives(self):
-        self.assertEqual(choose_groups({2: 0.90, 3: 0.50}), (2, []))
-
-    def test_scores_are_given_for_the_numbers_of_groups_the_tree_can_form(self):
-        sh = pd.DataFrame([[0.80, 0.10, 0.10], [0.70, 0.20, 0.10], [0.90, 0.05, 0.05],
-                           [0.10, 0.80, 0.10], [0.05, 0.90, 0.05], [0.20, 0.70, 0.10]],
-                          index=[f"C{i}" for i in range(1, 7)], columns=["P1", "P2", "P3"])
-        result = cluster_categories(sh)
-        # 6 categories: from 2 to 5 groups, except where the tree cannot be cut into exactly k
-        self.assertIn(2, result.scores)
-        self.assertTrue(set(result.scores) <= {2, 3, 4, 5})
-        self.assertEqual(len(set(result.labels)), 2)
-        self.assertEqual(result.close, [])
 
 
 class CreditTests(TmpCase):

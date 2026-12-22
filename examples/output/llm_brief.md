@@ -50,22 +50,22 @@ the second also finds numbers given to the wrong category or process, and words 
     "answers": [
       {
         "number": 1,
-        "question": "Why is Electricity the main contributor to climate change?",
+        "question": "Why is Electricity the main contributor to climate change? [Annex I, 6.4 (a)]",
         "answer": "The kilns that dry the wood and the machines that cut it run on electricity from the Italian grid, which still depends on natural gas."
       },
       {
         "number": 3,
-        "question": "Does the model include every process that the goal and scope need? What is left out, and why?",
+        "question": "Does the model include every process that the goal and scope need? What is left out, and why? [ISO 14044:2006, 4.5.3.2; Annex I, 6.2 (a)]",
         "answer": "The model leaves out the buildings and machines of the plant, and the use of the chair, which needs no energy. The end of life is modelled only as a credit for the wood residues."
       },
       {
         "number": 4,
-        "question": "Which data are least certain, and could better data change the conclusions?",
+        "question": "Which data are least certain, and could better data change the conclusions? [ISO 14044:2006, 4.5.3.3; Annex I, 6.2 (b) and 6.4 (c)]",
         "answer": "The varnish has the weakest data, and its share is large in several impact categories. Data from the supplier would make the results more reliable."
       },
       {
         "number": 5,
-        "question": "What do you recommend, to whom, and is it feasible?",
+        "question": "What do you recommend, to whom, and is it feasible? [ISO 14044:2006, 4.5.4; Annex I, 6.4 (c)]",
         "answer": "The plant should buy electricity from renewable sources or produce it on site, and test a water-based varnish with its supplier. Both changes are feasible for a small plant."
       }
     ]
@@ -89,7 +89,9 @@ the second also finds numbers given to the wrong category or process, and words 
   "contributors": 9,
   "credits": true,
   "warnings": [],
-  "notes": [],
+  "notes": [
+    "The impact categories of the two methods are paired by name, not by a published table: Climate change with Global warming; Ozone depletion with Stratospheric ozone depletion; Ionising radiation with Ionizing radiation; Photochemical ozone formation with Ozone formation, Human health; Particulate matter with Fine particulate matter formation; Acidification with Terrestrial acidification; Eutrophication, freshwater with Freshwater eutrophication; Ecotoxicity, freshwater with Freshwater ecotoxicity; Human toxicity, cancer with Human carcinogenic toxicity; Human toxicity, non-cancer with Human non-carcinogenic toxicity; Land use; Water use with Water consumption; Resource use, fossils with Fossil resource scarcity; and Resource use, minerals and metals with Mineral resource scarcity. Other pairs can be given in a CSV file with the columns category_a, category_b (--mapping)."
+  ],
   "labels": {
     "Wooden chair, at plant": "Direct emissions",
     "Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U": "Sawnwood",
@@ -758,88 +760,6 @@ the second also finds numbers given to the wrong category or process, and words 
   "sensitivity": {
     "change_pct": 10.0
   },
-  "clusters": {
-    "silhouette": 0.49,
-    "groups_chosen": 2,
-    "tolerance": 0.02,
-    "scores": [
-      {
-        "groups": 2,
-        "silhouette": 0.49
-      },
-      {
-        "groups": 3,
-        "silhouette": 0.47
-      },
-      {
-        "groups": 4,
-        "silhouette": 0.34
-      },
-      {
-        "groups": 5,
-        "silhouette": 0.15
-      },
-      {
-        "groups": 6,
-        "silhouette": 0.25
-      },
-      {
-        "groups": 7,
-        "silhouette": 0.33
-      },
-      {
-        "groups": 8,
-        "silhouette": 0.33
-      },
-      {
-        "groups": 9,
-        "silhouette": 0.32
-      },
-      {
-        "groups": 10,
-        "silhouette": 0.29
-      }
-    ],
-    "close": [
-      3
-    ],
-    "groups": [
-      {
-        "group": 1,
-        "categories": [
-          "Acidification",
-          "Climate change",
-          "Ecotoxicity, freshwater",
-          "Particulate matter",
-          "Eutrophication, marine",
-          "Eutrophication, freshwater",
-          "Eutrophication, terrestrial",
-          "Human toxicity, cancer",
-          "Human toxicity, non-cancer",
-          "Ionising radiation",
-          "Ozone depletion",
-          "Photochemical ozone formation",
-          "Resource use, fossils",
-          "Resource use, minerals and metals",
-          "Water use"
-        ],
-        "drivers": [
-          "Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",
-          "Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U"
-        ]
-      },
-      {
-        "group": 2,
-        "categories": [
-          "Land use"
-        ],
-        "drivers": [
-          "Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",
-          "Wood residues, credit for wood chips {RER}| market for wood chips | Cut-off, U"
-        ]
-      }
-    ]
-  },
   "pef": {
     "source": "Commission Recommendation (EU) 2021/2279, Annex I, section 6.3",
     "weighting_source": "EF 3.1 normalisation factors (JRC130796, 2023, Table 10) and weighting factors (Sala et al., 2018, JRC, Table 31)",
@@ -1276,7 +1196,7 @@ the second also finds numbers given to the wrong category or process, and words 
       }
     ],
     "warnings": [],
-    "stage_source": "Annex I, Table 27 and section 6.3.5",
+    "stage_source": "Annex I, sections 6.3.2 and 6.3.5, and Table 27",
     "stage_threshold_pct": 80,
     "use_stage_limit_pct": 50,
     "stages": [
@@ -2597,7 +2517,7 @@ the second also finds numbers given to the wrong category or process, and words 
     }
   ],
   "provenance": {
-    "lcareport_version": "0.5.0",
+    "lcareport_version": "0.6.0",
     "files": [
       {
         "use": "Results file",
@@ -2650,112 +2570,128 @@ the second also finds numbers given to the wrong category or process, and words 
           "unit": "mol H+ eq",
           "result": "0.0206",
           "result_value": 0.0206,
-          "change_pct": 11.4
+          "change_pct": 11.4,
+          "beyond": false
         },
         {
           "category": "Climate change",
           "unit": "kg CO2 eq",
           "result": "5.144",
           "result_value": 5.1441,
-          "change_pct": 8.8
+          "change_pct": 8.8,
+          "beyond": false
         },
         {
           "category": "Ecotoxicity, freshwater",
           "unit": "CTUe",
           "result": "39.3",
           "result_value": 39.3,
-          "change_pct": 5.9
+          "change_pct": 5.9,
+          "beyond": false
         },
         {
           "category": "Particulate matter",
           "unit": "disease inc.",
           "result": "2.71 × 10⁻⁷",
           "result_value": 2.71e-07,
-          "change_pct": 13.4
+          "change_pct": 13.4,
+          "beyond": false
         },
         {
           "category": "Eutrophication, marine",
           "unit": "kg N eq",
           "result": "0.005",
           "result_value": 0.005,
-          "change_pct": 11.1
+          "change_pct": 11.1,
+          "beyond": false
         },
         {
           "category": "Eutrophication, freshwater",
           "unit": "kg P eq",
           "result": "0.00108",
           "result_value": 0.00108,
-          "change_pct": 3.8
+          "change_pct": 3.8,
+          "beyond": false
         },
         {
           "category": "Eutrophication, terrestrial",
           "unit": "mol N eq",
           "result": "0.0477",
           "result_value": 0.0477,
-          "change_pct": 14.9
+          "change_pct": 14.9,
+          "beyond": false
         },
         {
           "category": "Human toxicity, cancer",
           "unit": "CTUh",
           "result": "4.6 × 10⁻⁹",
           "result_value": 4.6e-09,
-          "change_pct": 3.1
+          "change_pct": 3.1,
+          "beyond": false
         },
         {
           "category": "Human toxicity, non-cancer",
           "unit": "CTUh",
           "result": "5.13 × 10⁻⁸",
           "result_value": 5.13e-08,
-          "change_pct": 7.3
+          "change_pct": 7.3,
+          "beyond": false
         },
         {
           "category": "Ionising radiation",
           "unit": "kBq U-235 eq",
           "result": "0.269",
           "result_value": 0.269,
-          "change_pct": 3.9
+          "change_pct": 3.9,
+          "beyond": null
         },
         {
           "category": "Land use",
           "unit": "Pt",
           "result": "377.1",
           "result_value": 377.1,
-          "change_pct": 33.7
+          "change_pct": 33.7,
+          "beyond": null
         },
         {
           "category": "Ozone depletion",
           "unit": "kg CFC11 eq",
           "result": "1.16 × 10⁻⁷",
           "result_value": 1.16e-07,
-          "change_pct": 4.5
+          "change_pct": 4.5,
+          "beyond": null
         },
         {
           "category": "Photochemical ozone formation",
           "unit": "kg NMVOC eq",
           "result": "0.0314",
           "result_value": 0.0314,
-          "change_pct": 9.0
+          "change_pct": 9.0,
+          "beyond": null
         },
         {
           "category": "Resource use, fossils",
           "unit": "MJ",
           "result": "75.3",
           "result_value": 75.3,
-          "change_pct": 6.8
+          "change_pct": 6.8,
+          "beyond": false
         },
         {
           "category": "Resource use, minerals and metals",
           "unit": "kg Sb eq",
           "result": "3.08 × 10⁻⁵",
           "result_value": 3.08e-05,
-          "change_pct": 3.0
+          "change_pct": 3.0,
+          "beyond": null
         },
         {
           "category": "Water use",
           "unit": "m3 depriv.",
           "result": "1.13",
           "result_value": 1.13,
-          "change_pct": 4.6
+          "change_pct": 4.6,
+          "beyond": null
         }
       ],
       "main": {
@@ -2768,7 +2704,7 @@ the second also finds numbers given to the wrong category or process, and words 
         "of_what": ""
       },
       "same_main": true,
-      "changed_count": 5,
+      "changed_count": 0,
       "relevant": {
         "categories": [
           "Climate change",
@@ -2790,16 +2726,20 @@ the second also finds numbers given to the wrong category or process, and words 
     "sources": {
       "iso": "ISO 14044:2006, 4.5.3 and 4.5.4",
       "pef": "Commission Recommendation (EU) 2021/2279, Annex I, sections 6.2 and 6.4",
-      "comparisons": "ISO 14044:2006, 4.4.5"
+      "comparisons": "ISO 14044:2006, 4.4.5",
+      "differences": "Humbert et al. 2009, section 2.4",
+      "paper": "Humbert et al. 2009",
+      "processes": "Annex I, 6.3.3",
+      "categories_list": "Annex I, 6.3.1"
     },
     "counts": {},
+    "process_threshold_pct": 80.0,
     "main": {
       "category": "Climate change",
       "first": "Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",
       "second": "Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",
       "fall_pct": 24.6,
-      "rise_pct": 32.6,
-      "close": false
+      "rise_pct": 32.6
     },
     "credits": [
       {
@@ -2814,19 +2754,20 @@ the second also finds numbers given to the wrong category or process, and words 
       "last": "Acidification",
       "before_pct": 79.7,
       "next": "Eutrophication, freshwater",
-      "rise_pct": 13.9,
-      "close": false
+      "rise_pct": 13.9
     },
     "where": {
       "category": "Climate change",
       "processes": [
         "Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",
         "Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",
-        "Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U"
+        "Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U",
+        "Corrugated board box {RER}| market for corrugated board box | Cut-off, U",
+        "Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",
+        "Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U"
       ],
-      "together_pct": 60.1,
-      "spread": false,
-      "of_what": ""
+      "together_pct": 84.3,
+      "of_what": " of the sum of absolute values"
     },
     "across": {
       "processes": [
@@ -2844,6 +2785,65 @@ the second also finds numbers given to the wrong category or process, and words 
     },
     "tradeoffs": [],
     "scenarios_compared": 3,
+    "significance": [
+      {
+        "limit": "10%",
+        "limit_pct": 10.0,
+        "factor": null,
+        "paper": [
+          "global warming",
+          "energy"
+        ],
+        "categories": [
+          "Climate change",
+          "Resource use, fossils"
+        ]
+      },
+      {
+        "limit": "30%",
+        "limit_pct": 30.0,
+        "factor": null,
+        "paper": [
+          "acidification",
+          "respiratory inorganics",
+          "eutrophication"
+        ],
+        "categories": [
+          "Acidification",
+          "Particulate matter",
+          "Eutrophication, marine",
+          "Eutrophication, freshwater",
+          "Eutrophication, terrestrial"
+        ]
+      },
+      {
+        "limit": "factor 10",
+        "limit_pct": null,
+        "factor": 10.0,
+        "paper": [
+          "toxicity"
+        ],
+        "categories": [
+          "Ecotoxicity, freshwater",
+          "Human toxicity, cancer",
+          "Human toxicity, non-cancer"
+        ]
+      },
+      {
+        "limit": "no limit",
+        "limit_pct": null,
+        "factor": null,
+        "paper": [],
+        "categories": [
+          "Ionising radiation",
+          "Land use",
+          "Ozone depletion",
+          "Photochemical ozone formation",
+          "Resource use, minerals and metals",
+          "Water use"
+        ]
+      }
+    ],
     "checks": {
       "ran": [
         "zero",

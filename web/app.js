@@ -472,7 +472,9 @@ function showQuestions(questions) {
   $("answers-box").hidden = !questions.length;
 }
 
-/* Put saved answers in the boxes. Returns a message for each answer whose question is not the same now. */
+/* Put saved answers in the boxes. Returns a message for each answer whose question is not the same now.
+   The source in brackets at the end of a question does not count. */
+const bare = (question) => question.replace(/\s*\[[^\]]*\]\s*$/, "");
 function fillAnswers(saved) {
   const fields = [...$("questions").querySelectorAll("textarea")];
   if (!fields.length) {
@@ -484,7 +486,7 @@ function fillAnswers(saved) {
     const item = saved[field.dataset.number];
     if (!item?.answer) continue;
     field.value = item.answer;
-    if (item.question && item.question !== field.dataset.question) {
+    if (item.question && bare(item.question) !== bare(field.dataset.question)) {
       messages.push(`The question “${item.question}” is now “${field.dataset.question}”. Check your answer.`);
     }
   }

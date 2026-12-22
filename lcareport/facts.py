@@ -11,8 +11,8 @@ or by a language model.
 - unsupported_claims() is stricter. In each sentence, a number must belong to
   a fact about the categories, processes, groups or scenarios named in that
   same sentence. "Diesel gives 42.4% of acidification" fails if 42.4% is the
-  diesel share of climate change. Numbers about the whole run (counts,
-  thresholds, clustering scores) are accepted anywhere.
+  diesel share of climate change. Numbers about the whole run (counts and
+  thresholds) are accepted anywhere.
 """
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ SKIP_NUMBER_KEYS = {"rank"}                # positions in a list, not results
 SKIP_KEYS = {"answers"}                    # the author's own text: never support for a sentence
 
 PEF_SOURCE = "Commission Recommendation (EU) 2021/2279, Annex I, section 6.3"
-STAGE_SOURCE = "Annex I, Table 27 and section 6.3.5"
+STAGE_SOURCE = "Annex I, sections 6.3.2 and 6.3.5, and Table 27"
 DQR_SOURCE = "Annex I, sections 4.6.5.1 and 4.6.5.8"
 CLIMATE_SOURCE = "Commission Recommendation (EU) 2021/2279, Annex I, section 4.4.10"
 ISO_SOURCE = "ISO 14067:2018, clause 7.2"
@@ -78,7 +78,7 @@ def _unescape(text: str) -> str:
     return text.replace("\\|", "|")
 
 
-def build_facts(exp, top, clusters, change, *, subindicators=(), credits=False,
+def build_facts(exp, top, change, *, subindicators=(), credits=False,
                 comparison=None, contributor=None, method_b=None, group_table=None,
                 pef=None, scenarios=None, climate=None, provenance=None, report=None,
                 notes=None) -> dict:
@@ -126,17 +126,6 @@ def build_facts(exp, top, clusters, change, *, subindicators=(), credits=False,
              "share_pct": _r(100 * sh.loc[c, p]), "share_abs_pct": _r(100 * sh_abs.loc[c, p])}
             for c in exp.contrib.index for p in exp.contrib.columns if exp.contrib.loc[c, p] != 0],
         "sensitivity": {"change_pct": _r(100 * change)},
-        "clusters": {
-            "silhouette": clusters.silhouette,
-            "groups_chosen": len(set(clusters.labels)),
-            "tolerance": clusters.tolerance,
-            "scores": [{"groups": int(k), "silhouette": s} for k, s in sorted(clusters.scores.items())],
-            "close": [int(k) for k in clusters.close],
-            "groups": [{"group": int(g),
-                        "categories": list(clusters.labels[clusters.labels == g].index),
-                        "drivers": clusters.drivers[g]}
-                       for g in sorted(set(clusters.labels))],
-        },
     }
     if pef is not None:
         cats, procs, weighted = pef["categories"], pef["processes"], pef["weighted"]
@@ -453,9 +442,10 @@ def _claim_facts(facts: dict) -> tuple[list, list]:
     _interpretation_pairs(facts.get("interpretation") or {}, add)
 
     keep = {k: facts.get(k) for k in ("categories", "subindicators_count", "contributors", "sensitivity",
-                                      "clusters", "warnings", "notes", "products_count")}
+                                      "warnings", "notes", "products_count")}
     interpretation = facts.get("interpretation") or {}
-    keep["interpretation"] = {k: interpretation.get(k) for k in ("test_pct", "counts")}
+    keep["interpretation"] = {k: interpretation.get(k) for k in ("test_pct", "counts", "process_threshold_pct",
+                                                                 "significance")}
     if pef:
         keep["pef"] = {k: pef.get(k) for k in (
             "category_threshold_pct", "minimum_categories", "process_threshold_pct",
@@ -480,11 +470,11 @@ def _interpretation_pairs(i: dict, add) -> None:
         add([e["next"]], {"rise_pct": e["rise_pct"]})
     w = i.get("where")
     if w:
-        add([w["category"]] + ([] if w["spread"] else w["processes"]), {"together_pct": w["together_pct"]})
+        add([w["category"]], {"together_pct": w["together_pct"]})
     lw = i.get("lowest")
     if lw and "rise_pct" in lw:
         add([lw["category"], lw["lowest"], lw["next"]], {"rise_pct": lw["rise_pct"], "fall_pct": lw["fall_pct"]})
-    for c in i.get("close", []):
+    for c in i.get("close", []) + i.get("no_limit", []):
         add([c["category"]], {"difference_pct": c["difference_pct"]})
     c = i.get("product_conclusion")
     if c:

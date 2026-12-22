@@ -40,9 +40,9 @@ the report can be traced back to the export.
    allocation.
 7. **Interpretation:** how solid the main findings are, completeness and consistency checks, and the
    conclusions and limits, written by fixed rules (ISO 14044:2006, 4.5.3 and 4.5.4; Annex I of the
-   Recommendation, sections 6.2 and 6.4). It ends with five questions that only the author can
-   answer, such as why a process matters and what to recommend. Your answers become your own part of
-   the report.
+   Recommendation, sections 6.2 and 6.4). Every rule has a published source. It ends with five
+   questions that only the author can answer, such as why a process matters and what to recommend.
+   Your answers become your own part of the report.
 8. **Annex:** all results with units, the main contributors, the full process names, the method
    notes, the limits, and the SHA256 of the input files.
 
@@ -91,7 +91,7 @@ lcareport run examples/chair.xlsx --groups examples/groups.csv --scenarios examp
 |---|---|
 | `report.pdf`, `report.docx`, `report.html`, `report.md` | the same report as PDF, Word, web page and plain text |
 | `facts.json` | every number of the report, with units |
-| `shares.csv`, `top_contributors.csv`, `sensitivity.csv`, `clusters.csv` | contributions, effect of a change, similar categories |
+| `shares.csv`, `top_contributors.csv`, `sensitivity.csv` | contributions and the effect of a change |
 | `pef_*.csv`, `data_quality.csv`, `climate_change_split.csv`, `group_shares.csv`, `scenarios.csv`, `variants.csv`, `comparison.csv`, `products.csv` | the tables of the optional parts |
 | `questions.csv` | the questions of the interpretation, with your answers so far |
 | `llm_brief.md` | instructions and facts, if you want a language model to draft a text |
@@ -126,17 +126,22 @@ of a name is listed for a person to check.
   units are those of EF 3.1.
 - **PEF hotspots:** the most relevant categories together reach at least 80% of the single score, and
   there are at least three. The most relevant processes together contribute more than 80% of each of
-  these categories, and so do the most relevant life cycle stages (Annex I, Table 27 and 6.3.5; the
-  use stage is taken out when it is above 50%).
+  these categories, and so do the most relevant life cycle stages (Annex I, 6.3.2, 6.3.5 and Table 27;
+  when the use stage is above 50%, the rule is run again without it, and the use stage is added to
+  that list).
 - **Data quality rating:** Annex I, sections 4.6.5.1 and 4.6.5.8, weighted by the share of each process
   in the single score. The scores are your own judgment.
 - **Scenarios and effect of a change:** results scale linearly with each process.
-- **Similar categories:** hierarchical clustering of the contribution profiles (cosine distance, average
-  linkage). The smallest number of groups within 0.02 of the best silhouette score is used.
+- **Interpretation:** a difference between two products, or between a model variant and the model,
+  counts when it is more than the limit of Humbert et al. (2009, section 2.4): 10% for climate change
+  and fossil resources, 30% for particulate matter, acidification and eutrophication, and a factor of
+  10 for toxicity. Categories without a limit in that paper are not judged. The processes where the
+  impact is are those that give more than 80% of the main category (Annex I, 6.3.3). The sources of
+  every step are listed in [docs/design/2026-12-22-sources-review.md](docs/design/2026-12-22-sources-review.md).
 
 ## Validation
 
-- 230 tests with expected values worked out by hand. GitHub runs them on Windows and Linux after every
+- 248 tests with expected values worked out by hand. GitHub runs them on Windows and Linux after every
   change. They include the limits of the PEF rules and the examples of the Recommendation itself.
 - The sentences of every report pass the claim check of the tool; the tests prove this for each kind
   of study.
@@ -145,8 +150,9 @@ of a name is listed for a person to check.
   shares of the groups and the scenario results are equal to my separate spreadsheet calculation.
 - Version 0.3.0 ran on 31 exports of real models (EF 3.1 and ReCiPe 2016, not included here), one by one
   and in every pair: added, compared as products, and compared as methods. Versions 0.4.0 and 0.5.0
-  give the same results for each of them. In 0.5.0 the sentences of the interpretation pass the claim
-  check for every one of these runs, and for 150 runs where one export is a model variant of another.
+  give the same results for each of them. In 0.5.0 and 0.6.0 the sentences of the interpretation pass
+  the claim check for every one of these runs, and for 150 runs where one export is a model variant
+  of another.
 - The text checks were tested on 50 sentences about invented data, 27 of them with one planted mistake
   (see [evaluation/](evaluation/results.md)). `check` found 8 and `check --claims` found 25. The second
   one also listed one of the 23 correct sentences. All sentences were written to test the checks, so
@@ -164,9 +170,9 @@ of a name is listed for a person to check.
   information that the export does not have.
 - The export of SimaPro 10 was used for the tests. Exports of other versions or languages may need
   changes; please open an issue.
-- The interpretation tests the results against one change (`--change`), not against the uncertainty of
-  the data. Your answers to its questions are yours: the tool lists numbers in them that are not in
-  the results, and checks nothing else.
+- The interpretation judges differences with published limits for each impact category, not with
+  the uncertainty of the data of your study. Your answers to its questions are yours: the tool lists
+  numbers in them that are not in the results, and checks nothing else.
 - The text checks do not find every mistake. A person still reads the text.
 - Not affiliated with SimaPro or any other software vendor. The example data are invented.
 

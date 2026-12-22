@@ -152,12 +152,10 @@ def comparison(facts: dict) -> str | None:
         return None
     r = max(rows, key=lambda x: abs(x["difference_pp"]))
     who = facts["labels"].get(facts["comparison_contributor"], facts["comparison_contributor"])
-    if abs(r["difference_pp"]) < 10:
-        return (f"The share of {who} hardly depends on the method: the two methods differ by "
-                f"{abs(r['difference_pp'])} percentage points at most, in {low(r['category_a'])}.")
-    return (f"The share of {who} depends on the method: it is {r['share_a_pct']}% of "
-            f"{low(r['category_a'])} in this method, but {r['share_b_pct']}% of "
-            f"{low(r['category_b'])} in the other one.")
+    widest = (f"Of the paired categories, the share of {who} differs most in {low(r['category_a'])}. "
+              if len(rows) > 1 else "")
+    return (f"{widest}The share of {who} is {r['share_a_pct']}% of {low(r['category_a'])} in this method and "
+            f"{r['share_b_pct']}% of {low(r['category_b'])} in the other one.")
 
 
 def key_findings(facts: dict) -> list:

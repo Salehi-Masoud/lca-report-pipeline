@@ -14,7 +14,7 @@ from . import variants as model_variants
 from .combine import combine
 from .contrib import abs_shares, group_shares, shares, top_contributors
 from .facts import build_facts
-from .ml import cluster_categories
+from .findings import listed
 from .names import clean_product, short_names
 from .pef import (check_inputs, climate_change_split, most_relevant_categories,
                   most_relevant_processes, most_relevant_stages)
@@ -247,7 +247,6 @@ def run(export, out_dir: str, compare: str | None = None, mapping=None,
         groups, scenarios = groups or saved["groups"], scenarios or saved["scenarios"]
     sh, sh_abs = shares(exp), abs_shares(exp)
     top_table = top_contributors(sh, n=top, sh_abs=sh_abs)
-    clusters = cluster_categories(sh)
     group_map = _two_columns(groups) if groups else file_groups
     if groups and not isinstance(groups, dict):
         used("Groups", groups)
@@ -263,6 +262,14 @@ def run(export, out_dir: str, compare: str | None = None, mapping=None,
         used("File of the other method", compare)
         if mapping and not isinstance(mapping, dict):
             used("Category pairs", mapping)
+        if mapping:
+            given = "" if isinstance(mapping, dict) else f" in {os.path.basename(mapping)}"
+            notes.append(f"The impact categories of the two methods are paired as given{given}.")
+        else:
+            notes.append("The impact categories of the two methods are paired by name, not by a published table: "
+                         + listed(a if a == b else f"{a} with {b}" for a, b in pairs.items())
+                         + ". Other pairs can be given in a CSV file with the columns category_a, category_b "
+                           "(--mapping).")
 
     if weighting:
         used("Weighted results", weighting)
@@ -305,7 +312,7 @@ def run(export, out_dir: str, compare: str | None = None, mapping=None,
 
     group_table = group_shares(exp, group_map) if group_map else None
     climate = climate_change_split(full)
-    facts = build_facts(exp, top_table, clusters, change,
+    facts = build_facts(exp, top_table, change,
                         subindicators=list(full.sub_of), credits=bool((exp.contrib < 0).any().any()),
                         comparison=comparison, contributor=contributor, method_b=method_b,
                         group_table=group_table, pef=pef, scenarios=scen, climate=climate,
@@ -321,13 +328,12 @@ def run(export, out_dir: str, compare: str | None = None, mapping=None,
                 relevant = (list(found["categories"][found["categories"]["most_relevant"]]["category"]), None) \
                     if found else (None, why)
             facts["variants"].append(model_variants.compare(facts, exp, other, model_variants.name_of(p),
-                                                            100 * change, relevant))
+                                                            relevant))
     _interpret(facts, change, answers, saved, changes, used)
     _write(out_dir, facts, {
         "shares.csv": (shares(full), True),
         "top_contributors.csv": (top_table, False),
         "sensitivity.csv": (one_at_a_time(exp, change=change), False),
-        "clusters.csv": (clusters.labels.to_frame(), True),
         "comparison.csv": (comparison, False),
         "group_shares.csv": (group_table, True),
         "pef_categories.csv": (pef["categories"] if pef else None, False),

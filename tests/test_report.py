@@ -218,8 +218,8 @@ class ContributionReportTests(ReportCase):
                                    ("Land use", "m2a crop eq", 3.0, [1, 1, 1])], method="ReCiPe 2016")
         facts, text, _ = self.go(a, compare=b)
         self.assertEqual(facts["comparison_contributor"], NAMES[0])           # 60% against 20%
-        self.assertIn("The share of Direct emissions depends on the method: it is 60.0% of climate change "
-                      "in this method, but 20.0% of global warming in the other one.", text)
+        self.assertIn("The share of Direct emissions is 60.0% of climate change in this method and 20.0% of "
+                      "global warming in the other one.", text)
 
 
 class ProductReportTests(ReportCase):

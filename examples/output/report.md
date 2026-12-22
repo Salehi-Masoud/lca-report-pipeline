@@ -19,7 +19,7 @@
 - Scenario Own solar power: climate change falls by 17.4%, from 4.729 to 3.907 kg CO2 eq.
 - Scenario Less varnish: climate change falls by 5.6%, from 4.729 to 4.463 kg CO2 eq.
 - Scenario Both changes: climate change falls by 23.0%, from 4.729 to 3.641 kg CO2 eq.
-- The share of Steel depends on the method: it is 31.8% of resource use, minerals and metals in this method, but 64.0% of mineral resource scarcity in the other one.
+- Of the paired categories, the share of Steel differs most in resource use, minerals and metals. The share of Steel is 31.8% of resource use, minerals and metals in this method and 64.0% of mineral resource scarcity in the other one.
 
 ## Goal and scope
 
@@ -89,7 +89,7 @@ Stages that together give more than 80% of each most relevant category. Stages k
 | Acidification | Raw materials | 73.0% | 73.0% |
 | Acidification | Manufacturing | 30.8% | 103.8% |
 
-Rules: Annex I, Table 27 and section 6.3.5. When the use stage gives more than 50%, the rule is run again without it.
+Rules: Annex I, sections 6.3.2 and 6.3.5, and Table 27. When the use stage gives more than 50%, the rule is run again without it, and the most relevant stages are those of that run plus the use stage.
 
 ### Data quality of the most relevant processes
 
@@ -192,11 +192,20 @@ Change of every impact category in each scenario. Blue is lower, red is higher.
 
 ## Model variants
 
-Each model variant is the same model with another modelling choice, calculated and exported from SimaPro. It shows how much the results depend on that choice.
+Each model variant is the same model with another modelling choice, calculated and exported from SimaPro. It shows how much the results depend on that choice. A change counts when it is more than the limit of its impact category in the table below.
+
+Limits for a difference between two results of one impact category, from Humbert et al. 2009, section 2.4. The paper uses other names for the categories; the match is by words in the name.
+
+| Limit | In the paper | Impact categories |
+|---|---|---|
+| 10% | global warming; energy | Climate change; Resource use, fossils |
+| 30% | acidification; respiratory inorganics; eutrophication | Acidification; Particulate matter; Eutrophication, marine; Eutrophication, freshwater; Eutrophication, terrestrial |
+| Factor 10 | toxicity | Ecotoxicity, freshwater; Human toxicity, cancer; Human toxicity, non-cancer |
+| No limit | not covered | Ionising radiation; Land use; Ozone depletion; Photochemical ozone formation; Resource use, minerals and metals; Water use |
 
 - In variant without wood credit, climate change is 8.8% higher than in the model: 5.144 instead of 4.729 kg CO2 eq.
 - In variant without wood credit, Electricity stays the main contributor to climate change.
-- In variant without wood credit, 5 of the 16 impact categories change by more than 10%: land use (+33.7%); eutrophication, terrestrial (+14.9%); particulate matter (+13.4%); acidification (+11.4%); and eutrophication, marine (+11.1%).
+- In variant without wood credit, no impact category differs from the model by more than the limit.
 - In variant without wood credit, the list of most relevant categories loses acidification.
 
 Change of every impact category in each model variant, compared with the model. Blue is lower, red is higher.
@@ -222,7 +231,7 @@ Change of every impact category in each model variant, compared with the model. 
 
 ## Comparison of impact assessment methods
 
-The share of Steel depends on the method: it is 31.8% of resource use, minerals and metals in this method, but 64.0% of mineral resource scarcity in the other one.
+Of the paired categories, the share of Steel differs most in resource use, minerals and metals. The share of Steel is 31.8% of resource use, minerals and metals in this method and 64.0% of mineral resource scarcity in the other one.
 
 *Chart in report.pdf, report.docx and report.html: Share of Steel in two methods.*
 
@@ -249,13 +258,13 @@ The paired indicators cover the same topic but are not identical, so a differenc
 
 ## Interpretation
 
-The first parts are written by fixed rules from the results (ISO 14044:2006, 4.5.3 and 4.5.4; Commission Recommendation (EU) 2021/2279, Annex I, sections 6.2 and 6.4). The 10% used below is the test value of this report, not a limit from a standard.
+The first parts are written by fixed rules from the results (ISO 14044:2006, 4.5.3 and 4.5.4; Commission Recommendation (EU) 2021/2279, Annex I, sections 6.2 and 6.4). The 10% change used below is the test change of this report, not a limit from a standard.
 
 ### How solid the main findings are
 
 - Electricity stays the main contributor to climate change unless it falls by more than 24.6% or Acrylic varnish rises by more than 32.6%. The data of Electricity are rated excellent (DQR 1.25), those of Acrylic varnish fair (DQR 3.25).
 - In land use, credits offset part of the burdens: a change of 10% in Sawnwood changes the result by 11.0%.
-- The list of most relevant categories ends with acidification: the categories before it give 79.7% of the single score, less than 80%. Eutrophication, freshwater, the next category, would take its place if its weighted result were 13.9% higher.
+- The list of most relevant categories ends with acidification: the categories before it give 79.7% of the single score, less than 80%. Eutrophication, freshwater, the next category, would take its place if its weighted result were 13.9% higher. The user of the PEF method may add categories to this list, but may not remove any (Annex I, 6.3.1).
 - Electricity stays the main contributor to climate change in the model variant.
 
 ### Completeness and consistency
@@ -265,7 +274,7 @@ The first parts are written by fixed rules from the results (ISO 14044:2006, 4.5
 
 ### Conclusions and limits
 
-- A change in Electricity, Acrylic varnish or Heat has the largest effect on climate change: together they give 60.1% of it.
+- Electricity, Acrylic varnish, Heat, Corrugated board box, Steel and Sawnwood together give more than 80% of climate change: 84.3% of the sum of absolute values (Annex I, 6.3.3).
 - Improving Acrylic varnish, Steel or Sawnwood acts on 6 of the 7 most relevant categories each.
 - Of the scenarios, Both changes lowers climate change the most, by 23.0%.
 - No scenario lowers one impact category and raises another.
@@ -276,19 +285,19 @@ The rules find no further limit of this study in its inputs. The general limits 
 
 Written by lca-report-pipeline.
 
-**Why is Electricity the main contributor to climate change?**
+**Why is Electricity the main contributor to climate change? [Annex I, 6.4 (a)]**
 
 The kilns that dry the wood and the machines that cut it run on electricity from the Italian grid, which still depends on natural gas.
 
-**Does the model include every process that the goal and scope need? What is left out, and why?**
+**Does the model include every process that the goal and scope need? What is left out, and why? [ISO 14044:2006, 4.5.3.2; Annex I, 6.2 (a)]**
 
 The model leaves out the buildings and machines of the plant, and the use of the chair, which needs no energy. The end of life is modelled only as a credit for the wood residues.
 
-**Which data are least certain, and could better data change the conclusions?**
+**Which data are least certain, and could better data change the conclusions? [ISO 14044:2006, 4.5.3.3; Annex I, 6.2 (b) and 6.4 (c)]**
 
 The varnish has the weakest data, and its share is large in several impact categories. Data from the supplier would make the results more reliable.
 
-**What do you recommend, to whom, and is it feasible?**
+**What do you recommend, to whom, and is it feasible? [ISO 14044:2006, 4.5.4; Annex I, 6.4 (c)]**
 
 The plant should buy electricity from renewable sources or produce it on site, and test a water-based varnish with its supplier. Both changes are feasible for a small plant.
 
@@ -437,15 +446,6 @@ Results by group.
 | Water use | Packaging | 0.25 m3 depriv. | 23.1% |
 | Water use | Transport | 0.03 m3 depriv. | 2.8% |
 
-### Categories driven by the same processes
-
-Categories with similar contributors move together when a process changes. Grouped by their contribution profiles (cosine distance, average linkage), the categories form 2 groups, with a silhouette score of 0.49. Other numbers of groups score almost the same (3), so the grouping is not clear-cut.
-
-| Categories | Main drivers |
-|---|---|
-| Acidification; Climate change; Ecotoxicity, freshwater; Particulate matter; Eutrophication, marine; Eutrophication, freshwater; Eutrophication, terrestrial; Human toxicity, cancer; Human toxicity, non-cancer; Ionising radiation; Ozone depletion; Photochemical ozone formation; Resource use, fossils; Resource use, minerals and metals; Water use | Acrylic varnish; Electricity |
-| Land use | Sawnwood; Wood residues |
-
 ### Full process names
 
 Direct emissions are the emissions and resource use entered in the analysed process itself.
@@ -468,6 +468,7 @@ Direct emissions are the emissions and resource use entered in the analysed proc
 - The effect of +10% and the scenarios assume that results scale linearly with each process, as in process LCA. New processes and changed background data are not modelled.
 - The results have no uncertainty range, so small differences should not be read as meaningful.
 - All sentences in this report are written by fixed rules from the results, except the part “The author's interpretation”.
+- The impact categories of the two methods are paired by name, not by a published table: Climate change with Global warming; Ozone depletion with Stratospheric ozone depletion; Ionising radiation with Ionizing radiation; Photochemical ozone formation with Ozone formation, Human health; Particulate matter with Fine particulate matter formation; Acidification with Terrestrial acidification; Eutrophication, freshwater with Freshwater eutrophication; Ecotoxicity, freshwater with Freshwater ecotoxicity; Human toxicity, cancer with Human carcinogenic toxicity; Human toxicity, non-cancer with Human non-carcinogenic toxicity; Land use; Water use with Water consumption; Resource use, fossils with Fossil resource scarcity; and Resource use, minerals and metals with Mineral resource scarcity. Other pairs can be given in a CSV file with the columns category_a, category_b (--mapping).
 
 These rows of the export are parts of a main category. They are left out of the tables and charts, so that each impact counts once: Climate change - Biogenic; Climate change - Fossil; Climate change - Land use and LU change.
 
@@ -487,4 +488,4 @@ These rows of the export are parts of a main category. They are left out of the 
 | Scenarios | scenarios.csv (SHA256 327f4847e29357ce1efae7d7e08d19d290547b444f3b571e03906821fa12a651) |
 | Model variant | without_wood_credit.xlsx (SHA256 5774f20f4deaae71ecf17831a605bb7d16bee6eaff36ad31eeb31bfcdcd31fe4) |
 | Answers to the questions | answers.csv (SHA256 7c62c57ec0892bea636be186aa3ec479c4c39393f340ffa825ba54e7706d9e76) |
-| Report made with | lcareport 0.5.0 |
+| Report made with | lcareport 0.6.0 |

@@ -49,7 +49,8 @@ as CSV, so you do not need to calculate them again.
 
 **Your interpretation.** Under the report, the page shows five questions that only you can answer,
 for example "Why is Electricity the main contributor to climate change?" and "What do you recommend,
-to whom, and is it feasible?". Write your answers and click **Update the report**. They appear in
+to whom, and is it feasible?". Each question names the clause of ISO 14044 or of the PEF method
+that it comes from. Write your answers and click **Update the report**. They appear in
 the report under "The author's interpretation", with your name. A question without an answer is
 left out. If an answer has a number that is not in the results, the page lists it: this is fine for
 a number from another study, but check the others.
@@ -67,16 +68,19 @@ texts, choices and answers and the names of the processes, but no result values.
 - **Contributions in all impact categories:** one bar for each category, divided by process.
 - **PEF hotspots:** the categories that together reach 80% of the single score, and the
   processes behind them.
-- **Model variants:** how much each result changes with another modelling choice.
+- **Model variants:** how much each result changes with another modelling choice, and which changes
+  are more than the published limit for their impact category.
 - **Interpretation:** how solid the main findings are, what the completeness and consistency checks
-  found, the conclusions that follow from the numbers, and the limits of the study. The rules
-  compare with the change that the report tests (10%, the column "Effect of +10%"); this is a test
-  value, not a limit from a standard. Then your answers, if you wrote them.
+  found, the conclusions that follow from the numbers, and the limits of the study. A difference
+  between two products counts when it is more than the published limit for its impact category
+  (Humbert et al. 2009), for example 10% for climate change and 30% for acidification; the report
+  shows the table of limits. Categories without a limit are not judged. Then your answers, if you
+  wrote them.
 - **Annex:** all numbers, the full process names, the method notes and the limits.
 
 Fixed rules write all sentences from your results, except your answers; no language model is used.
-The rules cannot know why a process is large, how the results compare with other studies, or what
-to recommend. The questions leave these to you.
+The rules cannot know why a process is large, whether the results answer the questions of your
+goal, or what to recommend. The questions leave these to you.
 
 ## 4. Check a text
 

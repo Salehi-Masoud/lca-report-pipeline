@@ -1,14 +1,10 @@
-"""Comparison exports, several exports, EF 3.1 weighting, short names and the clustering."""
+"""Comparison exports, several exports, EF 3.1 weighting and short names."""
 import os
 import tempfile
 import unittest
 
-import numpy as np
-import pandas as pd
-
 from lcareport import ef31
 from lcareport.combine import combine
-from lcareport.ml import average_linkage_labels, cluster_categories
 from lcareport.names import analysed_amount, clean_product, short_names, unique
 from lcareport.products import products_from_exports, read_products
 from lcareport.reader import ProductComparison, inspect_export, read_export
@@ -185,30 +181,6 @@ class NameTests(unittest.TestCase):
         self.assertEqual(analysed_amount(text), "1 ton")
         self.assertEqual(clean_product("Chair A"), "Chair A")
         self.assertEqual(analysed_amount("Chair A"), "")
-
-
-class ClusteringTests(unittest.TestCase):
-    def test_the_same_groups_as_scipy(self):
-        try:
-            from scipy.cluster.hierarchy import fcluster, linkage
-            from scipy.spatial.distance import pdist, squareform
-        except ImportError:
-            self.skipTest("scipy is only needed for this test")
-        rng = np.random.default_rng(3)
-        for n in (3, 7, 16, 22):
-            x = rng.random((n, 9)) ** 4
-            condensed = pdist(x, metric="cosine")
-            tree = linkage(condensed, method="average")
-            for k in range(2, n):
-                ours = average_linkage_labels(squareform(condensed), k)
-                theirs = fcluster(tree, k, criterion="maxclust")
-                self.assertEqual(len(set(zip(ours, theirs))), k, (n, k))
-
-    def test_a_category_without_contributions_does_not_break_it(self):
-        sh = pd.DataFrame([[1.0, 0.0], [0.0, 1.0], [np.nan, np.nan], [0.9, 0.1]], index=list("abcd"),
-                          columns=["P1", "P2"])
-        labels = cluster_categories(sh).labels
-        self.assertEqual(labels["a"], labels["d"])
 
 
 if __name__ == "__main__":

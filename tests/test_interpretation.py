@@ -77,7 +77,7 @@ class ChairTests(unittest.TestCase):
         # Electricity 1.175 and Acrylic varnish 0.886 kg CO2 eq:
         # (1.175 - 0.886) / 1.175 = 24.6%; (1.175 - 0.886) / 0.886 = 32.6%
         main = self.facts["interpretation"]["main"]
-        self.assertEqual((main["fall_pct"], main["rise_pct"], main["close"]), (24.6, 32.6, False))
+        self.assertEqual((main["fall_pct"], main["rise_pct"]), (24.6, 32.6))
         self.assertIn("Electricity stays the main contributor to climate change unless it falls by more than "
                       "24.6% or Acrylic varnish rises by more than 32.6%. The data of Electricity are rated "
                       "excellent (DQR 1.25), those of Acrylic varnish fair (DQR 3.25).", self.said["solid"])
@@ -90,10 +90,11 @@ class ChairTests(unittest.TestCase):
     def test_the_end_of_the_list_of_most_relevant_categories(self):
         # the first six categories give 79.7%; acidification 0.0206408 / freshwater eutrophication 0.0181224 - 1
         end = self.facts["interpretation"]["pef_end"]
-        self.assertEqual((end["before_pct"], end["rise_pct"], end["close"]), (79.7, 13.9, False))
+        self.assertEqual((end["before_pct"], end["rise_pct"]), (79.7, 13.9))
         self.assertIn("The list of most relevant categories ends with acidification: the categories before it "
                       "give 79.7% of the single score, less than 80%. Eutrophication, freshwater, the next "
-                      "category, would take its place if its weighted result were 13.9% higher.",
+                      "category, would take its place if its weighted result were 13.9% higher. The user of the "
+                      "PEF method may add categories to this list, but may not remove any (Annex I, 6.3.1).",
                       self.said["solid"])
 
     def test_completeness_and_consistency(self):
@@ -104,10 +105,10 @@ class ChairTests(unittest.TestCase):
             "export settings that leave out processes or emissions and ecoinvent system models."])
 
     def test_conclusions(self):
-        # (1.175 + 0.886 + 0.7807) / 4.7291 = 60.1%; 43.6% with two processes is not more than half
+        # Annex I, 6.3.3 with absolute values: 4.6837 of 5.5591 = 84.3%
         self.assertEqual(self.said["conclusions"], [
-            "A change in Electricity, Acrylic varnish or Heat has the largest effect on climate change: together "
-            "they give 60.1% of it.",
+            "Electricity, Acrylic varnish, Heat, Corrugated board box, Steel and Sawnwood together give more than "
+            "80% of climate change: 84.3% of the sum of absolute values (Annex I, 6.3.3).",
             "Improving Acrylic varnish, Steel or Sawnwood acts on 6 of the 7 most relevant categories each.",
             "Of the scenarios, Both changes lowers climate change the most, by 23.0%.",
             "No scenario lowers one impact category and raises another."])
@@ -123,7 +124,8 @@ class ChairTests(unittest.TestCase):
             self.assertIn(part, self.text)
         self.assertLess(self.text.index("## Interpretation"), self.text.index("## Annex: tables"))
         self.assertGreater(self.text.index("## Interpretation"), self.text.index("## Comparison of impact"))
-        self.assertIn("The 10% used below is the test value of this report, not a limit from a standard.", self.text)
+        self.assertIn("The 10% change used below is the test change of this report, not a limit from a standard.",
+                      self.text)
         self.assertNotIn("The author's interpretation", self.text)
         self.assertEqual(unsupported_numbers(self.text, self.facts), [])
         self.assertEqual(unsupported_claims(self.text, self.facts), [])
@@ -131,11 +133,13 @@ class ChairTests(unittest.TestCase):
 
     def test_questions_for_the_author(self):
         self.assertEqual([q["question"] for q in interp.questions_of(self.facts)], [
-            "Why is Electricity the main contributor to climate change?",
-            "How do these results compare with other studies of similar products?",
-            "Does the model include every process that the goal and scope need? What is left out, and why?",
-            "Which data are least certain, and could better data change the conclusions?",
-            "What do you recommend, to whom, and is it feasible?"])
+            "Why is Electricity the main contributor to climate change? [Annex I, 6.4 (a)]",
+            "Do the results answer the questions set in the goal of the study? [Annex I, 6.4 (b)]",
+            "Does the model include every process that the goal and scope need? What is left out, and why? "
+            "[ISO 14044:2006, 4.5.3.2; Annex I, 6.2 (a)]",
+            "Which data are least certain, and could better data change the conclusions? "
+            "[ISO 14044:2006, 4.5.3.3; Annex I, 6.2 (b) and 6.4 (c)]",
+            "What do you recommend, to whom, and is it feasible? [ISO 14044:2006, 4.5.4; Annex I, 6.4 (c)]"])
 
 
 class ProductTests(unittest.TestCase):
@@ -156,19 +160,14 @@ class ProductTests(unittest.TestCase):
         self.assertIn("Wooden chair stays the lowest for climate change unless it rises by more than 28.4% or "
                       "Plywood chair falls by more than 22.1%.", self.said["solid"])
 
-    def test_categories_where_the_order_is_uncertain(self):
-        self.assertIn("In 3 of the 16 impact categories, the lowest product is less than 10% below the next one: "
-                      "particulate matter (3.9%); photochemical ozone formation (6.3%); and human toxicity, "
-                      "cancer (7.4%). In these categories, the order of the products is uncertain.",
-                      self.said["solid"])
-
     def test_conclusion_and_questions(self):
-        self.assertIn("Wooden chair has the lowest result in 15 of the 16 impact categories, in 12 of them by "
-                      "10% or more.", self.said["conclusions"])
+        self.assertIn("Wooden chair has the lowest result in 15 of the 16 impact categories, in 2 of them by more "
+                      "than the limit.", self.said["conclusions"])
         questions = [q["question"] for q in interp.questions_of(self.facts)]
         self.assertEqual(questions[:2], [
-            "Do the products have the same functional unit and comparable system boundaries?",
-            "Why does Wooden chair have the lowest result for climate change?"])
+            "Do the products have the same functional unit and comparable system boundaries? "
+            "[ISO 14044:2006, 4.2.3.7; Annex II, A.3.2]",
+            "Why does Wooden chair have the lowest result for climate change? [Annex I, 6.4 (a)]"])
 
     def test_the_section_passes_every_check(self):
         self.assertIn("## Interpretation", self.text)
@@ -184,24 +183,10 @@ class RuleTests(Case):
         self.assertIn("Direct emissions and Diesel give almost the same contribution to climate change, so either "
                       "can be called the main contributor.", self.text)
 
-    def test_a_close_order_is_called_uncertain(self):
-        # (100 - 95) / 100 = 5.0%, less than the 10% tested
-        self.go(self.export([("Climate change", "kg CO2 eq", 205.0, [100.0, 95.0, 10.0])]))
-        self.assertIn("Direct emissions stay the main contributor to climate change unless they fall by more "
-                      "than 5.0% or Diesel rises by more than 5.3%. This is less than the 10% tested in this "
-                      "report, so the order of these two processes is uncertain.", self.text)
-
     def test_names_with_commas_are_kept_apart(self):
         self.assertEqual(interp._either(["Transport, car, petrol", "Transport, car, diesel"]),
                          "Transport, car, petrol; or Transport, car, diesel")
         self.assertEqual(interp._either(["Electricity", "Acrylic varnish", "Heat"]), "Electricity, Acrylic varnish or Heat")
-
-    def test_the_test_value_follows_the_change_of_the_report(self):
-        self.go(self.export([("Climate change", "kg CO2 eq", 205.0, [100.0, 95.0, 10.0])]), change=0.04)
-        self.assertNotIn("order of these two processes is uncertain", self.text)
-        self.assertIn("Direct emissions stay the main contributor to climate change unless they fall by more "
-                      "than 5.0% or Diesel rises by more than 5.3%.", self.text)
-        self.assertIn("The 4% used below is the test value", self.text)
 
     def test_one_positive_process_gives_no_order(self):
         self.go(self.export([("Climate change", "kg CO2 eq", 80.0, [100.0, -20.0, 0.0])]))
@@ -256,17 +241,6 @@ class RuleTests(Case):
                       "between categories.", self.text)
         self.assertIn("Of the scenarios, Less diesel lowers climate change the most, by 15.0%.", self.text)
 
-    def test_one_process_with_more_than_half(self):
-        self.go(self.export([("Climate change", "kg CO2 eq", 100.0, [70.0, 20.0, 10.0])]))
-        self.assertIn("A change in Direct emissions has the largest effect on climate change: they give 70.0% of it.",
-                      self.text)
-
-    def test_a_result_spread_over_many_processes(self):
-        names = tuple(f"Process {i}" for i in range(10))
-        self.go(self.export([("Climate change", "kg CO2 eq", 100.0, [10.0] * 10)], processes=names))
-        self.assertIn("Climate change is spread over many processes: the 4 largest give 40.0% of it together.",
-                      self.text)
-
     def test_limits_without_scope_quality_or_second_method(self):
         self.go(self.export([("Climate change", "kg CO2 eq", 100.0, [60.0, 30.0, 10.0])]))
         for limit in ("The data quality of the processes is not rated, so the report cannot say how reliable the "
@@ -284,8 +258,8 @@ class ProductRuleTests(Case):
         self.go(self.compare([("Climate change", "kg CO2 eq", [10.0, 20.0]), ("Water use", "m3", [-1.0, 2.0])]))
         self.assertIn("In 1 category, the results are zero or negative and are not compared in percent: water use.",
                       self.text)
-        self.assertIn("In every other impact category, the lowest product is at least 10% below the next one.",
-                      self.text)
+        self.assertIn("In every other impact category with a limit, the difference between the lowest product and "
+                      "the next one is more than the limit.", self.text)
 
     def test_weighting_in_a_comparison(self):
         self.go(self.compare([("Total", "Pt", [10.0, 20.0]), ("Climate change", "Pt", [5.0, 9.0])],
@@ -307,9 +281,10 @@ class AnswerTests(Case):
                 answers={1: "The machines run on diesel.\n\nThe second paragraph.", "3": "", 5: "Use less diesel."})
         part = self.text[self.text.index("### The author's interpretation"):]
         self.assertIn("Written by A. Author.", part)
-        self.assertIn("**Why are Direct emissions the main contributor to climate change?**\n\nThe machines run on "
-                      "diesel.\n\nThe second paragraph.", part)
-        self.assertIn("**What do you recommend, to whom, and is it feasible?**\n\nUse less diesel.", part)
+        self.assertIn("**Why are Direct emissions the main contributor to climate change? [Annex I, 6.4 (a)]**\n\n"
+                      "The machines run on diesel.\n\nThe second paragraph.", part)
+        self.assertIn("**What do you recommend, to whom, and is it feasible? [ISO 14044:2006, 4.5.4; Annex I, "
+                      "6.4 (c)]**\n\nUse less diesel.", part)
         self.assertNotIn("What is left out", part)
         self.assertIn("except the part “The author's interpretation”", self.text)
 
@@ -318,7 +293,8 @@ class AnswerTests(Case):
         with open(path, "w", encoding="utf-8", newline="") as f:
             csv.writer(f).writerows([["question", "answer"], ["2", "Close to other studies."]])
         self.go(self.export(self.ROWS), answers=path)
-        self.assertIn("**How do these results compare with other studies of similar products?**", self.text)
+        self.assertIn("**Do the results answer the questions set in the goal of the study? [Annex I, 6.4 (b)]**",
+                      self.text)
         self.assertIn("Written by the author.", self.text)
 
     def test_a_question_that_does_not_exist(self):
@@ -355,7 +331,7 @@ class AnswerTests(Case):
         self.assertIn("Use less diesel.", self.text)
         self.assertEqual(facts["provenance"]["settings_changes"], [
             'The question "Why is Heat the main contributor to climate change?" is now "Why are Direct emissions '
-            'the main contributor to climate change?". Check your answer.'])
+            'the main contributor to climate change? [Annex I, 6.4 (a)]". Check your answer.'])
 
     def test_a_settings_file_of_version_0_4_0_has_no_answers(self):
         self.assertEqual(read_settings('{"lcareport_settings": 1, "title": "T"}')["answers"], {})
@@ -387,8 +363,8 @@ class VariantTests(Case):
                       "of 100 kg CO2 eq.", self.text)
         self.assertIn("In variant mass allocation, Direct emissions stay the main contributor to climate change.",
                       self.text)
-        self.assertIn("In variant mass allocation, 1 of the 3 impact categories changes by more than 10%: climate "
-                      "change (+12.0%).", self.text)
+        self.assertIn("In variant mass allocation, 1 of the 3 impact categories differs from the model by more than "
+                      "the limit: climate change (+12.0%).", self.text)
         self.assertIn("| Climate change | mass allocation | +12.0% |", self.text)
         self.assertIn("Direct emissions stay the main contributor to climate change in the model variant.",
                       self.text)
@@ -454,7 +430,8 @@ class CommandTests(Case):
         with open(os.path.join(out, "questions.csv"), encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
         self.assertEqual([r["question"] for r in rows], ["1", "2", "3", "4", "5"])
-        self.assertEqual(rows[0]["text"], "Why are Direct emissions the main contributor to climate change?")
+        self.assertEqual(rows[0]["text"], "Why are Direct emissions the main contributor to climate change? "
+                                          "[Annex I, 6.4 (a)]")
         self.assertEqual({r["answer"] for r in rows}, {""})
         rows[0]["answer"] = "The machines run on diesel."
         answers = self.path("answers.csv")

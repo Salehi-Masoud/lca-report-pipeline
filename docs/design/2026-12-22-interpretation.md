@@ -4,6 +4,10 @@ Approved by Masoud Salehi on 22 December 2026, together with model variants and 
 comparisons of products, and built in version 0.5.0. The text below describes what was built.
 Where the build differs from the first draft, it says so.
 
+Changed after 0.5.0: the rules that compared with the test value (S1 and S3 "close", S5, K1, K5)
+and the first general question have no published source, so they were replaced. See
+[2026-12-22-sources-review.md](2026-12-22-sources-review.md).
+
 ## Why
 
 The report says what the results are. The interpretation phase of an LCA (ISO 14044:2006, 4.5;
