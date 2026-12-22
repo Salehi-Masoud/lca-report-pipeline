@@ -5,9 +5,12 @@ PDF file and render_docx.py as a Word file. All formats have the same content.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
 from . import findings as say
+from . import interpretation as interp
+from . import variants as model_variants
 from .findings import low, main_category
 
 BLUE, RED, GREY, PALE = "#257de0", "#ec4647", "#8a8a8a", "#a9c9ef"
@@ -24,7 +27,7 @@ class Heading:
 @dataclass
 class Paragraph:
     text: str
-    style: str = ""                    # "", "note" or "warning"
+    style: str = ""                    # "", "note", "warning" or "question"
 
 
 @dataclass
@@ -50,6 +53,7 @@ class Table:
     right: tuple = ()                  # columns with numbers
     shade: tuple = ()                  # columns shaded by the sign and size of their number
     merge: bool = False                # show a first cell that repeats only once
+    series: str = "Scenario"           # for Markdown: what the shaded columns are
     plain: "Table | None" = None       # for Markdown: every row names what its numbers belong to
 
 
@@ -123,12 +127,7 @@ def _scope(facts: dict) -> list:
 
 def missing_scope(facts: dict) -> str | None:
     """A hint for the author, outside the report: what the export cannot give."""
-    rows = facts["report"].get("scope") or []
-    given = " ".join(label.lower() for label, _ in rows)
-    if rows and not given:
-        return None                                        # a free text: nothing is known about it
-    missing = [s for s in ("goal", "functional unit", "system boundary", "data sources")
-               if s.split()[0] not in given]
+    missing = interp.scope_gaps(facts)
     if not missing:
         return None
     return (f"The report has no {say.listed(missing).replace(' and ', ' or ')}. The export does not hold "
@@ -138,6 +137,61 @@ def missing_scope(facts: dict) -> str | None:
 def _warnings(facts: dict) -> list:
     found = facts["warnings"] + facts.get("pef", {}).get("warnings", [])
     return [Paragraph(w, "warning") for w in found]
+
+
+def _interpretation(f: dict) -> list:
+    """The evaluation and the conclusions by fixed rules, and the answers of the author."""
+    if "interpretation" not in f:
+        return []
+    said, sources = interp.sentences(f), f["interpretation"]["sources"]
+    out = [Heading("Interpretation"),
+           Paragraph(f"The first parts are written by fixed rules from the results ({sources['iso']}; "
+                     f"{sources['pef']}). The {f['interpretation']['test_pct']:g}% used below is the test value of "
+                     "this report, not a limit from a standard.", "note")]
+    if said["solid"]:
+        out += [Heading("How solid the main findings are", 3), Bullets(said["solid"])]
+    out += [Heading("Completeness and consistency", 3), Bullets(said["checks"])]
+    out += [Heading("Conclusions and limits", 3)] + ([Bullets(said["conclusions"])] if said["conclusions"] else [])
+    if said["limits"]:
+        out += [Paragraph("Limits of this study:"), Bullets(said["limits"])]
+    else:
+        out.append(Paragraph("The rules find no further limit of this study in its inputs. The general limits are "
+                             "in “Method notes and limits”."))
+    answers = f["report"].get("answers") or []
+    if answers:
+        author = f["report"].get("author") or "the author"
+        out += [Heading("The author's interpretation", 3), Paragraph(f"Written by {author}.", "note")]
+        for a in answers:
+            out.append(Paragraph(a["question"], "question"))
+            out += [Paragraph(" ".join(part.split())) for part in re.split(r"\n\s*\n", a["answer"]) if part.strip()]
+    return out
+
+
+def _variants(f: dict) -> list:
+    variants = f.get("variants") or []
+    if not variants:
+        return []
+    out = [Heading("Model variants"),
+           Paragraph("Each model variant is the same model with another modelling choice, calculated and exported "
+                     "from SimaPro. It shows how much the results depend on that choice."),
+           Bullets([b for v in variants for b in model_variants.bullets(f, v)])]
+    n = len(variants)
+    if n <= 5:
+        rows = [[r["category"]] + [_change(v["results"][i]["change_pct"]) for v in variants]
+                for i, r in enumerate(f["results"])]
+        out.append(Table(["Impact category"] + [v["variant"] for v in variants], rows,
+                         "Change of every impact category in each model variant, compared with the model. Blue is "
+                         "lower, red is higher.", right=tuple(range(1, n + 1)), shade=tuple(range(1, n + 1)),
+                         series="Variant"))
+    return out
+
+
+def _made_by_rules(facts: dict) -> str:
+    if facts["report"].get("answers"):
+        return ("All sentences in this report are written by fixed rules from the results, except the part “The "
+                "author's interpretation”.")
+    return ("All sentences in this report are written by fixed rules from the results. The interpretation for the "
+            "decision at hand is the task of the author.")
 
 
 def _back(facts: dict, limits: list) -> list:
@@ -184,8 +238,8 @@ def _contributions(f: dict) -> list:
         out.append(Paragraph("Some contributions are negative (credits). They are drawn to the left, and "
                              "each bar shows the shares of the sum of absolute values, as the PEF method "
                              "asks."))
-    out += _pef(f, name) + _groups(f) + _scenarios(f, main, name) + _comparison(f, name)
-    out += _annex(f, name)
+    out += _pef(f, name) + _groups(f) + _scenarios(f, main, name) + _variants(f) + _comparison(f, name)
+    out += _interpretation(f) + _annex(f, name)
     change = f["sensitivity"]["change_pct"]
     return out + _back(f, [
         "The shares describe this model only. They depend on the level of detail of the export: each "
@@ -194,8 +248,7 @@ def _contributions(f: dict) -> list:
         "process, as in process LCA. New processes and changed background data are not modelled.",
         "The results have no uncertainty range, so small differences should not be read as "
         "meaningful.",
-        "All sentences in this report are written by fixed rules from the results. The interpretation "
-        "for the decision at hand is the task of the author."])
+        _made_by_rules(f)])
 
 
 def _shares(rows: list, key: str) -> dict:
@@ -505,7 +558,7 @@ def _products(f: dict) -> list:
                       [Series(n, [cell[(c, n)]["relative_pct"] or 0 for c in categories], SERIES[i])
                        for i, n in enumerate(names)], "%",
                       caption="Result of each product in % of the highest product, by impact category.")]
-    out += [Heading("Annex: tables"),
+    out += _interpretation(f) + [Heading("Annex: tables"),
             Table(["Category", "Product", "Result", "Of the highest"],
                   [[r["category"], r["product"], f"{r['amount']} {r['unit']}", _pct(r["relative_pct"])]
                    for r in rows], "Results of all products.", right=(2, 3), merge=True)]
@@ -515,4 +568,5 @@ def _products(f: dict) -> list:
         "The results have no uncertainty range, so small differences should not be read as "
         "meaningful.",
         "A comparative claim for the public needs a critical review by a panel (ISO 14044:2006).",
-        "All sentences in this report are written by fixed rules from the results."])
+        "All sentences in this report are written by fixed rules from the results"
+        + (", except the part “The author's interpretation”." if f["report"].get("answers") else ".")])

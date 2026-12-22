@@ -81,6 +81,7 @@ select { width: auto; max-width: 100%; }
 
 .error { background: #fff1f1; border: 1px solid #e3a3a3; border-radius: 8px; padding: 10px 14px; margin: 16px 0; max-width: none; white-space: pre-wrap; }
 .notes { padding-left: 20px; }
+.questions label { display: block; font-weight: 550; margin-bottom: 16px; }
 .notes:empty { display: none; }
 .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
 #saved:empty { display: none; }

@@ -20,6 +20,7 @@ site/
 !examples/chair.xlsx
 !examples/chair_*.xlsx
 !examples/chairs_compared.xlsx
+!examples/without_wood_credit.xlsx
 !examples/output/report.pdf
 !examples/output/report.docx
 !examples/output/report.html

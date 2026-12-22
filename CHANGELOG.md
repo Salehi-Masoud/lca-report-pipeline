@@ -1,5 +1,38 @@
 # Changes
 
+## 0.5.0
+
+New:
+
+- An Interpretation section, near the end of the report. Fixed rules write it from the results,
+  following ISO 14044:2006, 4.5.3 and 4.5.4, and the PEF method, Annex I, sections 6.2 and 6.4:
+  - How solid the main findings are: how much the main contributor to climate change must change to
+    lose its place, credits that make a result sensitive, how close the end of the list of most
+    relevant categories is, and for products, where the order of the products is uncertain. The
+    rules compare with the change that the report already tests (`--change`, 10%), and the report
+    says that this is not a limit from a standard.
+  - Completeness and consistency: categories with a result of zero, processes without results,
+    export settings that leave out processes or emissions, more than one ecoinvent system model, and
+    most relevant processes with weak data.
+  - Conclusions and limits: where a change acts most, which processes act on most of the most
+    relevant categories, the best scenario, trade-offs between categories, and what the inputs of
+    the report do not cover. For products, the ISO 14044 rules on weighting and on the set of impact
+    categories in a comparison disclosed to the public.
+  - Five questions for the author, such as why the main contributor is so large and what is
+    recommended. The answers go into the report under "The author's interpretation", with the name
+    of the author. Numbers in the answers that are not in the results are listed for the author.
+- Model variants: exports of the same model with another modelling choice, such as another
+  allocation. The report shows the change of every category, whether the main contributor stays,
+  and for EF 3.1 whether the most relevant categories change. `--variant` on the command line,
+  "Same model, other modelling choice" on the web page.
+- `questions.csv` in the output folder, and `--answers` to give the answers. On the web page, the
+  questions appear under the report, and "Save settings" keeps the answers.
+- `variants.csv` with the change of every category in each variant.
+
+Fixed:
+
+- The claim check now finds a name that holds a date, such as "Plant 2026-11-24".
+
 ## 0.4.0
 
 New:

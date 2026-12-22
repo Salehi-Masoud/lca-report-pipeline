@@ -343,6 +343,8 @@ def write_docx(facts: dict, path) -> None:
         elif isinstance(b, doc.Paragraph):
             if b.style == "warning":
                 body.append(_p(_run("Check: ", "<w:b/>") + _run(b.text), "Warning"))
+            elif b.style == "question":
+                body.append(_p(_run(b.text, "<w:b/>"), "", "<w:keepNext/>"))
             else:
                 body.append(_p(_run(b.text), "Note" if b.style == "note" else "",
                                "<w:keepNext/>" if isinstance(following, (doc.Chart, doc.Table)) else ""))

@@ -11,6 +11,7 @@ import json
 import os
 import zipfile
 
+from . import interpretation as interp
 from .combine import combine
 from .contrib import abs_shares, shares
 from .document import missing_scope
@@ -125,18 +126,27 @@ def create(options: str, folder: str) -> dict:
     """Write the report into `folder`. options: results [paths], weighting, method (paths or
     null), mode "add" or "products", title, author, scope {label: text}, groups {process: group},
     scenarios {name: {process: change in %}}, stages {process: stage}, quality {process: {"TeR": 1, ...}},
-    force."""
+    variants [paths], answers {number: {"question": ..., "answer": ...}}, force.
+
+    questions: the questions of the interpretation, with the answers in the report."""
     o = json.loads(options)
+    given = o.get("answers") or {}
     facts = run(o["results"], folder, weighting=o.get("weighting"), compare=o.get("method"),
                 products=o.get("mode") == "products", groups=o.get("groups") or None,
                 scenarios=o.get("scenarios") or None, stages=o.get("stages") or None,
                 quality=o.get("quality") or None, force=bool(o.get("force")),
+                variants=o.get("variants") or None, answers=given or None,
                 report={k: o.get(k) for k in ("title", "author", "scope", "created")}, pdf=False)
     with open(os.path.join(folder, "report.html"), encoding="utf-8") as f:
         page = f.read()
     hint = missing_scope(facts)
-    return {"html": page, "kind": facts["kind"], "notes": facts["notes"] + ([hint] if hint else []),
-            "warnings": facts["warnings"] + facts.get("pef", {}).get("warnings", [])}
+    asked = interp.questions_of(facts)
+    answered = {a["number"]: a["answer"] for a in facts["report"].get("answers") or []}
+    about_answers = interp.changed_questions(given, asked) + (interp.answer_notes(facts) if answered else [])
+    return {"html": page, "kind": facts["kind"],
+            "notes": facts["notes"] + ([hint] if hint else []) + about_answers,
+            "warnings": facts["warnings"] + facts.get("pef", {}).get("warnings", []),
+            "questions": [{**q, "answer": answered.get(q["number"], "")} for q in asked]}
 
 
 @_answer

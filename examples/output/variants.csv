@@ -1,0 +1,17 @@
+variant,category,unit,result,change_pct
+without wood credit,Acidification,mol H+ eq,0.0206,11.4
+without wood credit,Climate change,kg CO2 eq,5.1441,8.8
+without wood credit,"Ecotoxicity, freshwater",CTUe,39.3,5.9
+without wood credit,Particulate matter,disease inc.,2.71e-07,13.4
+without wood credit,"Eutrophication, marine",kg N eq,0.005,11.1
+without wood credit,"Eutrophication, freshwater",kg P eq,0.00108,3.8
+without wood credit,"Eutrophication, terrestrial",mol N eq,0.0477,14.9
+without wood credit,"Human toxicity, cancer",CTUh,4.6e-09,3.1
+without wood credit,"Human toxicity, non-cancer",CTUh,5.13e-08,7.3
+without wood credit,Ionising radiation,kBq U-235 eq,0.269,3.9
+without wood credit,Land use,Pt,377.1,33.7
+without wood credit,Ozone depletion,kg CFC11 eq,1.16e-07,4.5
+without wood credit,Photochemical ozone formation,kg NMVOC eq,0.0314,9.0
+without wood credit,"Resource use, fossils",MJ,75.3,6.8
+without wood credit,"Resource use, minerals and metals",kg Sb eq,3.08e-05,3.0
+without wood credit,Water use,m3 depriv.,1.13,4.6

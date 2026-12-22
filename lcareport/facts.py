@@ -33,6 +33,7 @@ SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(«\"'*-])")
 NUMERIC_STRING_KEYS = {"single_score", "total", "result", "amount", "weighted"}   # numbers as text
 PARSED_STRING_KEYS = {"warnings"}          # sentences whose numbers are facts
 SKIP_NUMBER_KEYS = {"rank"}                # positions in a list, not results
+SKIP_KEYS = {"answers"}                    # the author's own text: never support for a sentence
 
 PEF_SOURCE = "Commission Recommendation (EU) 2021/2279, Annex I, section 6.3"
 STAGE_SOURCE = "Annex I, Table 27 and section 6.3.5"
@@ -276,6 +277,8 @@ def _collect(obj, key="", facts=None, dates=None, names=None, units=None, unit="
     if isinstance(obj, dict):
         unit = obj.get("unit") if isinstance(obj.get("unit"), str) else unit
         for k, v in obj.items():
+            if k in SKIP_KEYS:
+                continue
             names.update([str(k), str(k).replace("_", " ")])
             _collect(v, str(k), facts, dates, names, units, unit)
     elif isinstance(obj, (list, tuple)):
@@ -441,9 +444,18 @@ def _claim_facts(facts: dict) -> tuple[list, list]:
             add([s["scenario"], ch["contributor"]], ch)
         for r in s["results"]:
             add([s["scenario"], r["category"]], r)
+    for v in facts.get("variants", []):
+        for r in v["results"]:
+            add([v["variant"], r["category"]], r)
+        if v["main"]:
+            add([v["variant"], v["main"]["category"], v["main"]["contributor"]], v["main"])
+        add([v["variant"]], {"changed_count": v["changed_count"]})
+    _interpretation_pairs(facts.get("interpretation") or {}, add)
 
     keep = {k: facts.get(k) for k in ("categories", "subindicators_count", "contributors", "sensitivity",
                                       "clusters", "warnings", "notes", "products_count")}
+    interpretation = facts.get("interpretation") or {}
+    keep["interpretation"] = {k: interpretation.get(k) for k in ("test_pct", "counts")}
     if pef:
         keep["pef"] = {k: pef.get(k) for k in (
             "category_threshold_pct", "minimum_categories", "process_threshold_pct",
@@ -453,6 +465,30 @@ def _claim_facts(facts: dict) -> tuple[list, list]:
     if climate:
         keep["threshold_pct"] = climate.get("threshold_pct")
     return pairs, _collect(keep)[0]
+
+
+def _interpretation_pairs(i: dict, add) -> None:
+    """The numbers of the Interpretation section, each with the names of its sentence."""
+    m = i.get("main")
+    if m and "fall_pct" in m:
+        add([m["category"], m["first"], m["second"]], {"fall_pct": m["fall_pct"], "rise_pct": m["rise_pct"]})
+    for c in i.get("credits", []):
+        add([c["category"], c["contributor"]], {"effect_pct": c["effect_pct"]})
+    e = i.get("pef_end")
+    if e:
+        add([e["last"]], {"before_pct": e["before_pct"]})
+        add([e["next"]], {"rise_pct": e["rise_pct"]})
+    w = i.get("where")
+    if w:
+        add([w["category"]] + ([] if w["spread"] else w["processes"]), {"together_pct": w["together_pct"]})
+    lw = i.get("lowest")
+    if lw and "rise_pct" in lw:
+        add([lw["category"], lw["lowest"], lw["next"]], {"rise_pct": lw["rise_pct"], "fall_pct": lw["fall_pct"]})
+    for c in i.get("close", []):
+        add([c["category"]], {"difference_pct": c["difference_pct"]})
+    c = i.get("product_conclusion")
+    if c:
+        add([c["product"]], {"clear_count": c["clear_count"]})
 
 
 def _aliases(entities, labels: dict | None = None) -> dict:
@@ -495,8 +531,8 @@ def unsupported_claims(text: str, facts: dict, strict: bool = False) -> list:
     bad = []
     for sentence in _sentences(_prepare(text)):
         bad += [(d, sentence) for d in DATE.findall(sentence) if d not in dates]
-        text_only = work = DATE.sub(" ", sentence)
-        mentioned = set()
+        text_only = DATE.sub(" ", sentence)
+        work, mentioned = sentence, set()               # a name may hold a date: "Plant 2026-11-24"
         for pattern, found in aliases:
             if pattern.search(work):
                 mentioned |= found

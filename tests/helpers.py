@@ -29,14 +29,15 @@ def ef_rows(scale=1.0):
     return [(c, u, scale * sum(v), [scale * x for x in v]) for c, u, v in EF_ROWS]
 
 
-def write_compare(path, rows, products=("Product A", "Product B"), method="Method X"):
+def write_compare(path, rows, products=("Product A", "Product B"), method="Method X",
+                  indicator="Characterization"):
     """A "Compare" export: products side by side, without a Total column."""
     wb = openpyxl.Workbook()
     ws = wb.active
     for r in (["SimaPro 10.2.0.2", None, "Date:", "2026-11-24"], ["Project", "Example project"], [],
               ["Calculation: ", "Compare"], ["Results: ", "Impact assessment"],
               ["Product 1: ", "1 p " + products[0]], ["Method: ", method],
-              ["Indicator: ", "Characterization"], [],
+              ["Indicator: ", indicator], [],
               ["Impact category", "Unit", *products]):
         ws.append(r)
     for category, unit, values in rows:

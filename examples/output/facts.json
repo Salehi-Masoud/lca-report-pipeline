@@ -21,6 +21,28 @@
         "Data sources",
         "All numbers are invented."
       ]
+    ],
+    "answers": [
+      {
+        "number": 1,
+        "question": "Why is Electricity the main contributor to climate change?",
+        "answer": "The kilns that dry the wood and the machines that cut it run on electricity from the Italian grid, which still depends on natural gas."
+      },
+      {
+        "number": 3,
+        "question": "Does the model include every process that the goal and scope need? What is left out, and why?",
+        "answer": "The model leaves out the buildings and machines of the plant, and the use of the chair, which needs no energy. The end of life is modelled only as a credit for the wood residues."
+      },
+      {
+        "number": 4,
+        "question": "Which data are least certain, and could better data change the conclusions?",
+        "answer": "The varnish has the weakest data, and its share is large in several impact categories. Data from the supplier would make the results more reliable."
+      },
+      {
+        "number": 5,
+        "question": "What do you recommend, to whom, and is it feasible?",
+        "answer": "The plant should buy electricity from renewable sources or produce it on site, and test a water-based varnish with its supplier. Both changes are feasible for a small plant."
+      }
     ]
   },
   "software": "SimaPro layout, invented example",
@@ -3731,7 +3753,7 @@
     }
   ],
   "provenance": {
-    "lcareport_version": "0.4.0",
+    "lcareport_version": "0.5.0",
     "files": [
       {
         "use": "Results file",
@@ -3762,7 +3784,238 @@
         "use": "Scenarios",
         "name": "scenarios.csv",
         "sha256": "327f4847e29357ce1efae7d7e08d19d290547b444f3b571e03906821fa12a651"
+      },
+      {
+        "use": "Model variant",
+        "name": "without_wood_credit.xlsx",
+        "sha256": "5774f20f4deaae71ecf17831a605bb7d16bee6eaff36ad31eeb31bfcdcd31fe4"
+      },
+      {
+        "use": "Answers to the questions",
+        "name": "answers.csv",
+        "sha256": "7c62c57ec0892bea636be186aa3ec479c4c39393f340ffa825ba54e7706d9e76"
       }
     ]
+  },
+  "variants": [
+    {
+      "variant": "without wood credit",
+      "results": [
+        {
+          "category": "Acidification",
+          "unit": "mol H+ eq",
+          "result": "0.0206",
+          "result_value": 0.0206,
+          "change_pct": 11.4
+        },
+        {
+          "category": "Climate change",
+          "unit": "kg CO2 eq",
+          "result": "5.144",
+          "result_value": 5.1441,
+          "change_pct": 8.8
+        },
+        {
+          "category": "Ecotoxicity, freshwater",
+          "unit": "CTUe",
+          "result": "39.3",
+          "result_value": 39.3,
+          "change_pct": 5.9
+        },
+        {
+          "category": "Particulate matter",
+          "unit": "disease inc.",
+          "result": "2.71 × 10⁻⁷",
+          "result_value": 2.71e-07,
+          "change_pct": 13.4
+        },
+        {
+          "category": "Eutrophication, marine",
+          "unit": "kg N eq",
+          "result": "0.005",
+          "result_value": 0.005,
+          "change_pct": 11.1
+        },
+        {
+          "category": "Eutrophication, freshwater",
+          "unit": "kg P eq",
+          "result": "0.00108",
+          "result_value": 0.00108,
+          "change_pct": 3.8
+        },
+        {
+          "category": "Eutrophication, terrestrial",
+          "unit": "mol N eq",
+          "result": "0.0477",
+          "result_value": 0.0477,
+          "change_pct": 14.9
+        },
+        {
+          "category": "Human toxicity, cancer",
+          "unit": "CTUh",
+          "result": "4.6 × 10⁻⁹",
+          "result_value": 4.6e-09,
+          "change_pct": 3.1
+        },
+        {
+          "category": "Human toxicity, non-cancer",
+          "unit": "CTUh",
+          "result": "5.13 × 10⁻⁸",
+          "result_value": 5.13e-08,
+          "change_pct": 7.3
+        },
+        {
+          "category": "Ionising radiation",
+          "unit": "kBq U-235 eq",
+          "result": "0.269",
+          "result_value": 0.269,
+          "change_pct": 3.9
+        },
+        {
+          "category": "Land use",
+          "unit": "Pt",
+          "result": "377.1",
+          "result_value": 377.1,
+          "change_pct": 33.7
+        },
+        {
+          "category": "Ozone depletion",
+          "unit": "kg CFC11 eq",
+          "result": "1.16 × 10⁻⁷",
+          "result_value": 1.16e-07,
+          "change_pct": 4.5
+        },
+        {
+          "category": "Photochemical ozone formation",
+          "unit": "kg NMVOC eq",
+          "result": "0.0314",
+          "result_value": 0.0314,
+          "change_pct": 9.0
+        },
+        {
+          "category": "Resource use, fossils",
+          "unit": "MJ",
+          "result": "75.3",
+          "result_value": 75.3,
+          "change_pct": 6.8
+        },
+        {
+          "category": "Resource use, minerals and metals",
+          "unit": "kg Sb eq",
+          "result": "3.08 × 10⁻⁵",
+          "result_value": 3.08e-05,
+          "change_pct": 3.0
+        },
+        {
+          "category": "Water use",
+          "unit": "m3 depriv.",
+          "result": "1.13",
+          "result_value": 1.13,
+          "change_pct": 4.6
+        }
+      ],
+      "main": {
+        "category": "Climate change",
+        "contributor": "Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",
+        "unit": "kg CO2 eq",
+        "amount": "1.175",
+        "amount_value": 1.175,
+        "share_pct": 22.8,
+        "of_what": ""
+      },
+      "same_main": true,
+      "changed_count": 5,
+      "relevant": {
+        "categories": [
+          "Climate change",
+          "Resource use, fossils",
+          "Particulate matter",
+          "Photochemical ozone formation",
+          "Resource use, minerals and metals",
+          "Land use"
+        ],
+        "added": [],
+        "left_out": [
+          "Acidification"
+        ]
+      }
+    }
+  ],
+  "interpretation": {
+    "test_pct": 10.0,
+    "sources": {
+      "iso": "ISO 14044:2006, 4.5.3 and 4.5.4",
+      "pef": "Commission Recommendation (EU) 2021/2279, Annex I, sections 6.2 and 6.4",
+      "comparisons": "ISO 14044:2006, 4.4.5"
+    },
+    "counts": {},
+    "main": {
+      "category": "Climate change",
+      "first": "Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",
+      "second": "Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",
+      "fall_pct": 24.6,
+      "rise_pct": 32.6,
+      "close": false
+    },
+    "credits": [
+      {
+        "category": "Land use",
+        "contributor": "Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U",
+        "effect_pct": 11.0,
+        "negative_total": false
+      }
+    ],
+    "cancel": [],
+    "pef_end": {
+      "last": "Acidification",
+      "before_pct": 79.7,
+      "next": "Eutrophication, freshwater",
+      "rise_pct": 13.9,
+      "close": false
+    },
+    "where": {
+      "category": "Climate change",
+      "processes": [
+        "Electricity, medium voltage {IT}| market for electricity, medium voltage | Cut-off, U",
+        "Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",
+        "Heat, natural gas {Europe without Switzerland}| market for heat | Cut-off, U"
+      ],
+      "together_pct": 60.1,
+      "spread": false,
+      "of_what": ""
+    },
+    "across": {
+      "processes": [
+        "Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U",
+        "Steel, low-alloyed {GLO}| market for steel, low-alloyed | Cut-off, U",
+        "Sawnwood, beech, kiln dried {RER}| market for sawnwood, beech | Cut-off, U"
+      ],
+      "count": 6,
+      "of": 7
+    },
+    "best_scenario": {
+      "scenario": "Both changes",
+      "category": "Climate change",
+      "change_pct": -23.0
+    },
+    "tradeoffs": [],
+    "scenarios_compared": 3,
+    "checks": {
+      "ran": [
+        "zero",
+        "settings",
+        "empty",
+        "models",
+        "quality"
+      ],
+      "zero_categories": [],
+      "empty_processes": [],
+      "excluded": [],
+      "system_models": {},
+      "weak_data": [
+        "Acrylic varnish, without water {RER}| market for acrylic varnish | Cut-off, U"
+      ]
+    },
+    "limits": []
   }
 }

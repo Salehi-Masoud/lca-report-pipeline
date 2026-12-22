@@ -14,9 +14,10 @@ sentence names the processes, categories or scenarios they are about:
 - "the most relevant category", "most relevant categories", "most relevant
   process", against the PEF results.
 
-Sentences with a negation (not, no, never, ...) are not checked, and neither
-are sentences that do not name what the claim is about. A person still reads
-the text.
+A sentence that names a model variant is checked against the results of that
+variant. Sentences with a negation (not, no, never, ...) are not checked, and
+neither are sentences that do not name what the claim is about. A person still
+reads the text.
 """
 from __future__ import annotations
 
@@ -78,15 +79,23 @@ class _Facts:
         self.share = {(t["category"], t["contributor"]): t.get("share_pct") for t in top}
         self.most_relevant = list(pef.get("most_relevant_categories", []))
         self.relevant_processes = {(p["category"], p["contributor"]) for p in pef.get("processes", [])}
+        variants = facts.get("variants", [])
         self.result = {(s["scenario"], r["category"]): r["change_pct"]
                        for s in scenarios for r in s["results"]}
+        self.result.update({(v["variant"], r["category"]): r["change_pct"] for v in variants for r in v["results"]})
+        self.variant_main = {(v["variant"], v["main"]["category"]): v["main"]["contributor"]
+                             for v in variants if v["main"]}
+        self.variant_relevant = {v["variant"]: v["relevant"]["categories"] for v in variants
+                                 if (v.get("relevant") or {}).get("categories") is not None}
+        self.variants = {v["variant"] for v in variants}
         self.categories = ({t["category"] for t in top}
                            | {c["category"] for c in pef.get("categories", [])}
                            | {c for _, c in self.result})
         self.contributors = ({t["contributor"] for t in top}
                              | {p["contributor"] for p in pef.get("processes", [])}
-                             | {ch["contributor"] for s in scenarios for ch in s["changes"]})
-        self.scenarios = {s["scenario"] for s in scenarios}
+                             | {ch["contributor"] for s in scenarios for ch in s["changes"]}
+                             | set(self.variant_main.values()))
+        self.scenarios = {s["scenario"] for s in scenarios} | self.variants
 
 
 def unsupported_wording(text: str, facts: dict) -> list:
@@ -106,13 +115,20 @@ def unsupported_wording(text: str, facts: dict) -> list:
         cats = sorted(mentioned & f.categories)
         who = mentioned & f.contributors
         scen = sorted(mentioned & f.scenarios)
+        variants = mentioned & f.variants
         if not mentioned or NEGATION.search(work):
             continue
 
         def flag(match, reason):
             bad.append((match.group(0), sentence, reason))
 
-        if who:
+        if who and variants:                     # only the main contributor of a variant is known
+            for m in FIRST.finditer(work):
+                for c in cats:
+                    expected = {f.variant_main[(v, c)] for v in variants if (v, c) in f.variant_main}
+                    if expected and not expected & who:
+                        flag(m, f"the largest contributor to {c} in this variant is {_names(expected)}")
+        elif who:
             for m in ONE_OF.finditer(work):
                 for c in cats:
                     if c in f.ranked and not who & f.ranked[c]:
@@ -153,7 +169,14 @@ def unsupported_wording(text: str, facts: dict) -> list:
                         if change is not None and ((up and change <= 0) or (down and change >= 0)):
                             flag(m, f"the scenario {s} changes {c} by {change}%")
 
-        if f.most_relevant:
+        if variants:
+            # a sentence about a variant can name a category that it gains or loses
+            known = [f.variant_relevant[v] for v in variants if v in f.variant_relevant]
+            for m in MOST_RELEVANT.finditer(work):
+                for c in cats:
+                    if known and not any(c in k for k in known) and c not in f.most_relevant:
+                        flag(m, f"{c} is not a most relevant category in this variant or in the model")
+        elif f.most_relevant:
             m = THE_MOST_RELEVANT.search(work)
             if m:
                 if cats and f.most_relevant[0] not in cats:

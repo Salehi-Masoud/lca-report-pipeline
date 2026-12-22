@@ -28,6 +28,7 @@ a{color:#1c63b7}
 .tile span{display:block;color:#4f4f4f;font-size:13px}
 .tile b{display:block;font-size:24px;line-height:1.25;font-weight:650;overflow-wrap:anywhere}
 .note{color:#5f5f5f;font-size:13.5px}
+.question{font-weight:600;margin-bottom:4px}
 .warning{background:#fff4e0;border:1px solid #efcf95;border-radius:8px;padding:10px 14px;max-width:none}
 figure{margin:18px 0 24px}figure svg{width:100%;height:auto;display:block}
 figcaption,caption{font-size:13.5px;color:#4f4f4f;text-align:left}
@@ -47,7 +48,7 @@ footer{margin-top:36px;border-top:1px solid #dcdcdc;padding-top:10px;color:#5f5f
  body{font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  main{max-width:none;padding:0}.contents{display:none}
  h1{font-size:21pt}h2{font-size:14.5pt;margin-top:20pt}h3{font-size:11.5pt}
- h2,h3,caption,.lead{break-after:avoid}figure,.tiles,.warning,tr,li,tbody.g{break-inside:avoid}
+ h2,h3,caption,.lead,.question{break-after:avoid}figure,.tiles,.warning,tr,li,tbody.g{break-inside:avoid}
  .scroll{overflow:visible}table{font-size:8.8pt}thead{display:table-header-group}
  figcaption,caption,.note{font-size:9pt}p,ul{max-width:none}.tile b{font-size:15pt}
 }

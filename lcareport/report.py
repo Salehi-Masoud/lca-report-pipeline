@@ -22,7 +22,7 @@ def _table(t: doc.Table) -> list:
     t = t.plain or t
     out = [t.caption, ""] if t.caption else []
     if t.shade:             # one row per number, so that every row names its scenario
-        return out + [_row([t.head[0], "Scenario", "Change"]), "|---|---|---:|"] + [
+        return out + [_row([t.head[0], t.series, "Change"]), "|---|---|---:|"] + [
             _row([r[0], t.head[i], r[i]]) for r in t.rows for i in t.shade] + [""]
     line = "|" + "|".join("---:" if i in t.right else "---" for i in range(len(t.head))) + "|"
     return out + [_row(t.head), line] + [_row(r) for r in t.rows] + [""]
@@ -34,7 +34,8 @@ def write_markdown(facts: dict) -> str:
         if isinstance(b, doc.Heading):
             out += ["#" * b.level + " " + b.text, ""]
         elif isinstance(b, doc.Paragraph):
-            out += [("Warning: " if b.style == "warning" else "") + b.text, ""]
+            text = f"**{b.text}**" if b.style == "question" else b.text
+            out += [("Warning: " if b.style == "warning" else "") + text, ""]
         elif isinstance(b, doc.Bullets):
             out += [f"- {i}" for i in b.items] + [""]
         elif isinstance(b, doc.Tiles):

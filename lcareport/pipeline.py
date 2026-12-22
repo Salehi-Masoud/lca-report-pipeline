@@ -9,6 +9,8 @@ import os
 import re
 
 from . import __version__, ef31
+from . import interpretation as interp
+from . import variants as model_variants
 from .combine import combine
 from .contrib import abs_shares, group_shares, shares, top_contributors
 from .facts import build_facts
@@ -127,8 +129,40 @@ def pef_hotspots(exp, weighting: str | None = None, sheet: str | None = None) ->
             "weighted": weighted, "warnings": warnings, "weighting_source": source}, None
 
 
+def _interpret(facts: dict, change: float, answers, saved, changes: list, used) -> None:
+    """The Interpretation section: its numbers, and the answers of the author to its questions."""
+    facts["interpretation"] = interp.build(facts, 100 * change)
+    asked = interp.questions_of(facts)
+    stored = (saved or {}).get("answers") or {}
+    given = interp.read_answers(answers)
+    if stored:
+        changes += interp.changed_questions({k: v for k, v in stored.items() if str(k) not in map(str, given)}, asked)
+    merged = {**interp.read_answers(stored), **given}
+    facts["report"]["answers"] = [{**q, "answer": merged[q["number"]]} for q in asked if q["number"] in merged]
+    if answers and not isinstance(answers, dict):
+        used("Answers to the questions", answers)
+
+
+def _variant_table(facts: dict):
+    import pandas as pd
+    rows = [{"variant": v["variant"], "category": r["category"], "unit": r["unit"], "result": r["result_value"],
+             "change_pct": r["change_pct"]} for v in facts.get("variants", []) for r in v["results"]]
+    return pd.DataFrame(rows) if rows else None
+
+
+def _question_table(facts: dict):
+    """The questions of the interpretation, with the answers so far: the author fills in the
+    column answer and gives the file back with --answers."""
+    import pandas as pd
+    answered = {a["number"]: a["answer"] for a in facts["report"].get("answers") or []}
+    return pd.DataFrame([{"question": q["number"], "text": q["question"], "answer": answered.get(q["number"], "")}
+                         for q in interp.questions_of(facts)])
+
+
 def _write(out_dir: str, facts: dict, tables: dict, pdf: bool) -> None:
     os.makedirs(out_dir, exist_ok=True)
+    if "interpretation" in facts:
+        tables = {**tables, "questions.csv": (_question_table(facts), False)}
     for name, (table, index) in tables.items():
         if table is not None:
             table.to_csv(os.path.join(out_dir, name), index=index)
@@ -149,7 +183,7 @@ def run(export, out_dir: str, compare: str | None = None, mapping=None,
         top: int = 3, weighting: str | None = None, scenarios=None,
         sheet: str | None = None, stages=None, quality=None,
         products: bool = False, force: bool = False, report: dict | None = None,
-        settings: str | None = None, pdf: bool = True) -> dict:
+        settings: str | None = None, variants=None, answers=None, pdf: bool = True) -> dict:
     """Analyse one or more exports and write the report. Returns the facts.
 
     export: a path, or a list of paths. Several contribution exports are added together
@@ -160,6 +194,9 @@ def run(export, out_dir: str, compare: str | None = None, mapping=None,
     report: title, author, created, scope (a text, or {"Goal": text, "Functional unit": text, ...}).
     settings: the file saved on the web page. The other arguments have priority over it, and
     facts["provenance"]["settings_changes"] says what of it does not fit the export.
+    variants: paths of the same model with another modelling choice (a sensitivity check).
+    answers: the author's answers to the questions of the interpretation, {number: text} or a CSV
+    path with the columns question,answer.
     """
     paths = [export] if isinstance(export, (str, os.PathLike)) else list(export)
     kinds = {p: inspect_export(p, sheet)["kind"] for p in paths}
@@ -170,7 +207,8 @@ def run(export, out_dir: str, compare: str | None = None, mapping=None,
             paths = [p for p in paths if p != weighting]
     files = []
     provenance = {"lcareport_version": __version__, "files": files}
-    saved = None
+    saved, changes = None, []
+    variants = [variants] if isinstance(variants, (str, os.PathLike)) else list(variants or [])
     if settings:
         with open(settings, encoding="utf-8-sig", errors="replace") as f:
             saved = read_settings(f.read())
@@ -187,9 +225,16 @@ def run(export, out_dir: str, compare: str | None = None, mapping=None,
     if settings:
         used("Settings", settings)
     if products or any(kinds[p] == "products" for p in paths):
+        if variants:
+            raise ValueError("Model variants need a contribution analysis of one product, not a comparison of "
+                             "products.")
         if saved and any(saved[part] for part in ("groups", "stages", "quality", "scenarios")):
             changes.append("Only the texts of the settings are used, because this is a comparison of products.")
-        return _run_products(paths, kinds, out_dir, sheet, force, details, provenance, pdf)
+        return _run_products(paths, kinds, out_dir, sheet, force, details, provenance, pdf,
+                             lambda facts: _interpret(facts, change, answers, saved, changes, used))
+    if variants and len(paths) > 1:
+        raise ValueError("Model variants can be used with one results file only: export the whole model as one "
+                         "file, and each variant as one file.")
 
     exports = [_checked(p, sheet, force) for p in paths]
     full, file_groups = _add(exports, paths, force) if len(exports) > 1 else (exports[0], None)
@@ -265,6 +310,19 @@ def run(export, out_dir: str, compare: str | None = None, mapping=None,
                         comparison=comparison, contributor=contributor, method_b=method_b,
                         group_table=group_table, pef=pef, scenarios=scen, climate=climate,
                         provenance=provenance, report=details, notes=notes)
+    if variants:
+        facts["variants"] = []
+        for p in variants:
+            other = _checked(p, sheet, force).main()
+            used("Model variant", p)
+            relevant = None
+            if pef is not None:
+                found, why = pef_hotspots(other, None, sheet)
+                relevant = (list(found["categories"][found["categories"]["most_relevant"]]["category"]), None) \
+                    if found else (None, why)
+            facts["variants"].append(model_variants.compare(facts, exp, other, model_variants.name_of(p),
+                                                            100 * change, relevant))
+    _interpret(facts, change, answers, saved, changes, used)
     _write(out_dir, facts, {
         "shares.csv": (shares(full), True),
         "top_contributors.csv": (top_table, False),
@@ -277,11 +335,12 @@ def run(export, out_dir: str, compare: str | None = None, mapping=None,
         "pef_stages.csv": (pef["stages"] if pef else None, False),
         "data_quality.csv": (pef["quality"][0] if pef and pef["quality"] else None, False),
         "climate_change_split.csv": (climate, False),
-        "scenarios.csv": (scen_table, False)}, pdf)
+        "scenarios.csv": (scen_table, False),
+        "variants.csv": (_variant_table(facts), False)}, pdf)
     return facts
 
 
-def _run_products(paths, kinds, out_dir, sheet, force, details, provenance, pdf) -> dict:
+def _run_products(paths, kinds, out_dir, sheet, force, details, provenance, pdf, interpret) -> dict:
     if len(paths) == 1 and kinds[paths[0]] == "products":
         full = read_products(paths[0], sheet)
     elif any(kinds[p] == "products" for p in paths):
@@ -295,6 +354,7 @@ def _run_products(paths, kinds, out_dir, sheet, force, details, provenance, pdf)
     if not (full.results != 0).any().any():
         raise ValueError("All results in the export are zero, so there is nothing to compare")
     facts = product_facts(full, report=details, provenance=provenance)
+    interpret(facts)
     table = full.results.copy()
     table.insert(0, "unit", full.unit)
     _write(out_dir, facts, {"products.csv": (table.rename_axis("category"), True)}, pdf)

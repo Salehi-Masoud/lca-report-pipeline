@@ -66,6 +66,7 @@ TITLE = _style("Title", 21, 26, after=9, font=BOLD)
 H2 = _style("Heading 2", 13.5, 17, before=15, after=6, font=BOLD)
 H3 = _style("Heading 3", 10.6, 14, before=10, after=4, font=BOLD)
 NOTE = _style("Note", 8.4, 12, before=3, after=6, colour=SOFT)
+QUESTION = _style("Question", 9.6, 14, before=6, after=3, font=BOLD)
 CAPTION = _style("Caption", 8.4, 11.5, before=4, after=9, colour=SOFT)
 ABOVE = _style("Table caption", 8.4, 11.5, before=8, after=3, colour=SOFT)
 CELL = _style("Cell", 8, 10.6)
@@ -287,6 +288,8 @@ def write_pdf(facts: dict, path) -> None:
         elif isinstance(b, doc.Paragraph):
             if b.style == "warning":
                 add(Paragraph("<b>Check:</b> " + escape(_clean(b.text)), WARNING))
+            elif b.style == "question":
+                held.append(Paragraph(escape(_clean(b.text)), QUESTION))
             else:
                 text = Paragraph(escape(_clean(b.text)), NOTE if b.style == "note" else BODY)
                 if isinstance(following, (doc.Chart, doc.Table)) and not b.style:

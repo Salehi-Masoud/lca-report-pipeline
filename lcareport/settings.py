@@ -36,7 +36,8 @@ def _texts(value) -> bool:
 PARTS = {"title": (str, _is_text), "author": (str, _is_text), "scope": (dict, _table(_is_text)),
          "groups": (dict, _table(_is_text)), "stages": (dict, _table(_is_text)),
          "quality": (dict, _table(_table(_is_number))), "scenarios": (dict, _table(_table(_is_number))),
-         "processes": (list, _texts), "analysed": (list, _texts)}
+         "processes": (list, _texts), "analysed": (list, _texts),
+         "answers": (dict, _table(_table(_is_text)))}
 
 
 def read_settings(text: str) -> dict:

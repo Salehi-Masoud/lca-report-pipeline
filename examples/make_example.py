@@ -134,8 +134,23 @@ def table(name, head, rows):
     return path
 
 
+def answers(name):
+    """Invented answers of the author to questions 1, 3, 4 and 5 of the interpretation."""
+    return table(name, ["question", "answer"], [
+        [1, "The kilns that dry the wood and the machines that cut it run on electricity from the Italian grid, "
+            "which still depends on natural gas."],
+        [3, "The model leaves out the buildings and machines of the plant, and the use of the chair, which needs "
+            "no energy. The end of life is modelled only as a credit for the wood residues."],
+        [4, "The varnish has the weakest data, and its share is large in several impact categories. Data from "
+            "the supplier would make the results more reliable."],
+        [5, "The plant should buy electricity from renewable sources or produce it on site, and test a "
+            "water-based varnish with its supplier. Both changes are feasible for a small plant."]])
+
+
 if __name__ == "__main__":
     chair = analyze("chair.xlsx", CHAIR, PLANT, ROWS)
+    # a model variant: the same chair without the credit for the wood residues
+    no_credit = analyze("without_wood_credit.xlsx", CHAIR, PLANT[:-1], [(c, u, v[:-1]) for c, u, v in ROWS])
     other_method = analyze("chair_ReCiPe2016.xlsx", CHAIR, PLANT, recipe_rows(), RECIPE)
     analyze("chair_delivery.xlsx", DELIVERY, [DELIVERY, VAN, WASTE], DELIVERY_ROWS)
     compare("chairs_compared.xlsx", {  # invented: the factor of each process of the wooden chair
@@ -160,7 +175,7 @@ if __name__ == "__main__":
     with open(os.path.join(HERE, "goal_and_scope.txt"), encoding="utf-8") as f:
         scope = f.read()
     run(chair, os.path.join(HERE, "output"), compare=other_method, groups=groups, scenarios=scenarios,
-        stages=stages, quality=quality,
+        stages=stages, quality=quality, variants=[no_credit], answers=answers("answers.csv"),
         report={"title": "A wooden chair (invented example)", "author": "lca-report-pipeline",
                 "scope": scope, "created": "2026-12-18"})
     print("Wrote the example exports, the CSV files and the report to examples/")

@@ -15,6 +15,8 @@ Options that add a part to the report:
     --compare other_method.xlsx [--mapping mapping.csv] [--contributor "Process name"]
     --weighting weighting_export.xlsx  --stages stages.csv  --quality quality.csv
     --settings settings.json          (the file saved on the web page)
+    --variant other_choice.xlsx       (the same model with another modelling choice; repeat for more)
+    --answers questions.csv           (the author's answers to the questions of the interpretation)
     --change 0.10  --top 3  --sheet "Sheet name"  --force
 
 Check a text against the results of a run:
@@ -44,6 +46,7 @@ def _run(args) -> int:
                     top=args.top, weighting=args.weighting, scenarios=args.scenarios,
                     sheet=args.sheet, stages=args.stages, quality=args.quality,
                     products=args.products, force=args.force, settings=args.settings,
+                    variants=args.variant, answers=args.answers,
                     report={"title": args.title, "author": args.author, "scope": scope})
     except ModuleNotFoundError as e:
         print(f"Error: the Python package {e.name} is missing. In the folder of lca-report-pipeline, "
@@ -64,7 +67,13 @@ def _run(args) -> int:
     for note in facts["provenance"].get("settings_changes", []) + facts["notes"]:
         print("Note:", note)
     from .document import missing_scope
+    from .interpretation import answer_notes
     from .render_pdf import unknown_characters
+    notes = answer_notes(facts) if facts["report"].get("answers") else [
+        "No question of the interpretation is answered. The questions are in questions.csv: write your answers "
+        "in its column 'answer' and run again with --answers questions.csv."]
+    for note in notes:
+        print("Note:", note)
     if missing_scope(facts):
         print("Note:", missing_scope(facts), "Use --scope.")
     if unknown_characters(facts):
@@ -103,6 +112,10 @@ def main(argv=None) -> int:
     p.add_argument("--quality", help="CSV: contributor,TeR,GeR,TiR,P (data quality rating)")
     p.add_argument("--settings", help="settings file saved on the web page: texts, groups, stages, scores "
                                       "and scenarios. The other options have priority")
+    p.add_argument("--variant", action="append", help="export of the same model with another modelling "
+                                                      "choice, such as another allocation. Repeat for more")
+    p.add_argument("--answers", help="CSV: question,answer (the number of the question and your answer). "
+                                     "questions.csv in the output folder has the questions")
     p.add_argument("--change", type=float, default=0.10, help="one-at-a-time change (0.10 = +10%%)")
     p.add_argument("--top", type=int, default=3, help="contributors listed per category")
     p.add_argument("--sheet", help="worksheet to read (default: the first)")

@@ -14,7 +14,7 @@
 <body>
 <header>
   <h1>LCA report from a SimaPro export</h1>
-  <p>Choose the Excel file that you exported from SimaPro. You get a report with charts, hotspots and tables, as a PDF and as a Word file.</p>
+  <p>Choose the Excel file that you exported from SimaPro. You get a report with charts, hotspots, an interpretation and tables, as a PDF and as a Word file.</p>
 </header>
 
 <main>
@@ -52,6 +52,7 @@
       <li><b>Parts of one system</b>, such as production and transport: the results are added, and the report shows the share of each file.</li>
       <li><b>Alternatives</b>, such as two designs: the report compares them. One export made with <b>Compare</b> works too.</li>
       <li><b>The same model with another method</b>, such as ReCiPe: the report shows where the main contributors depend on the method.</li>
+      <li><b>The same model with another modelling choice</b>, such as another allocation or another dataset for one process: choose “Same model, other modelling choice” as its use. The report shows how much each result changes.</li>
     </ul>
   </details>
 </section>
@@ -126,6 +127,16 @@
   <p id="saved" class="status" role="status"></p>
   <iframe id="report" title="Report" sandbox="allow-same-origin"></iframe>
 
+  <div id="answers-box" hidden>
+    <h3>Your interpretation <span class="hint">(optional)</span></h3>
+    <p>The Interpretation section ends with questions that only you can answer, such as why a process matters and what you recommend. Your answers go into the report under “The author's interpretation”, with your name as the author. Questions without an answer are left out. Numbers in your answers that are not in the results are listed above the report, so that you can check them.</p>
+    <div id="questions" class="questions"></div>
+    <div class="row">
+      <button type="button" id="add-answers" class="button primary">Update the report</button>
+      <button type="button" id="save-answers" class="button">Save settings</button>
+    </div>
+  </div>
+
   <h3>Check a text against these results</h3>
   <p>Paste a text about these results, written by you or by an AI tool. The check finds numbers that are not in the results, numbers given to the wrong process or category, and words such as “main contributor” that the results do not support. It reads English only, and it does not replace your own reading.</p>
   <label class="wide">Text to check <textarea id="text" rows="6"></textarea></label>
@@ -137,7 +148,7 @@
 </main>
 
 <footer>
-  <p>lca-report-pipeline <span id="version"></span>, open source, MIT licence: <a href="https://github.com/Salehi-Masoud/lca-report-pipeline">code, guide and contact on GitHub</a>. All sentences in the report come from fixed rules, not from a language model. Not affiliated with SimaPro.</p>
+  <p>lca-report-pipeline <span id="version"></span>, open source, MIT licence: <a href="https://github.com/Salehi-Masoud/lca-report-pipeline">code, guide and contact on GitHub</a>. All sentences in the report, except your own answers, come from fixed rules, not from a language model. Not affiliated with SimaPro.</p>
 </footer>
 <script src="app.js"></script>
 </body>

@@ -127,6 +127,26 @@ class WebApiTests(unittest.TestCase):
         self.assertTrue(self.call(webapi.create, {"results": files, "mode": "add", "force": True}, self.out)["ok"])
         self.assertTrue(self.call(webapi.create, {"results": files, "mode": "products"}, self.out)["ok"])
 
+    def test_questions_answers_and_variants(self):
+        options = {"results": [self.export("a.xlsx")], "author": "A. Author"}
+        made = self.call(webapi.create, options, self.out)
+        self.assertEqual([q["number"] for q in made["questions"]], [1, 2, 3, 4, 5])
+        first = made["questions"][0]
+        self.assertEqual((first["question"], first["answer"]),
+                         ("Why are Direct emissions the main contributor to climate change?", ""))
+        options.update(answers={"1": {"question": "Why is Heat the main contributor to climate change?",
+                                      "answer": "The machines run on diesel, 747.3 l per hour."}},
+                       variants=[self.export("other diesel.xlsx", ef_rows(0.5))])
+        made = self.call(webapi.create, options, self.out)
+        self.assertTrue(made["ok"], made.get("error"))
+        self.assertEqual(made["questions"][0]["answer"], "The machines run on diesel, 747.3 l per hour.")
+        self.assertIn('The question "Why is Heat the main contributor to climate change?" is now "Why are Direct '
+                      'emissions the main contributor to climate change?". Check your answer.', made["notes"])
+        self.assertIn("Answer 1 has numbers that are not in the results: 747.3. This is fine for numbers from other "
+                      "studies; check the rest.", made["notes"])
+        self.assertIn("Written by A. Author.", made["html"])
+        self.assertIn("In variant other diesel", made["html"])
+
     def test_errors_are_messages(self):
         rows = [("Climate change", "kg CO2 eq", 100.0, [60, 20, 0])]
         made = self.call(webapi.create, {"results": [self.export("a.xlsx", rows)]}, self.out)

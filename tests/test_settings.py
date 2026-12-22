@@ -25,7 +25,7 @@ SAVED = {"lcareport_settings": 1, "title": "Plant", "author": "A. Person", "scop
 
 class ReadTests(unittest.TestCase):
     def test_a_saved_file_is_read(self):
-        self.assertEqual(read_settings(json.dumps(SAVED)), SAVED)
+        self.assertEqual(read_settings(json.dumps(SAVED)), {**SAVED, "answers": {}})
 
     def test_missing_parts_are_empty(self):
         found = read_settings('{"lcareport_settings": 1, "title": "Plant"}')
@@ -143,7 +143,7 @@ class RunTests(unittest.TestCase):
 
     def test_the_web_page_matches_and_reports(self):
         found = json.loads(webapi.settings(json.dumps(SAVED)))
-        self.assertEqual((found["ok"], found["settings"]), (True, SAVED))
+        self.assertEqual((found["ok"], found["settings"]), (True, {**SAVED, "answers": {}}))
         self.assertIn("not a settings file", json.loads(webapi.settings("{}"))["error"])
         options = {"results": [self.export(processes=("Plant, version 3", DIESEL, GAS))], "settings": SAVED}
         found = json.loads(webapi.processes(json.dumps(options)))

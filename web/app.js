@@ -143,7 +143,10 @@ async function describe(paths) {
   await refresh();
 }
 
-const ROLES = { results: "Results", weighting: "Weighted results of the same model", method: "Same model, other method" };
+const ROLES = {
+  results: "Results", weighting: "Weighted results of the same model", method: "Same model, other method",
+  variant: "Same model, other modelling choice",
+};
 
 async function refresh() {
   showFiles();
@@ -411,7 +414,7 @@ const current = () => ({
   lcareport_settings: 1, title: $("title").value.trim(), author: $("author").value.trim(), scope: scope(),
   groups: byName(groups()), stages: byName(stages()), quality: byName({ ...otherScores, ...quality() }),
   scenarios: scenarios(false), processes: processes.map((p) => p.name).sort(),
-  analysed: processes.filter((p) => p.analysed).map((p) => p.name).sort(),
+  analysed: processes.filter((p) => p.analysed).map((p) => p.name).sort(), answers: answers(),
 });
 
 function saveSettings() {
@@ -434,14 +437,58 @@ function openSettings(file) {
     $("author").value = author;
     for (const field of $("scope").querySelectorAll("textarea")) field.value = texts[field.dataset.label] || "";
     const good = `The settings of “${file.name}” are filled in.`;
+    const moved = fillAnswers(found.settings.answers || {});
     if (isComparison()) {
-      showChanges(["Only the texts are used, because this is a comparison of products."], good);
+      showChanges(["Only the texts and answers are used, because this is a comparison of products.", ...moved], good);
       return;
     }
     await listProcesses(found.settings);
     await refresh();
-    showChanges([...$("changes").children].map((p) => p.textContent), good);
+    showChanges([...[...$("changes").children].map((p) => p.textContent), ...moved], good);
   });
+}
+
+/* ---------------------------------------------------------------- the author's interpretation */
+
+let pendingAnswers = {};     // from a settings file, until a report shows its questions
+
+/* The answers in the boxes, {number: {question, answer}}; before the first report, those of the settings. */
+function answers() {
+  const fields = [...$("questions").querySelectorAll("textarea")];
+  if (!fields.length) return pendingAnswers;
+  return Object.fromEntries(fields.filter((t) => t.value.trim())
+    .map((t) => [t.dataset.number, { question: t.dataset.question, answer: t.value.trim() }]));
+}
+
+/* The questions of the report, with the answers that it has. */
+function showQuestions(questions) {
+  $("questions").replaceChildren(...questions.map((q) => {
+    const field = make("textarea", { rows: 4, value: q.answer || "" });
+    field.dataset.number = q.number;
+    field.dataset.question = q.question;
+    return make("label", {}, `${q.number}. ${q.question}`, field);
+  }));
+  pendingAnswers = {};
+  $("answers-box").hidden = !questions.length;
+}
+
+/* Put saved answers in the boxes. Returns a message for each answer whose question is not the same now. */
+function fillAnswers(saved) {
+  const fields = [...$("questions").querySelectorAll("textarea")];
+  if (!fields.length) {
+    pendingAnswers = saved;
+    return Object.keys(saved).length ? ["Your answers to the questions of the interpretation appear under the report when you create it."] : [];
+  }
+  const messages = [];
+  for (const field of fields) {
+    const item = saved[field.dataset.number];
+    if (!item?.answer) continue;
+    field.value = item.answer;
+    if (item.question && item.question !== field.dataset.question) {
+      messages.push(`The question “${item.question}” is now “${field.dataset.question}”. Check your answer.`);
+    }
+  }
+  return messages;
 }
 
 /* ---------------------------------------------------------------- the report */
@@ -460,12 +507,17 @@ async function createReport() {
     return;
   }
   const simple = isComparison();
+  if (withRole("variant").length && (simple || results().length > 1)) {
+    showError("A model variant is compared with one model: give one file with the use “Results” and the variants " +
+      "with the use “Same model, other modelling choice”.");
+    return;
+  }
   const options = {
     results: results(), mode: simple ? "products" : "add",
     weighting: simple ? null : withRole("weighting")[0], method: simple ? null : withRole("method")[0],
     title: $("title").value.trim(), author: $("author").value.trim(), scope: scope(),
-    created: today(), force: $("force").checked,
-    ...(simple ? {} : { groups: groups(), scenarios: scenarios(true), ...pefDetails() }),
+    created: today(), force: $("force").checked, answers: answers(),
+    ...(simple ? {} : { groups: groups(), scenarios: scenarios(true), variants: withRole("variant"), ...pefDetails() }),
   };
   const made = await ask("create", { options });
   if (!made.ok) {
@@ -477,6 +529,7 @@ async function createReport() {
   $("report").srcdoc = page;
   $("saved").textContent = "";
   $("notes").replaceChildren(...[...made.warnings, ...made.notes].map((textContent) => make("li", { textContent })));
+  showQuestions(made.questions || []);
   $("checked").replaceChildren();
   $("result").hidden = false;
   $("result").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
@@ -549,6 +602,8 @@ $("open").onchange = (event) => {
 };
 $("save").onclick = guarded(saveSettings);
 $("create").onclick = guarded(() => working($("create"), "Writing the report…", createReport));
+$("add-answers").onclick = guarded(() => working($("add-answers"), "Writing the report…", createReport));
+$("save-answers").onclick = guarded(saveSettings);
 $("pdf").onclick = guarded(() => working($("pdf"), "Writing the PDF…", savePdf));
 $("word").onclick = guarded(async () => save(await ask("readFile", { name: "report.docx" }), fileName() + ".docx",
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document"));

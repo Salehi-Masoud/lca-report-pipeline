@@ -26,6 +26,7 @@ click **Create the report**. The file stays on your computer: the page reads it 
 | parts of one system, such as production and transport | choose all files, "parts of one system" | the sum, and the share of each file |
 | two or more alternatives | one export made with **Compare**, or one file for each, "alternatives" | the products side by side |
 | the same model with a second method | choose both files | where the main contributor depends on the method |
+| the same model with another modelling choice, such as another allocation or another dataset | choose both files; for the second one, choose "Same model, other modelling choice" | how much each result changes, and whether the main findings hold |
 
 Optional, on the same page:
 
@@ -46,10 +47,17 @@ Then click **Save as PDF**, or **Save as Word** to edit the report. The charts i
 Word charts: right-click a chart and choose Edit Data. The ZIP file has all tables
 as CSV, so you do not need to calculate them again.
 
+**Your interpretation.** Under the report, the page shows five questions that only you can answer,
+for example "Why is Electricity the main contributor to climate change?" and "What do you recommend,
+to whom, and is it feasible?". Write your answers and click **Update the report**. They appear in
+the report under "The author's interpretation", with your name. A question without an answer is
+left out. If an answer has a number that is not in the results, the page lists it: this is fine for
+a number from another study, but check the others.
+
 **When the model changes**, you do not have to fill in everything again. Click **Save settings** before
 you close the page. Next time, choose the new export, click **Open saved settings** and choose that
 file. The page tells you which processes are new and which are no longer there. The file holds your
-texts and choices and the names of the processes, but no result values.
+texts, choices and answers and the names of the processes, but no result values.
 
 ## 3. Read the report
 
@@ -59,10 +67,16 @@ texts and choices and the names of the processes, but no result values.
 - **Contributions in all impact categories:** one bar for each category, divided by process.
 - **PEF hotspots:** the categories that together reach 80% of the single score, and the
   processes behind them.
+- **Model variants:** how much each result changes with another modelling choice.
+- **Interpretation:** how solid the main findings are, what the completeness and consistency checks
+  found, the conclusions that follow from the numbers, and the limits of the study. The rules
+  compare with the change that the report tests (10%, the column "Effect of +10%"); this is a test
+  value, not a limit from a standard. Then your answers, if you wrote them.
 - **Annex:** all numbers, the full process names, the method notes and the limits.
 
-Fixed rules write all sentences from your results; no language model is used. The report
-describes the results. The interpretation for your decision is still yours.
+Fixed rules write all sentences from your results, except your answers; no language model is used.
+The rules cannot know why a process is large, how the results compare with other studies, or what
+to recommend. The questions leave these to you.
 
 ## 4. Check a text
 
@@ -84,6 +98,9 @@ too.
 | "The PDF shows □ in place of these characters" | The fonts of the PDF have Latin, Greek and Cyrillic letters. For other names, such as Chinese ones, use the Word file. |
 | "This is not a settings file" | Choose the file that **Save settings** made. Its name ends with "settings.json". |
 | "Choose a life cycle stage for every process" | The rule needs all processes. Choose the missing stages, or empty all of them. |
+| "The model variant ... does not use the same method" | Calculate the variant with the same method and export the same table as the model. |
+| "A model variant is compared with one model" or "Model variants can be used with one results file only" | Give one file as the results and each variant as one file. Variants do not work with alternatives or with parts of a system. |
+| "The question ... is now ..." | The results changed, so a question has new words, for example another main contributor. Check that your answer still fits. |
 | "The program could not be loaded" | Your network may block `cdn.jsdelivr.net`. Try another network or use the Python command. |
 
 ## 6. For Python users
@@ -93,11 +110,15 @@ pip install .
 lcareport run export.xlsx --out my_report
 lcareport run production.xlsx transport.xlsx --out my_report
 lcareport run product_A.xlsx product_B.xlsx --products --out my_report
+lcareport run export.xlsx --variant mass_allocation.xlsx --out my_report
+lcareport run export.xlsx --answers my_report/questions.csv --out my_report
 lcareport run --help
 ```
 
-The command gives the same report as the web page. With `--settings` it uses a file that you saved
-there. The README describes all options and files.
+The command gives the same report as the web page. Each run writes the questions of the
+interpretation to `questions.csv`; write your answers in its column `answer` and give the file back
+with `--answers`. With `--settings` it uses a file that you saved on the web page. The README
+describes all options and files.
 
 **Questions or a file that does not work?** Open an issue on GitHub. Do not attach confidential
 results: describe the problem, or send a file with invented numbers.
