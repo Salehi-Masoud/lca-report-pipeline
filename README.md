@@ -11,7 +11,7 @@ interpretation and tables, as a PDF and as a Word file.**
 
 New here? Read the [two-page guide](docs/guide.md).
 
-![Three pages of the example report](docs/report_example.png)
+![Three pages of the example report: the summary, the contributions in all impact categories, and the interpretation](docs/report_example.png)
 
 *The example: an invented wooden chair. Open [the report](examples/output/report.md) or make it
 yourself from [chair.xlsx](examples/chair.xlsx).*
